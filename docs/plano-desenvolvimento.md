@@ -196,7 +196,9 @@ interface Partida {
 
 1. **Desempate honesto.** Se o empate chegar aos cartões e eles não estiverem lançados, a linha
    mostra "desempate pendente" em vez de uma ordem inventada. O dado entra à mão, pela súmula. O
-   sorteio também é lançado à mão.
+   sorteio também é lançado à mão. Se os cartões reduzirem um empate de três a dois clubes, o
+   confronto direto passa a valer entre esses dois: é a nossa leitura da alínea f, que não trata
+   do caso.
 2. **Vaga provisória não é vaga garantida.** Uma vaga de grupo só vira definitiva quando a posição
    está matematicamente decidida.
 3. **Sem minuto de jogo.** Mostramos "ao vivo" e o placar, como o brasileirao já decidiu.
@@ -252,9 +254,9 @@ cada par se enfrentando uma vez.
 
 ### Etapa 1: site navegável (até 30/12)
 
-- [ ] Moldura, temas, rotas e peças comuns
-- [ ] Início, Jogos, Grupos, Clubes, Clube e Partida
-- [ ] `classificacao-core.ts` com todos os critérios do artigo 14
+- [x] Moldura, temas, rotas e peças comuns
+- [x] Início, Jogos, Grupos, Clubes, Clube e Partida
+- [x] `classificacao-core.ts` com todos os critérios do artigo 14
 - [ ] Endereço, servidor e deploy; primeira publicação
 
 **Pronto quando** o site está no ar com a agenda completa, mesmo sem placares.
@@ -313,13 +315,23 @@ canal, tema escuro. **Não cortar:** agenda, grupos, lançamento manual e deploy
 Os dois sites de referência resolvem para o mesmo endereço IP. A proposta é usar esse servidor, em
 `copinha.mpbarbosa.com`, nome que ainda não existe no DNS.
 
-- **Porta própria**, diferente das usadas pelos outros serviços.
-- **Não reutilizar `04_setup_nginx.sh` sem alterar:** ele declara `default_server`, e dois blocos
-  assim na mesma porta impedem o nginx de carregar. Isso afetaria os sites vizinhos.
+- **Porta própria** (3003, a confirmar com `medir`), aberta só para o nginx local.
+- **Sem `default_server`:** outro site já o declara, e dois blocos assim na mesma porta impedem o
+  nginx de carregar. Uma configuração recusada é desfeita antes de o nginx recarregar.
 - **Node 22 com caminho explícito**, pois o padrão desse servidor é outro.
-- **Permissões e armazenamento próprios**, separados dos do brasileirao.
-- **Nada é compilado no servidor**, que tem pouca memória.
+- **Usuário, pasta e serviço próprios**, com limite de 256 MB de memória.
+- **Nada é compilado nem instalado por `npm` no servidor**, que tem pouca memória: o Express vai
+  dentro do pacote.
 - Antes de instalar, medir memória livre com os serviços atuais em execução.
+
+O CI testa o pacote e o guarda como release `deploy-<commit>` no GitHub. Uma pessoa publica:
+
+1. `scripts/publicar.sh medir`: estado do servidor; só lê.
+2. `scripts/publicar.sh servico`: usuário, pasta e serviço. Uma vez.
+3. `scripts/publicar.sh versao`: instala o pacote de `main`, confere o commit no ar e volta à versão
+   anterior se a nova não responder. Com um commit antigo, serve para voltar no tempo.
+4. `scripts/publicar.sh dominio`: nginx e certificado. Uma vez, depois do registro
+   `A copinha` no DNS (Cloudflare, sem proxy).
 
 DNS, permissões na AWS e alterações no servidor dependem de aprovação específica.
 

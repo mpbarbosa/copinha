@@ -9,12 +9,15 @@ Leia `docs/plano-desenvolvimento.md` (escopo, etapas, decisões) e `CONTEXT.md` 
 - `npm run lint`: tipos; não há ESLint
 - `npm run test:unit`: todos os `tests/*.test.ts`
 - `npm run build` e `npm start`: pacote de produção
+- `npm run test:e2e`: navegador, contra o pacote de produção (rode o build antes). `E2E_CHANNEL=chrome` usa o Chrome instalado
+- `scripts/publicar.sh`: publicação pelo AWS SSM; rode sem argumentos para ver as ações. Só com pedido do usuário
 - Use Node 22 (`nvm use`)
 
 ## Estrutura
 
 - `*-core.ts`, na raiz: lógica pura, sem rede, disco ou relógio. O instante atual entra por parâmetro.
 - `server.ts`: rotas e todo acesso externo.
+- `scripts/servidor/`: o que roda no servidor de produção, como root. O servidor é dividido com outros sites.
 - `src/types.ts`: formatos compartilhados. Comece por aqui.
 - `src/data/tabela-fpf.json`: gerado por `scripts/extrair-tabela.py`; não edite à mão.
 - `src/data/clubes.ts` e `sedes.ts`: mantidos à mão.

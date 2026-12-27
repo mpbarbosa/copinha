@@ -31,12 +31,53 @@ jobs:
         run: npm run test:unit
       - name: Build
         run: npm run build
-      - name: O pacote sobe e responde
+      - name: O pacote sobe e responde, sem node_modules
         run: |
-          PORT=3210 npm start &
+          tar -czf copinha.tar.gz dist
+          pasta="$(mktemp -d)"
+          tar -xzf copinha.tar.gz -C "$pasta"
+          (cd "$pasta" && NODE_ENV=production PORT=3210 exec node dist/server.cjs) &
           for _ in $(seq 1 20); do
             if curl -fsS http://127.0.0.1:3210/api/health; then break; fi
             sleep 0.5
           done
           curl -fsS http://127.0.0.1:3210/api/health | grep -q '"partidas":192'
           curl -fsS http://127.0.0.1:3210/ | grep -q 'Copinha'
+      - name: Scripts de publicação
+        run: shellcheck scripts/*.sh scripts/servidor/*.sh
+      - name: Navegador
+        run: |
+          npx playwright install --with-deps chromium
+          npm run test:e2e
+      - uses: actions/upload-artifact@v6
+        if: github.ref == 'refs/heads/main'
+        with:
+          name: pacote
+          path: copinha.tar.gz
+          if-no-files-found: error
+          retention-days: 1
+
+  pacote:
+    # Guarda como release o mesmo arquivo que os testes acima usaram. Não publica o
+    # site: isso é `scripts/publicar.sh versao`, rodado por uma pessoa.
+    name: Pacote para publicação
+    needs: check
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: pacote
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          versao="deploy-${GITHUB_SHA}"
+          if gh release view "$versao" --repo "$GITHUB_REPOSITORY" > /dev/null 2>&1; then
+            echo "A release $versao já existe."
+            exit 0
+          fi
+          gh release create "$versao" copinha.tar.gz --repo "$GITHUB_REPOSITORY" \
+            --target "$GITHUB_SHA" --title "$versao" --notes "Pacote de produção."
