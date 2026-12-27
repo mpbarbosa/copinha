@@ -1,0 +1,14 @@
+node_modules/
+dist/
+*.tsbuildinfo
+*.log
+.env
+.env.*
+!.env.example
+test-results/
+playwright-report/
+__pycache__/
+.claude/worktrees/
+
+# Estado gravado pelo servidor. A barra inicial evita ignorar src/data/.
+/data/

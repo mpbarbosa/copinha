@@ -1,0 +1,42 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: Tipos, testes e build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - name: Tipos
+        run: npm run lint
+      - name: Testes
+        run: npm run test:unit
+      - name: Build
+        run: npm run build
+      - name: O pacote sobe e responde
+        run: |
+          PORT=3210 npm start &
+          for _ in $(seq 1 20); do
+            if curl -fsS http://127.0.0.1:3210/api/health; then break; fi
+            sleep 0.5
+          done
+          curl -fsS http://127.0.0.1:3210/api/health | grep -q '"partidas":192'
+          curl -fsS http://127.0.0.1:3210/ | grep -q 'Copinha'
