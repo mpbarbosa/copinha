@@ -37,7 +37,9 @@ After=network.target
 [Service]
 User=copinha
 WorkingDirectory=$BASE/atual
-Environment=NODE_ENV=production HOST=127.0.0.1 PORT=$PORTA COPINHA_MANUAL=$DADOS/manual.json
+Environment=NODE_ENV=production HOST=127.0.0.1 PORT=$PORTA COPINHA_MANUAL=$DADOS/manual.json COPINHA_ESPN_MEMORIA=/var/cache/copinha/espn.json
+# A única pasta em que o processo escreve: /var/cache/copinha, criada pelo systemd.
+CacheDirectory=copinha
 ExecStart=$NODE --max-old-space-size=128 dist/server.cjs
 Restart=on-failure
 RestartSec=5

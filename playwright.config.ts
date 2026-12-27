@@ -20,6 +20,6 @@ export default defineConfig({
   webServer: {
     command: "node dist/server.cjs",
     url: `http://127.0.0.1:${porta}/api/health`,
-    env: { ...process.env, NODE_ENV: "production", PORT: String(porta), COPINHA_MANUAL: "test-results/sem-lancamentos.json" } as Record<string, string>,
+    env: { ...process.env, NODE_ENV: "production", PORT: String(porta), COPINHA_MANUAL: "test-results/sem-lancamentos.json", COPINHA_ESPN_MEMORIA: "test-results/sem-espn.json", COPINHA_ESPN_URL: "" } as Record<string, string>,
   },
 });

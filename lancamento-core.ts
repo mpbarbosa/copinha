@@ -28,7 +28,7 @@ Lançar (o placar segue a ordem mostrada, mandante x visitante):
   sorteio <grupo> <clube> <clube>...  na ordem sorteada pela FPF
 
 Desfazer:
-  apagar <jogo>                       volta ao que está na tabela da FPF
+  apagar <jogo>                       volta ao que o ESPN e a tabela da FPF informam
   apagar-sorteio <grupo>`;
 
 /** Erro de quem digitou: a mensagem basta, sem pilha de chamadas. */
@@ -192,6 +192,7 @@ export const executar = (
         vermelhos: lerPar(resto[0], "Vermelhos"),
         amarelos: lerPar(resto[1], "Amarelos"),
       };
+      if (!acharPartida().gols) falhar(`${alvo} está sem placar. Lance o placar antes dos cartões.`);
       return lancar((atual) => ({ ...atual, cartoes }));
     }
     case "horario": {

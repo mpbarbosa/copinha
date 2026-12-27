@@ -132,12 +132,18 @@ manual.json (no servidor)      -----------+   o lançamento manual prevalece
 
 - **A agenda é nossa.** O ESPN só atualiza placar e situação; nunca cria nem remove jogos.
 - **Identificadores próprios:** `g08-3` na fase de grupos e `mm-01` a `mm-63` no mata-mata.
-- **O casamento usa data e par de clubes**, com uma tabela de apelidos (o ESPN escreve
-  "Fortaleza" como "Forte S20"). Jogo sem par gera alerta; nunca é adivinhado.
+- **O casamento usa data e par de clubes.** 85 dos 128 clubes jogaram em 2026 e já têm o número do
+  ESPN em `apelidos-espn.ts`; os outros são achados pelo nome. Jogo sem par gera aviso em
+  `/api/health`; nunca é adivinhado. ("Forte S20", no ESPN, é o Forte, do Espírito Santo, e não o
+  Fortaleza, como este plano dizia.)
+- **W.O., cancelado e abandonado** no ESPN não são traduzidos: dependem da FPF e entram à mão.
 - **Correção manual sem novo deploy:** o servidor relê `manual.json` quando ele muda. É a
   ideia da ADR-0002 do copa2026, que ficou como proposta.
 - **Consulta** a cada 30 s com jogo em andamento e a cada 10 min fora disso, uma única vez para
-  todos os visitantes.
+  todos os visitantes. Em queda, as tentativas se espaçam até 5 min. A cada 10 min o servidor
+  também relê ontem e hoje, os dias com jogo sem resultado e os dois próximos dias de jogos.
+- **Memória em disco:** os últimos placares ficam em `/var/cache/copinha/espn.json` e sobrevivem a
+  reinício e publicação. Se o arquivo se perder, a consulta seguinte o refaz.
 
 ## 5. Arquitetura
 
@@ -152,12 +158,11 @@ torneio-core.ts           fases e cruzamentos
 classificacao-core.ts     pontos, desempate e situação no grupo
 chave-core.ts             resolve as vagas do mata-mata
 agenda-core.ts            jogos por dia, ao vivo e próximos
-espn-core.ts              tradução e validação do ESPN
+espn-core.ts              tradução e validação do ESPN (feito)
+espn-store.ts             consulta em ciclo e último estado, em disco (feito)
 manual-core.ts            validação e junção das correções
 lancamento-core.ts        os comandos de lançamento
 clube-core.ts, sede-core.ts, route-core.ts, seo-core.ts
-envelope-core.ts, cache-core.ts, circuit-breaker-core.ts
-partida-store.ts          último estado conhecido, em disco
 src/types.ts              formatos compartilhados
 src/data/                 clubes, grupos, sedes, partidas, apelidos
 src/components/           uma tela por arquivo e peças comuns
@@ -264,7 +269,7 @@ cada par se enfrentando uma vez.
 
 ### Etapa 2: placares (até 1/1)
 
-- [ ] Adaptador do ESPN, apelidos dos clubes e memória em disco
+- [x] Adaptador do ESPN, apelidos dos clubes e memória em disco
 - [x] Lançamento manual e [procedimento de operação](operacao.md) escrito
 - [ ] Tela Ao vivo, com aviso de dado desatualizado
 - [ ] Ensaio com os 255 resultados de 2026

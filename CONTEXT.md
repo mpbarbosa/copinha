@@ -15,3 +15,5 @@
 - **Record** e **Record, TV aberta**: a tabela da FPF distingue os dois e não explica o primeiro.
 - **Lançamento**: o que uma pessoa informou sobre um jogo (placar, situação, cartões, horário ou sede).
   Prevalece sobre qualquer fonte até ser apagado.
+- **Apelido**: o número de um clube no ESPN, ligado ao nosso `id`.
+- **Aviso**: jogo do ESPN que não casou com a tabela, ou que pede conferência. Aparece em `/api/health`.

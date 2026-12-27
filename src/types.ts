@@ -58,6 +58,15 @@ export interface Partida {
   canais: Canal[];
 }
 
+/** O que o ESPN informou sobre um jogo, já na nossa ordem de mandante e visitante. */
+export interface PlacarEspn {
+  /** Número do jogo no ESPN. */
+  evento: string;
+  situacao: "agendado" | "ao-vivo" | "encerrado" | "adiado";
+  gols: [number, number] | null;
+  penaltis?: [number, number];
+}
+
 /** O que uma pessoa informou sobre um jogo. Campo ausente não altera a tabela. */
 export interface Lancamento {
   situacao?: Situacao;
@@ -78,7 +87,8 @@ export interface Manual {
 
 /** Toda resposta de dados diz de onde veio e de quando é. */
 export interface Envelope<T> {
-  source: "tabela-fpf" | "lancamento-manual";
+  /** A fonte de maior peso entre as que mudaram algo nesta resposta. */
+  source: "tabela-fpf" | "espn" | "lancamento-manual";
   note: string;
   updatedAt: string;
   data: T;
