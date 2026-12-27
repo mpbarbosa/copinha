@@ -5,6 +5,7 @@
 #   scripts/publicar.sh servico [porta]     usuário, pasta e serviço; uma vez
 #   scripts/publicar.sh versao [commit]     instala o pacote do CI; padrão: origin/main
 #   scripts/publicar.sh dominio [domínio]   nginx e certificado; uma vez, com o DNS pronto
+#   scripts/publicar.sh lancar [...]        placar à mão; sem argumentos, mostra a ajuda
 #
 # Para voltar no tempo, use `versao` com um commit antigo.
 # Pede `aws login` válido (AWS_PROFILE) e `gh` autenticado. O servidor é o único nó
@@ -82,5 +83,6 @@ case "$acao" in
     servico) no_servidor servico.sh "$@" ;;
     versao) versao "$@" ;;
     dominio) no_servidor dominio.sh "$@" ;;
-    *) sed -n '2,12p' "$0" | sed 's/^# \{0,1\}//'; exit 1 ;;
+    lancar) no_servidor lancar.sh "$@" ;;
+    *) sed -n '2,13p' "$0" | sed 's/^# \{0,1\}//'; exit 1 ;;
 esac

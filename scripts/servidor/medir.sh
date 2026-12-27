@@ -22,4 +22,4 @@ echo "## Certificados"
 ls /etc/letsencrypt/live /etc/letsencrypt/options-ssl-nginx.conf /etc/letsencrypt/ssl-dhparams.pem
 echo "## Copinha"
 ls -ld /var/www/copinha /var/www/copinha/* 2>/dev/null
-systemctl is-active copinha
+systemctl is-active copinha || true

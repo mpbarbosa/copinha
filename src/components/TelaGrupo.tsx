@@ -6,11 +6,13 @@ import { Pagina } from "@/src/components/Pagina";
 import { CLASSE_DE_LINK, Secao } from "@/src/components/Secao";
 import { ACERVO } from "@/src/data/acervo";
 import { Link } from "@/src/navegacao";
+import { usePartidas } from "@/src/partidas";
 import type { Grupo } from "@/src/types";
 import { useAgora } from "@/src/useAgora";
 
 export const TelaGrupo = ({ grupo }: { grupo: Grupo }) => {
   const agora = useAgora();
+  const partidas = usePartidas();
   const sede = ACERVO.sedes.find((item) => item.id === grupo.sede);
 
   return (
@@ -33,7 +35,7 @@ export const TelaGrupo = ({ grupo }: { grupo: Grupo }) => {
         </Cartao>
       </Secao>
       <Secao titulo="Jogos">
-        <ListaDeJogos partidas={jogosDoGrupo(ACERVO.partidas, grupo.numero)} agora={agora} comDia />
+        <ListaDeJogos partidas={jogosDoGrupo(partidas, grupo.numero)} agora={agora} comDia />
       </Secao>
     </Pagina>
   );

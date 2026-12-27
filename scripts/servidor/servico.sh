@@ -5,6 +5,7 @@ set -euo pipefail
 
 PORTA="${1:-3003}"
 BASE=/var/www/copinha
+DADOS=/var/lib/copinha
 UNIDADE=/etc/systemd/system/copinha.service
 
 # O Node padrão deste servidor é de outra versão: exigimos um 22, pelo caminho completo.
@@ -25,6 +26,8 @@ fi
 id copinha > /dev/null 2>&1 || useradd --system --no-create-home --shell /usr/sbin/nologin copinha
 # Arquivos do root: o processo lê o próprio código, mas não consegue alterá-lo.
 install -d -m 755 "$BASE" "$BASE/versoes"
+# Os lançamentos manuais ficam fora das versões, para sobreviver a cada publicação.
+install -d -m 755 "$DADOS"
 
 cat > "$UNIDADE" <<UNIT
 [Unit]
@@ -34,7 +37,7 @@ After=network.target
 [Service]
 User=copinha
 WorkingDirectory=$BASE/atual
-Environment=NODE_ENV=production HOST=127.0.0.1 PORT=$PORTA
+Environment=NODE_ENV=production HOST=127.0.0.1 PORT=$PORTA COPINHA_MANUAL=$DADOS/manual.json
 ExecStart=$NODE --max-old-space-size=128 dist/server.cjs
 Restart=on-failure
 RestartSec=5
@@ -51,4 +54,4 @@ UNIT
 
 systemctl daemon-reload
 systemctl enable copinha
-echo "Serviço pronto na porta $PORTA, com $NODE. Falta instalar uma versão."
+echo "Serviço pronto na porta $PORTA, com $NODE. Agora instale uma versão."

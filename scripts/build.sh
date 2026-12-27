@@ -61,4 +61,6 @@ npx esbuild server.ts \
     --define:__BUILD_TIME__="\"${built_at}\"" \
     --outfile=dist/server.cjs
 
+npx esbuild lancar.ts --bundle --platform=node --format=cjs --outfile=dist/lancar.cjs
+
 echo "Built dist/server.cjs (${sha})"

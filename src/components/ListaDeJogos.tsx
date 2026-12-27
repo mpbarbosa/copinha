@@ -1,4 +1,4 @@
-import { clubeDaVaga, diaDaSemana, diaDe, horaDe } from "@/agenda-core";
+import { clubeDaVaga, diaDaSemana, diaDe, placarOuHora } from "@/agenda-core";
 import { diaCurto, nomeDaVaga } from "@/pagina-core";
 import { Escudo } from "@/src/components/Escudo";
 import { EtiquetaDeCanal, EtiquetaDeSituacao } from "@/src/components/Etiquetas";
@@ -47,7 +47,7 @@ const CartaoDeJogo = ({ partida, agora, comDia }: PropsDoCartao) => {
       </span>
       <span className="grid flex-1 grid-cols-[1fr_auto_1fr] items-center gap-3 px-4 py-4">
         <Lado vaga={partida.mandante} />
-        <span className="font-titulo text-2xl tracking-wide">{horaDe(partida.inicio)}</span>
+        <span className="font-titulo text-2xl tracking-wide">{placarOuHora(partida)}</span>
         <Lado vaga={partida.visitante} direita />
       </span>
       <span className="flex flex-wrap items-center justify-between gap-2 border-t border-borda px-4 py-2.5 text-sm text-tinta-suave">

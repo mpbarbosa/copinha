@@ -13,3 +13,5 @@
 - **Mandante**: o clube da esquerda na tabela. Não indica que joga em casa.
 - **Desempate pendente**: empate que depende de cartões ou sorteio ainda não informados.
 - **Record** e **Record, TV aberta**: a tabela da FPF distingue os dois e não explica o primeiro.
+- **Lançamento**: o que uma pessoa informou sobre um jogo (placar, situação, cartões, horário ou sede).
+  Prevalece sobre qualquer fonte até ser apagado.
