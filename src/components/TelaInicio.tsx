@@ -5,6 +5,7 @@ import { Pagina } from "@/src/components/Pagina";
 import { CLASSE_DE_LINK, Secao } from "@/src/components/Secao";
 import { ACERVO } from "@/src/data/acervo";
 import { Link } from "@/src/navegacao";
+import { usePartidas } from "@/src/partidas";
 import { useAgora } from "@/src/useAgora";
 import { useMeuTime } from "@/src/useMeuTime";
 
@@ -21,6 +22,7 @@ const NUMEROS = [
 ];
 
 const MeuTime = ({ agora }: { agora: Date }) => {
+  const partidas = usePartidas();
   const { meuTime } = useMeuTime();
 
   if (!meuTime) {
@@ -36,7 +38,7 @@ const MeuTime = ({ agora }: { agora: Date }) => {
     );
   }
 
-  const proximo = proximosJogos(jogosDoClube(ACERVO.partidas, meuTime.id), agora);
+  const proximo = proximosJogos(jogosDoClube(partidas, meuTime.id), agora);
   return (
     <Secao
       titulo={`Meu time: ${meuTime.nome}`}
@@ -59,7 +61,7 @@ const MeuTime = ({ agora }: { agora: Date }) => {
 
 export const TelaInicio = () => {
   const agora = useAgora();
-  const proximos = proximosJogos(ACERVO.partidas, agora);
+  const proximos = proximosJogos(usePartidas(), agora);
   const ehHoje = proximos?.dia === diaDe(agora);
 
   return (

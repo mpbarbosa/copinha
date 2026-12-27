@@ -31,6 +31,10 @@ export const diaDe = (instante: Date | string): string => formatoDoDia.format(ne
 export const horaDe = (inicio: string | null): string =>
   inicio ? formatoDaHora.format(new Date(inicio)) : "A definir";
 
+/** O placar, se houver; senão a hora do jogo. */
+export const placarOuHora = ({ gols, inicio }: Pick<Partida, "gols" | "inicio">): string =>
+  gols ? `${gols[0]} × ${gols[1]}` : horaDe(inicio);
+
 /** "sábado, 2 de janeiro" */
 export const diaPorExtenso = (dia: string): string => formatoPorExtenso.format(new Date(dia));
 

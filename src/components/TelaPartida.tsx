@@ -1,4 +1,11 @@
-import { clubeDaVaga, diaDe, diaPorExtenso, horaDe, jogosDoGrupo } from "@/agenda-core";
+import {
+  clubeDaVaga,
+  diaDe,
+  diaPorExtenso,
+  horaDe,
+  jogosDoGrupo,
+  placarOuHora,
+} from "@/agenda-core";
 import { nomeDaPartida, nomeDaVaga } from "@/pagina-core";
 import { Escudo } from "@/src/components/Escudo";
 import { EtiquetaDeCanal, EtiquetaDeSituacao } from "@/src/components/Etiquetas";
@@ -6,6 +13,7 @@ import { ListaDeJogos } from "@/src/components/ListaDeJogos";
 import { CLASSE_DE_LINK, Secao } from "@/src/components/Secao";
 import { ACERVO } from "@/src/data/acervo";
 import { Link } from "@/src/navegacao";
+import { usePartidas } from "@/src/partidas";
 import type { Partida, Vaga } from "@/src/types";
 import { useAgora } from "@/src/useAgora";
 
@@ -26,9 +34,10 @@ const Lado = ({ vaga }: { vaga: Vaga }) => {
 
 export const TelaPartida = ({ partida }: { partida: Partida }) => {
   const agora = useAgora();
+  const partidas = usePartidas();
   const { grupo } = partida;
   const sede = ACERVO.sedes.find((item) => item.id === partida.sede);
-  const doGrupo = grupo ? jogosDoGrupo(ACERVO.partidas, grupo) : [];
+  const doGrupo = grupo ? jogosDoGrupo(partidas, grupo) : [];
 
   return (
     <div className="mx-auto mt-6 max-w-5xl px-4 md:mt-8">
@@ -48,14 +57,16 @@ export const TelaPartida = ({ partida }: { partida: Partida }) => {
         </div>
         <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-3 px-4 py-8">
           <Lado vaga={partida.mandante} />
-          <p className="font-titulo text-3xl tracking-wide md:text-5xl">{horaDe(partida.inicio)}</p>
+          <p className="font-titulo text-3xl tracking-wide md:text-5xl">{placarOuHora(partida)}</p>
           <Lado vaga={partida.visitante} />
         </div>
         <dl className="grid gap-4 border-t border-borda p-4 sm:grid-cols-3">
           <div>
             <dt className="text-sm text-tinta-suave">Data</dt>
             <dd className="font-semibold">
-              {partida.inicio ? diaPorExtenso(diaDe(partida.inicio)) : "A definir"}
+              {partida.inicio
+                ? `${diaPorExtenso(diaDe(partida.inicio))}, ${horaDe(partida.inicio)}`
+                : "A definir"}
             </dd>
           </div>
           <div>

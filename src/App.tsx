@@ -6,6 +6,7 @@ import { Rodape } from "@/src/components/Rodape";
 import { Tela } from "@/src/components/Tela";
 import { ACERVO } from "@/src/data/acervo";
 import { ProvedorDeNavegacao, useNavegacao } from "@/src/navegacao";
+import { ProvedorDePartidas } from "@/src/partidas";
 
 const Moldura = () => {
   const { rota } = useNavegacao();
@@ -33,6 +34,8 @@ const Moldura = () => {
 
 export const App = () => (
   <ProvedorDeNavegacao>
-    <Moldura />
+    <ProvedorDePartidas>
+      <Moldura />
+    </ProvedorDePartidas>
   </ProvedorDeNavegacao>
 );

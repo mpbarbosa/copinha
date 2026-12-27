@@ -21,6 +21,7 @@ import { Pagina } from "@/src/components/Pagina";
 import { CLASSE_DE_LINK, Secao } from "@/src/components/Secao";
 import { ACERVO } from "@/src/data/acervo";
 import { Link } from "@/src/navegacao";
+import { usePartidas } from "@/src/partidas";
 import type { Canal } from "@/src/types";
 import { useAgora } from "@/src/useAgora";
 import { useAtivoAVista } from "@/src/useAtivoAVista";
@@ -36,7 +37,7 @@ const FaixaDeDias = ({ escolhido, hoje }: { escolhido: string; hoje: string }) =
   const faixa = useRef<HTMLElement>(null);
   useAtivoAVista(faixa, escolhido);
   // Um dia sem jogos, aberto pelo endereço, também aparece na faixa.
-  const dias = [...new Set([...diasComJogos(ACERVO.partidas), escolhido])].sort();
+  const dias = [...new Set([...diasComJogos(usePartidas()), escolhido])].sort();
 
   return (
     <nav ref={faixa} aria-label="Dias" className="sem-barra relative -mx-4 overflow-x-auto px-4">
@@ -60,10 +61,11 @@ const FaixaDeDias = ({ escolhido, hoje }: { escolhido: string; hoje: string }) =
 
 export const TelaJogos = ({ dia: pedido, titulo }: { dia: string | null; titulo: string }) => {
   const agora = useAgora();
+  const partidas = usePartidas();
   const [filtros, setFiltros] = useState<Filtros>(SEM_FILTROS);
-  const dia = pedido ?? diaPadrao(ACERVO.partidas, agora) ?? PRIMEIRO_DIA;
+  const dia = pedido ?? diaPadrao(partidas, agora) ?? PRIMEIRO_DIA;
 
-  const doDia = jogosDoDia(ACERVO.partidas, dia);
+  const doDia = jogosDoDia(partidas, dia);
   const jogos = filtrarJogos(doDia, filtros, ACERVO);
   const mudar = (parte: Partial<Filtros>) => setFiltros((atuais) => ({ ...atuais, ...parte }));
 

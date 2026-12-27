@@ -11,6 +11,7 @@ Leia `docs/plano-desenvolvimento.md` (escopo, etapas, decisões) e `CONTEXT.md` 
 - `npm run build` e `npm start`: pacote de produção
 - `npm run test:e2e`: navegador, contra o pacote de produção (rode o build antes). `E2E_CHANNEL=chrome` usa o Chrome instalado
 - `scripts/publicar.sh`: publicação pelo AWS SSM; rode sem argumentos para ver as ações. Só com pedido do usuário
+- `npm run lancar`: placar à mão, em `data/manual.json`. Em produção, `scripts/publicar.sh lancar`; ver `docs/operacao.md`
 - Use Node 22 (`nvm use`)
 
 ## Estrutura

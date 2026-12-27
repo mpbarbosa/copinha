@@ -127,14 +127,14 @@ Tabela FPF (PDF) -> extrair-tabela -> src/data/tabela-fpf.json (versionado)
                                           |
 ESPN -> adaptador -> valida e casa -------+-> junção -> /api/* -> páginas
                                           |
-data/manual.json (no servidor) -----------+   o lançamento manual prevalece
+manual.json (no servidor)      -----------+   o lançamento manual prevalece
 ```
 
 - **A agenda é nossa.** O ESPN só atualiza placar e situação; nunca cria nem remove jogos.
 - **Identificadores próprios:** `g08-3` na fase de grupos e `mm-01` a `mm-63` no mata-mata.
 - **O casamento usa data e par de clubes**, com uma tabela de apelidos (o ESPN escreve
   "Fortaleza" como "Forte S20"). Jogo sem par gera alerta; nunca é adivinhado.
-- **Correção manual sem novo deploy:** o servidor relê `data/manual.json` quando ele muda. É a
+- **Correção manual sem novo deploy:** o servidor relê `manual.json` quando ele muda. É a
   ideia da ADR-0002 do copa2026, que ficou como proposta.
 - **Consulta** a cada 30 s com jogo em andamento e a cada 10 min fora disso, uma única vez para
   todos os visitantes.
@@ -154,13 +154,14 @@ chave-core.ts             resolve as vagas do mata-mata
 agenda-core.ts            jogos por dia, ao vivo e próximos
 espn-core.ts              tradução e validação do ESPN
 manual-core.ts            validação e junção das correções
+lancamento-core.ts        os comandos de lançamento
 clube-core.ts, sede-core.ts, route-core.ts, seo-core.ts
 envelope-core.ts, cache-core.ts, circuit-breaker-core.ts
 partida-store.ts          último estado conhecido, em disco
 src/types.ts              formatos compartilhados
 src/data/                 clubes, grupos, sedes, partidas, apelidos
 src/components/           uma tela por arquivo e peças comuns
-scripts/                  extrair-tabela (feito), lancar-resultado
+scripts/                  extrair-tabela, publicar, servidor/
 tests/, tests/e2e/
 ```
 
@@ -257,14 +258,14 @@ cada par se enfrentando uma vez.
 - [x] Moldura, temas, rotas e peças comuns
 - [x] Início, Jogos, Grupos, Clubes, Clube e Partida
 - [x] `classificacao-core.ts` com todos os critérios do artigo 14
-- [ ] Endereço, servidor e deploy; primeira publicação
+- [x] Endereço, servidor e deploy; primeira publicação
 
 **Pronto quando** o site está no ar com a agenda completa, mesmo sem placares.
 
 ### Etapa 2: placares (até 1/1)
 
 - [ ] Adaptador do ESPN, apelidos dos clubes e memória em disco
-- [ ] Lançamento manual e procedimento de operação escrito
+- [x] Lançamento manual e [procedimento de operação](operacao.md) escrito
 - [ ] Tela Ao vivo, com aviso de dado desatualizado
 - [ ] Ensaio com os 255 resultados de 2026
 - [ ] Congelar mudanças arriscadas na noite de 1/1
@@ -313,9 +314,9 @@ canal, tema escuro. **Não cortar:** agenda, grupos, lançamento manual e deploy
 ## 9. Publicação
 
 Os dois sites de referência resolvem para o mesmo endereço IP. A proposta é usar esse servidor, em
-`copinha.mpbarbosa.com`, nome que ainda não existe no DNS.
+`copinha.mpbarbosa.com`, no ar desde 27/12.
 
-- **Porta própria** (3003, a confirmar com `medir`), aberta só para o nginx local.
+- **Porta própria** (3003), aberta só para o nginx local.
 - **Sem `default_server`:** outro site já o declara, e dois blocos assim na mesma porta impedem o
   nginx de carregar. Uma configuração recusada é desfeita antes de o nginx recarregar.
 - **Node 22 com caminho explícito**, pois o padrão desse servidor é outro.

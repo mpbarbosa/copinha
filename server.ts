@@ -8,6 +8,8 @@ import { createServer } from "node:http";
 import path from "node:path";
 import express, { type Request, type Response } from "express";
 
+import { aplicarManual } from "@/manual-core";
+import { ARQUIVO_MANUAL, criarLeitor } from "@/manual-store";
 import { comTitulo, tituloDoDocumento } from "@/pagina-core";
 import { resolverRota } from "@/route-core";
 import { ACERVO } from "@/src/data/acervo";
@@ -25,10 +27,13 @@ const porta = Number(process.env.PORT ?? 3000);
 /** Em produção, `127.0.0.1`: só o nginx alcança o processo. */
 const endereco = process.env.HOST ?? "0.0.0.0";
 
+const lerLancamentos = criarLeitor(ARQUIVO_MANUAL);
+
 const app = express();
 app.disable("x-powered-by");
 
 app.get("/api/health", (_req, res) => {
+  const { manual, problemas } = lerLancamentos();
   res.set("Cache-Control", "no-store").json({
     status: "ok",
     servico: "copinha",
@@ -38,17 +43,28 @@ app.get("/api/health", (_req, res) => {
     clubes: CLUBES.length,
     grupos: GRUPOS.length,
     partidas: PARTIDAS.length,
+    manual: {
+      lancamentos: Object.keys(manual.partidas).length,
+      sorteios: Object.keys(manual.sorteios).length,
+      atualizadoEm: manual.atualizadoEm,
+      problemas,
+    },
   });
 });
 
 app.get("/api/partidas", (_req, res) => {
+  const { manual } = lerLancamentos();
+  const lancado = Object.keys(manual.partidas).length > 0;
   const resposta: Envelope<Partida[]> = {
-    source: "tabela-fpf",
-    note: "Tabela da 1ª fase publicada pela FPF. Ainda sem placares.",
-    updatedAt: TABELA_ATUALIZADA_EM,
-    data: PARTIDAS,
+    source: lancado ? "lancamento-manual" : "tabela-fpf",
+    note: lancado
+      ? "Tabela da 1ª fase publicada pela FPF, com placares e mudanças lançados à mão."
+      : "Tabela da 1ª fase publicada pela FPF. Ainda sem placares.",
+    updatedAt: (lancado && manual.atualizadoEm) || TABELA_ATUALIZADA_EM,
+    data: aplicarManual(PARTIDAS, manual),
   };
-  res.json(resposta);
+  // Guardar é permitido, mas sempre perguntando antes: o ETag responde 304.
+  res.set("Cache-Control", "no-cache").json(resposta);
 });
 
 app.use("/api", (_req, res) => {

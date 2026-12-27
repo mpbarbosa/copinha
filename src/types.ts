@@ -58,9 +58,27 @@ export interface Partida {
   canais: Canal[];
 }
 
+/** O que uma pessoa informou sobre um jogo. Campo ausente não altera a tabela. */
+export interface Lancamento {
+  situacao?: Situacao;
+  gols?: [number, number];
+  cartoes?: Partida["cartoes"];
+  /** Novo horário, em UTC. */
+  inicio?: string;
+  sede?: string;
+}
+
+/** Conteúdo de `manual.json`, gravado pelo comando `lancar` e só lido pelo site. */
+export interface Manual {
+  atualizadoEm: string | null;
+  partidas: Record<string, Lancamento>;
+  /** Por número do grupo: os clubes empatados, na ordem sorteada pela FPF. */
+  sorteios: Record<string, string[]>;
+}
+
 /** Toda resposta de dados diz de onde veio e de quando é. */
 export interface Envelope<T> {
-  source: "tabela-fpf";
+  source: "tabela-fpf" | "lancamento-manual";
   note: string;
   updatedAt: string;
   data: T;

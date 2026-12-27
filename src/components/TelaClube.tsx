@@ -7,12 +7,14 @@ import { Pagina } from "@/src/components/Pagina";
 import { CLASSE_DE_LINK, Secao } from "@/src/components/Secao";
 import { ACERVO } from "@/src/data/acervo";
 import { Link } from "@/src/navegacao";
+import { usePartidas } from "@/src/partidas";
 import type { Clube } from "@/src/types";
 import { useAgora } from "@/src/useAgora";
 import { useMeuTime } from "@/src/useMeuTime";
 
 export const TelaClube = ({ clube }: { clube: Clube }) => {
   const agora = useAgora();
+  const partidas = usePartidas();
   const { meuTime, escolher } = useMeuTime();
   const ehMeuTime = meuTime?.id === clube.id;
   const grupo = ACERVO.grupos.find((item) => item.clubes.includes(clube.id))!;
@@ -41,7 +43,7 @@ export const TelaClube = ({ clube }: { clube: Clube }) => {
       </button>
 
       <Secao titulo="Jogos">
-        <ListaDeJogos partidas={jogosDoClube(ACERVO.partidas, clube.id)} agora={agora} comDia />
+        <ListaDeJogos partidas={jogosDoClube(partidas, clube.id)} agora={agora} comDia />
       </Secao>
       <Secao
         titulo="Adversários no grupo"

@@ -1,0 +1,99 @@
+# Operação: placares lançados à mão
+
+Como manter o site certo durante o torneio. O lançamento chega ao servidor sem publicar uma versão
+nova, e as páginas abertas o mostram em até 30 segundos. O placar lançado prevalece sobre qualquer
+outra fonte até ser apagado.
+
+## Antes de cada dia de jogos
+
+1. Entre no console da AWS no navegador e renove a sessão. Ela expira, então faça isso com folga.
+
+   ```bash
+   aws login --profile mpb
+   ```
+
+2. Na pasta do projeto, deixe a sessão escolhida e crie um atalho. Valem só para aquela janela.
+
+   ```bash
+   export AWS_PROFILE=mpb
+   ```
+
+   ```bash
+   lancar() { scripts/publicar.sh lancar "$@"; }
+   ```
+
+3. Liste os jogos do dia. O código de cada um (`g03-1`) é usado em todos os lançamentos.
+
+   ```bash
+   lancar mostrar 2027-01-02
+   ```
+
+`lancar` sem mais nada mostra todos os comandos.
+
+## Durante os jogos
+
+O placar segue a ordem mostrada na lista: primeiro o clube da esquerda.
+
+| Aconteceu | Comando |
+|---|---|
+| Começou | `lancar ao-vivo g03-1 0x0` |
+| Saiu gol | `lancar ao-vivo g03-1 1x0` |
+| Terminou | `lancar encerrado g03-1 2x1` |
+| Lancei errado | repita o comando com o valor certo |
+| Lancei no jogo errado | `lancar apagar g03-1` |
+
+- **Leia a resposta.** Ela mostra o jogo antes e agora, com os nomes dos clubes.
+- **Encerre todos os jogos.** Um jogo esquecido como `ao-vivo` continua assim no site.
+- **Só lance o que você confirmou** na transmissão ou no site da FPF. Sem informação, não lance: o
+  site mostra "Sem placar ainda", que é a verdade.
+- **Se faltar gente**, lance só os encerrados. É o que mais importa.
+- O comando recusa placar de jogo que ainda não começou, porque quase sempre é código trocado.
+
+## Fim do dia
+
+1. Repita `lancar mostrar <dia>`. Nenhum jogo deve estar `ao vivo` ou `agendado`.
+2. Confira os placares com o site da FPF.
+3. Confira se o site está saudável. Em `manual`, `problemas` deve ser `[]`.
+
+   ```bash
+   curl -s https://copinha.mpbarbosa.com/api/health
+   ```
+
+## Desempate, ao fim de cada grupo
+
+`lancar grupo 8` mostra a classificação e, em cada empate, o que falta informar.
+
+- **Falta "cartões":** lance os cartões dos três jogos de cada clube empatado, pela súmula. Primeiro
+  os vermelhos, depois os amarelos, sempre na ordem mandante x visitante:
+  `lancar cartoes g08-1 0x1 2x3`.
+- **Falta "sorteio":** a FPF sorteia em público. Lance os clubes na ordem sorteada, com os códigos
+  que o próprio comando mostrou: `lancar sorteio 8 corinthians tirol`. Nunca lance uma ordem suposta.
+
+## Mudanças da FPF
+
+| Mudou | Comando |
+|---|---|
+| Horário | `lancar horario g08-1 2027-01-04 15:00` (de Brasília) |
+| Sede | `lancar sede g08-1 franca` (códigos em `lancar sedes`) |
+| Adiado, sem nova data | `lancar adiado g08-1` |
+| Remarcado | `lancar horario ...`; o jogo volta a "agendado" |
+| W.O. | `lancar wo g08-1 3x0`; sem o placar, se a FPF não o informar |
+
+Mudança de canal, estádio fora das 32 sedes e jogos do mata-mata ainda pedem mudança no código.
+
+## Se algo falhar
+
+| Sintoma | O que fazer |
+|---|---|
+| "Your session has expired" | `aws login --profile mpb` |
+| O comando não respondeu | `lancar mostrar <jogo>` diz se ele foi gravado; repetir não faz mal |
+| Lancei, mas o site não mudou | Espere 30 segundos e veja `problemas` em `/api/health` |
+| "está ilegível" ou "Corrija" | O site segue no ar com o último estado bom. Não edite às pressas: veja abaixo |
+
+Os dados ficam no servidor, em `/var/lib/copinha`, fora das versões do site:
+
+- `manual.json`: os lançamentos em vigor.
+- `historico.log`: todos os comandos gravados, com a hora. Se `manual.json` se perder, mova-o para
+  outro nome e repita os comandos do histórico.
+
+Cada comando é uma chamada do AWS SSM, cobrada em cerca de US$ 0,002.
