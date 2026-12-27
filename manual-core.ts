@@ -41,7 +41,8 @@ const defeitoDoLancamento = (valor: unknown, { sedes }: Pick<Acervo, "sedes">): 
   if (!gols && (situacao === "ao-vivo" || situacao === "encerrado")) return "falta o placar";
   if (situacao === "wo" && ehPar(gols) && gols[0] === gols[1]) return "W.O. não termina empatado";
   if (cartoes !== undefined) {
-    if (!gols) return "cartões em jogo sem placar";
+    // Sem situação lançada, os cartões completam o placar que veio do ESPN.
+    if (!gols && situacao !== undefined) return "cartões em jogo sem placar";
     if (!ehObjeto(cartoes) || !ehPar(cartoes.vermelhos) || !ehPar(cartoes.amarelos))
       return "cartões inválidos";
   }
@@ -105,9 +106,19 @@ export const lerManual = (bruto: unknown, acervo: Acervo): Leitura => {
   };
 };
 
-/** A tabela com os lançamentos por cima. Não cria nem remove jogos. */
+/**
+ * A tabela, já com os placares do ESPN, e os lançamentos por cima. Não cria nem remove jogos.
+ * Quem lança a situação responde pelo placar inteiro: nada do ESPN se mistura a ele.
+ */
 export const aplicarManual = (partidas: Partida[], { partidas: lancados }: Manual): Partida[] =>
   partidas.map((partida) => {
     const lancamento = lancados[partida.id];
-    return lancamento ? { ...partida, ...lancamento } : partida;
+    if (!lancamento) return partida;
+    if (lancamento.situacao) {
+      const { penaltis: _penaltis, cartoes: _cartoes, ...resto } = partida;
+      return { ...resto, gols: null, ...lancamento };
+    }
+    // Nova data para um jogo adiado: ele volta à agenda.
+    const remarcado = lancamento.inicio && partida.situacao === "adiado";
+    return { ...partida, ...(remarcado && { situacao: "agendado" }), ...lancamento };
   });

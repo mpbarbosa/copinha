@@ -4,6 +4,24 @@ Como manter o site certo durante o torneio. O lançamento chega ao servidor sem 
 nova, e as páginas abertas o mostram em até 30 segundos. O placar lançado prevalece sobre qualquer
 outra fonte até ser apagado.
 
+## Com o ESPN funcionando
+
+O site lê os placares do ESPN sozinho, a cada 30 segundos durante os jogos. Lance à mão só o que ele
+não trouxer, trouxer errado ou não informar: cartões, sorteio, W.O. e mudanças de data ou sede.
+
+- **Lançou `ao-vivo` ou `encerrado`? O ESPN deixa de valer para aquele jogo.** Quando ele se
+  recuperar, use `lancar apagar <jogo>` para voltar a segui-lo.
+- **Cartões não precisam do placar:** `lancar cartoes` completa o que veio do ESPN.
+- **Veja `/api/health` antes e durante os jogos:**
+
+| Campo | O que fazer |
+|---|---|
+| `espn.avisos` com "clube desconhecido" | Acrescente o número entre parênteses em `src/data/apelidos-espn.ts` e publique. Até lá, lance à mão |
+| `espn.avisos` com "na tabela é" | O horário do ESPN difere do nosso. Confira na FPF |
+| `espn.avisos` com "situação sem tradução" | Provável W.O. ou jogo interrompido. Confira na FPF e lance à mão |
+| `espn.falhasSeguidas` acima de 0 | O ESPN não responde. Ficam os últimos placares; lance à mão se demorar |
+| `manual.divergemDoEspn` | Jogo que o ESPN encerrou com outro resultado. Confira e corrija ou apague o lançamento |
+
 ## Antes de cada dia de jogos
 
 1. Entre no console da AWS no navegador e renove a sessão. Ela expira, então faça isso com folga.
@@ -40,7 +58,7 @@ O placar segue a ordem mostrada na lista: primeiro o clube da esquerda.
 | Saiu gol | `lancar ao-vivo g03-1 1x0` |
 | Terminou | `lancar encerrado g03-1 2x1` |
 | Lancei errado | repita o comando com o valor certo |
-| Lancei no jogo errado | `lancar apagar g03-1` |
+| Lancei no jogo errado | `lancar apagar g03-1` (apaga também cartões, horário e sede lançados) |
 
 - **Leia a resposta.** Ela mostra o jogo antes e agora, com os nomes dos clubes.
 - **Encerre todos os jogos.** Um jogo esquecido como `ao-vivo` continua assim no site.

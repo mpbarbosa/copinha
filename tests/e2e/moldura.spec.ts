@@ -55,7 +55,10 @@ test("o ícone do site é servido", async ({ request }) => {
 test("nenhuma página estoura a largura, tem alvo pequeno ou registra erro", async ({ page }) => {
   const erros: string[] = [];
   page.on("pageerror", (erro) => erros.push(erro.message));
-  page.on("requestfailed", (pedido) => erros.push(pedido.url()));
+  page.on("requestfailed", (pedido) => {
+    // Trocar de página cancela a consulta em andamento; isso não é defeito.
+    if (pedido.failure()?.errorText !== "net::ERR_ABORTED") erros.push(pedido.url());
+  });
   for (const caminho of PAGINAS) {
     await page.goto(caminho);
     await expect(page.getByRole("heading", { level: 1 })).toBeVisible();

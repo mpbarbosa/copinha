@@ -8,6 +8,8 @@ import { createServer } from "node:http";
 import path from "node:path";
 import express, { type Request, type Response } from "express";
 
+import { aplicarEspn, divergencias } from "@/espn-core";
+import { ARQUIVO_ESPN, criarConsultor, ENDERECO_ESPN } from "@/espn-store";
 import { aplicarManual } from "@/manual-core";
 import { ARQUIVO_MANUAL, criarLeitor } from "@/manual-store";
 import { comTitulo, tituloDoDocumento } from "@/pagina-core";
@@ -28,6 +30,13 @@ const porta = Number(process.env.PORT ?? 3000);
 const endereco = process.env.HOST ?? "0.0.0.0";
 
 const lerLancamentos = criarLeitor(ARQUIVO_MANUAL);
+const espn = criarConsultor({ arquivo: ARQUIVO_ESPN, endereco: ENDERECO_ESPN }, () =>
+  partidasAtuais(),
+);
+
+/** Tabela da FPF, placares do ESPN por cima e, por último, o que foi lançado à mão. */
+const partidasAtuais = (): Partida[] =>
+  aplicarManual(aplicarEspn(PARTIDAS, espn.memoria()), lerLancamentos().manual);
 
 const app = express();
 app.disable("x-powered-by");
@@ -48,20 +57,29 @@ app.get("/api/health", (_req, res) => {
       sorteios: Object.keys(manual.sorteios).length,
       atualizadoEm: manual.atualizadoEm,
       problemas,
+      divergemDoEspn: divergencias(espn.memoria(), manual),
     },
+    espn: espn.saude(),
   });
 });
 
 app.get("/api/partidas", (_req, res) => {
   const { manual } = lerLancamentos();
+  const { mudouEm, placares } = espn.memoria();
   const lancado = Object.keys(manual.partidas).length > 0;
+  const doEspn = Object.keys(placares).length > 0;
+  const acrescimos = [
+    ...(doEspn ? ["placares do ESPN"] : []),
+    ...(lancado ? ["mudanças lançadas à mão"] : []),
+  ];
+  const datas = [TABELA_ATUALIZADA_EM, doEspn && mudouEm, lancado && manual.atualizadoEm];
   const resposta: Envelope<Partida[]> = {
-    source: lancado ? "lancamento-manual" : "tabela-fpf",
-    note: lancado
-      ? "Tabela da 1ª fase publicada pela FPF, com placares e mudanças lançados à mão."
+    source: lancado ? "lancamento-manual" : doEspn ? "espn" : "tabela-fpf",
+    note: acrescimos.length
+      ? `Tabela da 1ª fase publicada pela FPF, com ${acrescimos.join(" e ")}.`
       : "Tabela da 1ª fase publicada pela FPF. Ainda sem placares.",
-    updatedAt: (lancado && manual.atualizadoEm) || TABELA_ATUALIZADA_EM,
-    data: aplicarManual(PARTIDAS, manual),
+    updatedAt: datas.filter((data) => typeof data === "string").sort().at(-1)!,
+    data: partidasAtuais(),
   };
   // Guardar é permitido, mas sempre perguntando antes: o ETag responde 304.
   res.set("Cache-Control", "no-cache").json(resposta);
@@ -113,6 +131,7 @@ const iniciar = async () => {
 
   http.listen(porta, endereco, () => {
     console.log(`Copinha 2027 em http://localhost:${porta} (${sha})`);
+    espn.iniciar();
   });
 };
 

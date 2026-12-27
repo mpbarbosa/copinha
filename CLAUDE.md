@@ -21,7 +21,8 @@ Leia `docs/plano-desenvolvimento.md` (escopo, etapas, decisões) e `CONTEXT.md` 
 - `scripts/servidor/`: o que roda no servidor de produção, como root. O servidor é dividido com outros sites.
 - `src/types.ts`: formatos compartilhados. Comece por aqui.
 - `src/data/tabela-fpf.json`: gerado por `scripts/extrair-tabela.py`; não edite à mão.
-- `src/data/clubes.ts` e `sedes.ts`: mantidos à mão.
+- `src/data/clubes.ts`, `sedes.ts` e `apelidos-espn.ts`: mantidos à mão.
+- Ordem das fontes: tabela da FPF, ESPN por cima, lançamento manual por último. `COPINHA_ESPN_URL=""` desliga o ESPN.
 
 ## Regras
 
