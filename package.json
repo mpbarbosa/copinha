@@ -12,7 +12,8 @@
     "start": "NODE_ENV=production node dist/server.cjs",
     "clean": "rm -rf dist",
     "lint": "tsc --noEmit",
-    "test:unit": "node --import tsx --test tests/*.test.ts"
+    "test:unit": "node --import tsx --test tests/*.test.ts",
+    "test:e2e": "playwright test"
   },
   "dependencies": {
     "express": "^5.2.1",
@@ -20,6 +21,10 @@
     "react-dom": "^19.3.0"
   },
   "devDependencies": {
+    "@fontsource/anton": "^6.0.1",
+    "@fontsource/archivo-narrow": "^6.0.1",
+    "@fontsource/jetbrains-mono": "^6.0.1",
+    "@playwright/test": "^1.66.1",
     "@tailwindcss/vite": "^4.1.14",
     "@types/express": "^5.0.6",
     "@types/node": "^22.20.4",

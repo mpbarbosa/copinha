@@ -1,13 +1,38 @@
-import { CLUBES } from "@/src/data/clubes";
-import { GRUPOS, PARTIDAS } from "@/src/data/tabela";
+import { useEffect } from "react";
 
-/** Página provisória: prova que dados e build funcionam. As telas vêm na Etapa 1. */
+import { tituloDoDocumento } from "@/pagina-core";
+import { Cabecalho } from "@/src/components/Cabecalho";
+import { Rodape } from "@/src/components/Rodape";
+import { Tela } from "@/src/components/Tela";
+import { ACERVO } from "@/src/data/acervo";
+import { ProvedorDeNavegacao, useNavegacao } from "@/src/navegacao";
+
+const Moldura = () => {
+  const { rota } = useNavegacao();
+
+  useEffect(() => {
+    document.title = tituloDoDocumento(rota, ACERVO);
+  }, [rota]);
+
+  return (
+    <>
+      <a
+        href="#conteudo"
+        className="sr-only z-[60] rounded-md bg-destaque px-4 py-3 text-sobre-destaque focus:not-sr-only focus:fixed focus:left-2 focus:top-2"
+      >
+        Pular para o conteúdo
+      </a>
+      <Cabecalho />
+      <main id="conteudo" tabIndex={-1} className="min-h-[60vh] outline-none">
+        <Tela rota={rota} />
+      </main>
+      <Rodape />
+    </>
+  );
+};
+
 export const App = () => (
-  <main className="mx-auto max-w-5xl p-4">
-    <h1 className="text-2xl font-bold">Copinha 2027</h1>
-    <p>
-      {CLUBES.length} clubes, {GRUPOS.length} grupos e {PARTIDAS.length} jogos na 1ª fase. Site em
-      construção.
-    </p>
-  </main>
+  <ProvedorDeNavegacao>
+    <Moldura />
+  </ProvedorDeNavegacao>
 );

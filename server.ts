@@ -6,8 +6,11 @@
 import { readFileSync } from "node:fs";
 import { createServer } from "node:http";
 import path from "node:path";
-import express from "express";
+import express, { type Request, type Response } from "express";
 
+import { comTitulo, tituloDoDocumento } from "@/pagina-core";
+import { resolverRota } from "@/route-core";
+import { ACERVO } from "@/src/data/acervo";
 import { CLUBES } from "@/src/data/clubes";
 import { GRUPOS, PARTIDAS, TABELA_ATUALIZADA_EM } from "@/src/data/tabela";
 import type { Envelope, Partida } from "@/src/types";
@@ -19,6 +22,8 @@ const sha = typeof __BUILD_SHA__ === "string" ? __BUILD_SHA__ : "dev";
 const builtAt = typeof __BUILD_TIME__ === "string" ? __BUILD_TIME__ : null;
 const emProducao = process.env.NODE_ENV === "production";
 const porta = Number(process.env.PORT ?? 3000);
+/** Em produção, `127.0.0.1`: só o nginx alcança o processo. */
+const endereco = process.env.HOST ?? "0.0.0.0";
 
 const app = express();
 app.disable("x-powered-by");
@@ -50,6 +55,15 @@ app.use("/api", (_req, res) => {
   res.status(404).json({ erro: "Rota inexistente." });
 });
 
+/** A página de uma rota, com o título dela e 404 quando o endereço não existe. */
+const enviarPagina = (req: Request, res: Response, html: string) => {
+  const rota = resolverRota(req.path, ACERVO);
+  res
+    .status(rota.secao === "nao-encontrada" ? 404 : 200)
+    .type("html")
+    .send(comTitulo(html, tituloDoDocumento(rota, ACERVO)));
+};
+
 const iniciar = async () => {
   const http = createServer(app);
 
@@ -61,19 +75,27 @@ const iniciar = async () => {
     app.use("/assets", (_req, res) => {
       res.sendStatus(404);
     });
-    app.use((_req, res) => {
-      res.type("html").send(pagina);
+    app.get("/favicon.svg", (_req, res) => {
+      // `root`: num caminho absoluto, uma pasta oculta acima do projeto daria 404.
+      res.sendFile("favicon.svg", { root: dist });
     });
+    app.use((req, res) => enviarPagina(req, res, pagina));
   } else {
     const { createServer: criarVite } = await import("vite");
     const vite = await criarVite({
       server: { middlewareMode: true, hmr: { server: http } },
-      appType: "spa",
+      // "custom": com "spa" o Vite responderia 200 a tudo, sem título nem 404.
+      appType: "custom",
     });
     app.use(vite.middlewares);
+    app.use(async (req, res) => {
+      const modelo = readFileSync(path.join(process.cwd(), "index.html"), "utf8");
+      // Caminho fixo: um endereço com escape inválido derrubaria o Vite.
+      enviarPagina(req, res, await vite.transformIndexHtml("/", modelo));
+    });
   }
 
-  http.listen(porta, () => {
+  http.listen(porta, endereco, () => {
     console.log(`Copinha 2027 em http://localhost:${porta} (${sha})`);
   });
 };
