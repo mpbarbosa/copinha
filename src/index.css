@@ -1,0 +1,93 @@
+@import "tailwindcss";
+@import "@fontsource/anton/latin-400.css";
+@import "@fontsource/archivo-narrow/latin-400.css";
+@import "@fontsource/archivo-narrow/latin-600.css";
+@import "@fontsource/archivo-narrow/latin-700.css";
+@import "@fontsource/jetbrains-mono/latin-400.css";
+@import "@fontsource/jetbrains-mono/latin-700.css";
+
+/*
+ * Cores por significado, com a paleta do copa2026. Componentes nunca citam um tom
+ * nem perguntam qual é o tema: só os valores abaixo mudam. Os pares de texto e
+ * fundo têm contraste verificado em tests/contraste.test.ts, que lê este arquivo.
+ */
+:root,
+[data-tema="claro"] {
+  color-scheme: light;
+  --fundo: #f4f7f6;
+  --superficie: #ffffff;
+  --trilho: #f1f5f9;
+  --selecionado: #ffffff;
+  --borda: #e2e8f0;
+  --tinta: #0f172a;
+  --tinta-suave: #475569;
+  --tinta-selecionada: #020617;
+  --destaque: #007a2e;
+  --sobre-destaque: #ffffff;
+  --alerta: #92400e;
+  --perigo: #be123c;
+}
+
+[data-tema="escuro"] {
+  color-scheme: dark;
+  --fundo: #0a0c0c;
+  --superficie: #121414;
+  --trilho: #242727;
+  --selecionado: #171a1c;
+  --borda: #303434;
+  --tinta: #f1f5f9;
+  --tinta-suave: #bfc9bf;
+  --tinta-selecionada: #ffd84d;
+  --destaque: #00e476;
+  --sobre-destaque: #06281a;
+  --alerta: #fcd34d;
+  --perigo: #fda4af;
+}
+
+@theme inline {
+  --color-fundo: var(--fundo);
+  --color-superficie: var(--superficie);
+  --color-trilho: var(--trilho);
+  --color-selecionado: var(--selecionado);
+  --color-borda: var(--borda);
+  --color-tinta: var(--tinta);
+  --color-tinta-suave: var(--tinta-suave);
+  --color-tinta-selecionada: var(--tinta-selecionada);
+  --color-destaque: var(--destaque);
+  --color-sobre-destaque: var(--sobre-destaque);
+  --color-alerta: var(--alerta);
+  --color-perigo: var(--perigo);
+
+  --font-titulo: "Anton", sans-serif;
+  --font-texto: "Archivo Narrow", sans-serif;
+  --font-dados: "JetBrains Mono", monospace;
+}
+
+@layer base {
+  body {
+    background: var(--fundo);
+    color: var(--tinta);
+    font-family: "Archivo Narrow", sans-serif;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--destaque);
+    outline-offset: 2px;
+  }
+}
+
+@utility sem-barra {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

@@ -1,0 +1,1762 @@
+[
+  {
+    "grupo": 1,
+    "sede": "VOTUPORANGA",
+    "estadio": "Arena Dr. Plínio Marin",
+    "jogos": [
+      {
+        "numero": 1,
+        "data": "2027-01-03",
+        "hora": "16:00",
+        "mandante": "CA VOTUPORANGUENSE SP",
+        "visitante": "PAULISTANO FC MT",
+        "canal": "paulistao"
+      },
+      {
+        "numero": 2,
+        "data": "2027-01-03",
+        "hora": "18:15",
+        "mandante": "FORTALEZA EC CE",
+        "visitante": "MIRASSOL FC SP",
+        "canal": "paulistao"
+      },
+      {
+        "numero": 65,
+        "data": "2027-01-06",
+        "hora": "18:45",
+        "mandante": "CA VOTUPORANGUENSE SP",
+        "visitante": "MIRASSOL FC SP",
+        "canal": "paulistao"
+      },
+      {
+        "numero": 66,
+        "data": "2027-01-06",
+        "hora": "21:00",
+        "mandante": "PAULISTANO FC MT",
+        "visitante": "FORTALEZA EC CE",
+        "canal": "paulistao"
+      },
+      {
+        "numero": 129,
+        "data": "2027-01-09",
+        "hora": "16:00",
+        "mandante": "MIRASSOL FC SP",
+        "visitante": "PAULISTANO FC MT",
+        "canal": "paulistao"
+      },
+      {
+        "numero": 130,
+        "data": "2027-01-09",
+        "hora": "18:15",
+        "mandante": "CA VOTUPORANGUENSE SP",
+        "visitante": "FORTALEZA EC CE",
+        "canal": "paulistao"
+      }
+    ]
+  },
+  {
+    "grupo": 2,
+    "sede": "JOSÉ BONIFÁCIO",
+    "estadio": "Estádio Antônio Pereira Braga",
+    "jogos": [
+      {
+        "numero": 3,
+        "data": "2027-01-03",
+        "hora": "12:45",
+        "mandante": "JOSÉ BONIFÁCIO FC SP",
+        "visitante": "OLÍMPICO EC SE",
+        "canal": "paulistao"
+      },
+      {
+        "numero": 4,
+        "data": "2027-01-03",
+        "hora": "15:00",
+        "mandante": "AMÉRICA FC RJ",
+        "visitante": "GUARANI FC SP",
+        "canal": "paulistao"
+      },
+      {
+        "numero": 67,
+        "data": "2027-01-06",
+        "hora": "08:45",
+        "mandante": "JOSÉ BONIFÁCIO FC SP",
+        "visitante": "GUARANI FC SP",
+        "canal": "paulistao"
+      },
+      {
+        "numero": 68,
+        "data": "2027-01-06",
+        "hora": "11:00",
+        "mandante": "OLÍMPICO EC SE",
+        "visitante": "AMÉRICA FC RJ",
+        "canal": "paulistao"
+      },
+      {
+        "numero": 131,
+        "data": "2027-01-09",
+        "hora": "12:45",
+        "mandante": "GUARANI FC SP",
+        "visitante": "OLÍMPICO EC SE",
+        "canal": "paulistao"
+      },
+      {
+        "numero": 132,
+        "data": "2027-01-09",
+        "hora": "15:00",
+        "mandante": "JOSÉ BONIFÁCIO FC SP",
+        "visitante": "AMÉRICA FC RJ",
+        "canal": "paulistao"
+      }
+    ]
+  },
+  {
+    "grupo": 3,
+    "sede": "SÃO JOSÉ DO RIO PRETO",
+    "estadio": "Estádio Benedito Teixeira",
+    "jogos": [
+      {
+        "numero": 5,
+        "data": "2027-01-02",
+        "hora": "12:45",
+        "mandante": "AMÉRICA FC SP",
+        "visitante": "ATHLETIC CLUB SAF MG",
+        "canal": "paulistao"
+      },
+      {
+        "numero": 6,
+        "data": "2027-01-02",
+        "hora": "15:00",
+        "mandante": "GRÊMIO FBPA RS",
+        "visitante": "ARAUCÁRIA SAF PR",
+        "canal": "paulistao"
+      },
+      {
+        "numero": 69,
+        "data": "2027-01-05",
+        "hora": "08:45",
+        "mandante": "AMÉRICA FC SP",
+        "visitante": "ARAUCÁRIA SAF PR",
+        "canal": "paulistao"
+      },
+      {
+        "numero": 70,
+        "data": "2027-01-05",
+        "hora": "11:00",
+        "mandante": "ATHLETIC CLUB SAF MG",
+        "visitante": "GRÊMIO FBPA RS",
+        "canal": "paulistao"
+      },
+      {
+        "numero": 133,
+        "data": "2027-01-08",
+        "hora": "08:45",
+        "mandante": "ARAUCÁRIA SAF PR",
+        "visitante": "ATHLETIC CLUB SAF MG",
+        "canal": "paulistao"
+      },
+      {
+        "numero": 134,
+        "data": "2027-01-08",
+        "hora": "11:00",
+        "mandante": "AMÉRICA FC SP",
+        "visitante": "GRÊMIO FBPA RS",
+        "canal": "cazetv"
+      }
+    ]
+  },
+  {
+    "grupo": 4,
+    "sede": "OLÍMPIA",
+    "estadio": "Estádio Municipal Maria Tereza Breda",
+    "jogos": [
+      {
+        "numero": 7,
+        "data": "2027-01-03",
+        "hora": "17:45",
+        "mandante": "OLÍMPIA FC SP",
+        "visitante": "JUVENTUDE SAMAS MA",
+        "canal": "paulistao"
+      },
+      {
+        "numero": 8,
+        "data": "2027-01-03",
+        "hora": "20:00",
+        "mandante": "GOIÁS EC GO",
+        "visitante": "RED BULL BRAGANTINO SP",
+        "canal": "paulistao"
+      },
+      {
+        "numero": 71,
+        "data": "2027-01-06",
+        "hora": "16:45",
+        "mandante": "JUVENTUDE SAMAS MA",
+        "visitante": "GOIÁS EC GO",
+        "canal": "paulistao"
+      },
+      {
+        "numero": 72,
+        "data": "2027-01-06",
+        "hora": "19:00",
+        "mandante": "OLÍMPIA FC SP",
+        "visitante": "RED BULL BRAGANTINO SP",
+        "canal": "paulistao"
+      },
+      {
+        "numero": 135,
+        "data": "2027-01-09",
+        "hora": "18:45",
+        "mandante": "RED BULL BRAGANTINO SP",
+        "visitante": "JUVENTUDE SAMAS MA",
+        "canal": "paulistao"
+      },
+      {
+        "numero": 136,
+        "data": "2027-01-09",
+        "hora": "21:00",
+        "mandante": "OLÍMPIA FC SP",
+        "visitante": "GOIÁS EC GO",
+        "canal": "paulistao"
+      }
+    ]
+  },
+  {
+    "grupo": 5,
+    "sede": "ASSIS",
+    "estadio": "Estádio Antônio Viana da Silva",
+    "jogos": [
+      {
+        "numero": 9,
+        "data": "2027-01-03",
+        "hora": "16:00",
+        "mandante": "EC VITÓRIA SAF BA",
+        "visitante": "CSA AL",
+        "canal": "paulistao"
+      },
+      {
+        "numero": 10,
+        "data": "2027-01-03",
+        "hora": "18:15",
+        "mandante": "VOCEM SP",
+        "visitante": "FLUMINENSE EC PI",
+        "canal": "paulistao"
+      },
+      {
+        "numero": 73,
+        "data": "2027-01-06",
+        "hora": "16:00",
+        "mandante": "VOCEM SP",
+        "visitante": "CSA AL",
+        "canal": "paulistao"
+      },
+      {
+        "numero": 74,
+        "data": "2027-01-06",
+        "hora": "18:45",
+        "mandante": "FLUMINENSE EC PI",
+        "visitante": "EC VITÓRIA SAF BA",
+        "canal": "paulistao"
+      },
+      {
+        "numero": 137,
+        "data": "2027-01-09",
+        "hora": "16:00",
+        "mandante": "CSA AL",
+        "visitante": "FLUMINENSE EC PI",
+        "canal": "paulistao"
+      },
+      {
+        "numero": 138,
+        "data": "2027-01-09",
+        "hora": "18:15",
+        "mandante": "VOCEM SP",
+        "visitante": "EC VITÓRIA SAF BA",
+        "canal": "paulistao"
+      }
+    ]
+  },
+  {
+    "grupo": 6,
+    "sede": "PRESIDENTE PRUDENTE",
+    "estadio": "Estádio Paulo Constantino",
+    "jogos": [
+      {
+        "numero": 11,
+        "data": "2027-01-03",
+        "hora": "15:00",
+        "mandante": "A CHAPECOENSE F SC",
+        "visitante": "BANGU AC RJ",
+        "canal": "paulistao"
+      },
+      {
+        "numero": 12,
+        "data": "2027-01-03",
+        "hora": "17:15",
+        "mandante": "GRÊMIO PRUDENTE SP",
+        "visitante": "RIO BRANCO AC SAF ES",
+        "canal": "paulistao"
+      },
+      {
+        "numero": 75,
+        "data": "2027-01-06",
+        "hora": "18:45",
+        "mandante": "GRÊMIO PRUDENTE SP",
+        "visitante": "BANGU AC RJ",
+        "canal": "paulistao"
+      },
+      {
+        "numero": 76,
+        "data": "2027-01-06",
+        "hora": "21:00",
+        "mandante": "RIO BRANCO AC SAF ES",
+        "visitante": "A CHAPECOENSE F SC",
+        "canal": "paulistao"
+      },
+      {
+        "numero": 139,
+        "data": "2027-01-09",
+        "hora": "15:00",
+        "mandante": "BANGU AC RJ",
+        "visitante": "RIO BRANCO AC SAF ES",
+        "canal": "paulistao"
+      },
+      {
+        "numero": 140,
+        "data": "2027-01-09",
+        "hora": "17:15",
+        "mandante": "GRÊMIO PRUDENTE SP",
+        "visitante": "A CHAPECOENSE F SC",
+        "canal": "paulistao"
+      }
+    ]
+  },
+  {
+    "grupo": 7,
+    "sede": "EMBU DAS ARTES",
+    "estadio": "Estádio Hermínio Espósito",
+    "jogos": [
+      {
+        "numero": 13,
+        "data": "2027-01-03",
+        "hora": "15:00",
+        "mandante": "REFERÊNCIA FC SAF SP",
+        "visitante": "MONTE RORAIMA FC RR",
+        "canal": "paulistao"
+      },
+      {
+        "numero": 14,
+        "data": "2027-01-03",
+        "hora": "17:15",
+        "mandante": "AMÉRICA FC SAF RN",
+        "visitante": "SERTÃOZINHO FC SP",
+        "canal": "paulistao"
+      },
+      {
+        "numero": 77,
+        "data": "2027-01-06",
+        "hora": "16:45",
+        "mandante": "REFERÊNCIA FC SAF SP",
+        "visitante": "SERTÃOZINHO FC SP",
+        "canal": "paulistao"
+      },
+      {
+        "numero": 78,
+        "data": "2027-01-06",
+        "hora": "19:00",
+        "mandante": "MONTE RORAIMA FC RR",
+        "visitante": "AMÉRICA FC SAF RN",
+        "canal": "paulistao"
+      },
+      {
+        "numero": 141,
+        "data": "2027-01-09",
+        "hora": "15:00",
+        "mandante": "SERTÃOZINHO FC SP",
+        "visitante": "MONTE RORAIMA FC RR",
+        "canal": "paulistao"
+      },
+      {
+        "numero": 142,
+        "data": "2027-01-09",
+        "hora": "17:15",
+        "mandante": "REFERÊNCIA FC SAF SP",
+        "visitante": "AMÉRICA FC SAF RN",
+        "canal": "paulistao"
+      }
+    ]
+  },
+  {
+    "grupo": 8,
+    "sede": "SOROCABA",
+    "estadio": "Estádio Walter Ribeiro",
+    "jogos": [
+      {
+        "numero": 15,
+        "data": "2027-01-03",
+        "hora": "08:45",
+        "mandante": "REAL SOCCER SP",
+        "visitante": "SAF CFA TIROL CE",
+        "canal": "paulistao"
+      },
+      {
+        "numero": 16,
+        "data": "2027-01-03",
+        "hora": "11:00",
+        "mandante": "SC CORINTHIANS PTA SP",
+        "visitante": "CERRADO EC GO",
+        "canal": "record-tv-aberta"
+      },
+      {
+        "numero": 79,
+        "data": "2027-01-06",
+        "hora": "18:45",
+        "mandante": "REAL SOCCER SP",
+        "visitante": "CERRADO EC GO",
+        "canal": "paulistao"
+      },
+      {
+        "numero": 80,
+        "data": "2027-01-06",
+        "hora": "21:00",
+        "mandante": "SAF CFA TIROL CE",
+        "visitante": "SC CORINTHIANS PTA SP",
+        "canal": "cazetv"
+      },
+      {
+        "numero": 143,
+        "data": "2027-01-09",
+        "hora": "10:00",
+        "mandante": "REAL SOCCER SP",
+        "visitante": "SC CORINTHIANS PTA SP",
+        "canal": "record-tv-aberta"
+      },
+      {
+        "numero": 144,
+        "data": "2027-01-09",
+        "hora": "12:45",
+        "mandante": "CERRADO EC GO",
+        "visitante": "SAF CFA TIROL CE",
+        "canal": "paulistao"
+      }
+    ]
+  },
+  {
+    "grupo": 9,
+    "sede": "FRANCA",
+    "estadio": "Estádio Dr. José Lancha Filho",
+    "jogos": [
+      {
+        "numero": 17,
+        "data": "2027-01-02",
+        "hora": "19:00",
+        "mandante": "CLUBE ATLÉTICO MINEIRO MG",
+        "visitante": "AA PONTE PRETA SP",
+        "canal": "cazetv"
+      },
+      {
+        "numero": 18,
+        "data": "2027-01-02",
+        "hora": "21:15",
+        "mandante": "AA FRANCANA SP",
+        "visitante": "UNIÃO ATLÉTICO CLUBE TO",
+        "canal": "paulistao"
+      },
+      {
+        "numero": 81,
+        "data": "2027-01-05",
+        "hora": "18:45",
+        "mandante": "UNIÃO ATLÉTICO CLUBE TO",
+        "visitante": "CLUBE ATLÉTICO MINEIRO MG",
+        "canal": "paulistao"
+      },
+      {
+        "numero": 82,
+        "data": "2027-01-05",
+        "hora": "21:00",
+        "mandante": "AA FRANCANA SP",
+        "visitante": "AA PONTE PRETA SP",
+        "canal": "paulistao"
+      },
+      {
+        "numero": 145,
+        "data": "2027-01-08",
+        "hora": "18:00",
+        "mandante": "AA PONTE PRETA SP",
+        "visitante": "UNIÃO ATLÉTICO CLUBE TO",
+        "canal": "paulistao"
+      },
+      {
+        "numero": 146,
+        "data": "2027-01-08",
+        "hora": "20:15",
+        "mandante": "AA FRANCANA SP",
+        "visitante": "CLUBE ATLÉTICO MINEIRO MG",
+        "canal": "paulistao"
+      }
+    ]
+  },
+  {
+    "grupo": 10,
+    "sede": "PATROCÍNIO PAULISTA",
+    "estadio": "Estádio Galileu de Andrade Lopes",
+    "jogos": [
+      {
+        "numero": 19,
+        "data": "2027-01-03",
+        "hora": "12:45",
+        "mandante": "MEIA NOITE SAF SP",
+        "visitante": "CSE AL",
+        "canal": "paulistao"
+      },
+      {
+        "numero": 20,
+        "data": "2027-01-03",
+        "hora": "15:00",
+        "mandante": "CUIABÁ EC MT",
+        "visitante": "COIMBRA EC SAF MG",
+        "canal": "paulistao"
+      },
+      {
+        "numero": 83,
+        "data": "2027-01-06",
+        "hora": "12:45",
+        "mandante": "MEIA NOITE SAF SP",
+        "visitante": "COIMBRA EC SAF MG",
+        "canal": "paulistao"
+      },
+      {
+        "numero": 84,
+        "data": "2027-01-06",
+        "hora": "15:00",
+        "mandante": "CSE AL",
+        "visitante": "CUIABÁ EC MT",
+        "canal": "paulistao"
+      },
+      {
+        "numero": 147,
+        "data": "2027-01-09",
+        "hora": "12:45",
+        "mandante": "COIMBRA EC SAF MG",
+        "visitante": "CSE AL",
+        "canal": "paulistao"
+      },
+      {
+        "numero": 148,
+        "data": "2027-01-09",
+        "hora": "15:00",
+        "mandante": "MEIA NOITE SAF SP",
+        "visitante": "CUIABÁ EC MT",
+        "canal": "paulistao"
+      }
+    ]
+  },
+  {
+    "grupo": 11,
+    "sede": "JAÚ",
+    "estadio": "Estádio Zézinho Magalhães",
+    "jogos": [
+      {
+        "numero": 21,
+        "data": "2027-01-04",
+        "hora": "18:45",
+        "mandante": "EC XV DE JAÚ SP",
+        "visitante": "JI-PARANÁ FC RO",
+        "canal": "paulistao"
+      },
+      {
+        "numero": 22,
+        "data": "2027-01-04",
+        "hora": "21:00",
+        "mandante": "EC BAHIA SAF BA",
+        "visitante": "GRÊMIO NOVORIZONTINO SP",
+        "canal": "paulistao"
+      },
+      {
+        "numero": 85,
+        "data": "2027-01-07",
+        "hora": "16:45",
+        "mandante": "JI-PARANÁ FC RO",
+        "visitante": "EC BAHIA SAF BA",
+        "canal": "paulistao"
+      },
+      {
+        "numero": 86,
+        "data": "2027-01-07",
+        "hora": "19:00",
+        "mandante": "EC XV DE JAÚ SP",
+        "visitante": "GRÊMIO NOVORIZONTINO SP",
+        "canal": "paulistao"
+      },
+      {
+        "numero": 149,
+        "data": "2027-01-10",
+        "hora": "15:00",
+        "mandante": "GRÊMIO NOVORIZONTINO SP",
+        "visitante": "JI-PARANÁ FC RO",
+        "canal": "paulistao"
+      },
+      {
+        "numero": 150,
+        "data": "2027-01-10",
+        "hora": "17:15",
+        "mandante": "EC XV DE JAÚ SP",
+        "visitante": "EC BAHIA SAF BA",
+        "canal": "paulistao"
+      }
+    ]
+  },
+  {
+    "grupo": 12,
+    "sede": "TIETÊ",
+    "estadio": "Estádio José Ferreira Alves",
+    "jogos": [
+      {
+        "numero": 23,
+        "data": "2027-01-03",
+        "hora": "12:45",
+        "mandante": "COMERCIAL FC (TIETÊ) SP",
+        "visitante": "EC MACAPÁ AP",
+        "canal": "paulistao"
+      },
+      {
+        "numero": 24,
+        "data": "2027-01-03",
+        "hora": "15:00",
+        "mandante": "NÁUTICO CAPIBARIBE PE",
+        "visitante": "ITUANO FC SP",
+        "canal": "paulistao"
+      },
+      {
+        "numero": 87,
+        "data": "2027-01-06",
+        "hora": "12:45",
+        "mandante": "COMERCIAL FC (TIETÊ) SP",
+        "visitante": "ITUANO FC SP",
+        "canal": "paulistao"
+      },
+      {
+        "numero": 88,
+        "data": "2027-01-06",
+        "hora": "15:00",
+        "mandante": "EC MACAPÁ AP",
+        "visitante": "NÁUTICO CAPIBARIBE PE",
+        "canal": "paulistao"
+      },
+      {
+        "numero": 151,
+        "data": "2027-01-09",
+        "hora": "12:45",
+        "mandante": "ITUANO FC SP",
+        "visitante": "EC MACAPÁ AP",
+        "canal": "paulistao"
+      },
+      {
+        "numero": 152,
+        "data": "2027-01-09",
+        "hora": "15:00",
+        "mandante": "COMERCIAL FC (TIETÊ) SP",
+        "visitante": "NÁUTICO CAPIBARIBE PE",
+        "canal": "paulistao"
+      }
+    ]
+  },
+  {
+    "grupo": 13,
+    "sede": "RIBEIRÃO PRETO",
+    "estadio": "Estádio Dr. Francisco de Palma Travassos",
+    "jogos": [
+      {
+        "numero": 25,
+        "data": "2027-01-03",
+        "hora": "18:45",
+        "mandante": "COMERCIAL FC RP SP",
+        "visitante": "QFC SAF RN",
+        "canal": "paulistao"
+      },
+      {
+        "numero": 26,
+        "data": "2027-01-03",
+        "hora": "21:00",
+        "mandante": "SAF BOTAFOGO RJ",
+        "visitante": "CAPIVARIANO FC SAF SP",
+        "canal": "cazetv"
+      },
+      {
+        "numero": 89,
+        "data": "2027-01-06",
+        "hora": "16:45",
+        "mandante": "COMERCIAL FC RP SP",
+        "visitante": "CAPIVARIANO FC SAF SP",
+        "canal": "paulistao"
+      },
+      {
+        "numero": 90,
+        "data": "2027-01-06",
+        "hora": "19:00",
+        "mandante": "QFC SAF RN",
+        "visitante": "SAF BOTAFOGO RJ",
+        "canal": "cazetv"
+      },
+      {
+        "numero": 153,
+        "data": "2027-01-09",
+        "hora": "10:00",
+        "mandante": "COMERCIAL FC RP SP",
+        "visitante": "SAF BOTAFOGO RJ",
+        "canal": "record-tv-aberta"
+      },
+      {
+        "numero": 154,
+        "data": "2027-01-09",
+        "hora": "12:45",
+        "mandante": "CAPIVARIANO FC SAF SP",
+        "visitante": "QFC SAF RN",
+        "canal": "paulistao"
+      }
+    ]
+  },
+  {
+    "grupo": 14,
+    "sede": "CRAVINHOS",
+    "estadio": "Estádio José Vessi",
+    "jogos": [
+      {
+        "numero": 27,
+        "data": "2027-01-03",
+        "hora": "16:45",
+        "mandante": "CORITIBA FC SAF PR",
+        "visitante": "BOTAFOGO F S/A SP",
+        "canal": "paulistao"
+      },
+      {
+        "numero": 28,
+        "data": "2027-01-03",
+        "hora": "19:00",
+        "mandante": "I9 FC SP",
+        "visitante": "CE UNIÃO / ABC MS",
+        "canal": "paulistao"
+      },
+      {
+        "numero": 91,
+        "data": "2027-01-06",
+        "hora": "18:45",
+        "mandante": "I9 FC SP",
+        "visitante": "BOTAFOGO F S/A SP",
+        "canal": "paulistao"
+      },
+      {
+        "numero": 92,
+        "data": "2027-01-06",
+        "hora": "21:00",
+        "mandante": "CE UNIÃO / ABC MS",
+        "visitante": "CORITIBA FC SAF PR",
+        "canal": "paulistao"
+      },
+      {
+        "numero": 155,
+        "data": "2027-01-09",
+        "hora": "16:45",
+        "mandante": "BOTAFOGO F S/A SP",
+        "visitante": "CE UNIÃO / ABC MS",
+        "canal": "paulistao"
+      },
+      {
+        "numero": 156,
+        "data": "2027-01-09",
+        "hora": "19:00",
+        "mandante": "I9 FC SP",
+        "visitante": "CORITIBA FC SAF PR",
+        "canal": "paulistao"
+      }
+    ]
+  },
+  {
+    "grupo": 15,
+    "sede": "SÃO CARLOS",
+    "estadio": "Estádio Prof. Luiz Augusto de Oliveira",
+    "jogos": [
+      {
+        "numero": 29,
+        "data": "2027-01-04",
+        "hora": "16:45",
+        "mandante": "GRÊMIO SÃO-CARLENSE SP",
+        "visitante": "CAPITÃO POÇO EC PA",
+        "canal": "paulistao"
+      },
+      {
+        "numero": 30,
+        "data": "2027-01-04",
+        "hora": "19:00",
+        "mandante": "SÃO PAULO FC SP",
+        "visitante": "QUIXADÁ FC CE",
+        "canal": "cazetv"
+      },
+      {
+        "numero": 93,
+        "data": "2027-01-07",
+        "hora": "17:00",
+        "mandante": "CAPITÃO POÇO EC PA",
+        "visitante": "SÃO PAULO FC SP",
+        "canal": "record"
+      },
+      {
+        "numero": 94,
+        "data": "2027-01-07",
+        "hora": "19:15",
+        "mandante": "GRÊMIO SÃO-CARLENSE SP",
+        "visitante": "QUIXADÁ FC CE",
+        "canal": "paulistao"
+      },
+      {
+        "numero": 157,
+        "data": "2027-01-10",
+        "hora": "08:45",
+        "mandante": "QUIXADÁ FC CE",
+        "visitante": "CAPITÃO POÇO EC PA",
+        "canal": "paulistao"
+      },
+      {
+        "numero": 158,
+        "data": "2027-01-10",
+        "hora": "11:00",
+        "mandante": "GRÊMIO SÃO-CARLENSE SP",
+        "visitante": "SÃO PAULO FC SP",
+        "canal": "record-tv-aberta"
+      }
+    ]
+  },
+  {
+    "grupo": 16,
+    "sede": "PAULÍNIA",
+    "estadio": "Estádio Luiz Perissinotto",
+    "jogos": [
+      {
+        "numero": 31,
+        "data": "2027-01-03",
+        "hora": "12:45",
+        "mandante": "SC PAULINENSE SP",
+        "visitante": "EC SÃO JOSÉ RS",
+        "canal": "paulistao"
+      },
+      {
+        "numero": 32,
+        "data": "2027-01-03",
+        "hora": "15:00",
+        "mandante": "AVAÍ FC SC",
+        "visitante": "EC NOROESTE SP",
+        "canal": "paulistao"
+      },
+      {
+        "numero": 95,
+        "data": "2027-01-06",
+        "hora": "12:45",
+        "mandante": "SC PAULINENSE SP",
+        "visitante": "EC NOROESTE SP",
+        "canal": "paulistao"
+      },
+      {
+        "numero": 96,
+        "data": "2027-01-06",
+        "hora": "15:00",
+        "mandante": "EC SÃO JOSÉ RS",
+        "visitante": "AVAÍ FC SC",
+        "canal": "paulistao"
+      },
+      {
+        "numero": 159,
+        "data": "2027-01-09",
+        "hora": "12:45",
+        "mandante": "EC NOROESTE SP",
+        "visitante": "EC SÃO JOSÉ RS",
+        "canal": "paulistao"
+      },
+      {
+        "numero": 160,
+        "data": "2027-01-09",
+        "hora": "15:00",
+        "mandante": "SC PAULINENSE SP",
+        "visitante": "AVAÍ FC SC",
+        "canal": "paulistao"
+      }
+    ]
+  },
+  {
+    "grupo": 17,
+    "sede": "COSMÓPOLIS",
+    "estadio": "Estádio Thelmo de Almeida",
+    "jogos": [
+      {
+        "numero": 33,
+        "data": "2027-01-04",
+        "hora": "12:45",
+        "mandante": "COSMOPOLITANO SPORTS SP",
+        "visitante": "MADUREIRA EC RJ",
+        "canal": "paulistao"
+      },
+      {
+        "numero": 34,
+        "data": "2027-01-04",
+        "hora": "15:00",
+        "mandante": "CLUBE DO REMO PA",
+        "visitante": "EC ÁGUA SANTA SP",
+        "canal": "paulistao"
+      },
+      {
+        "numero": 97,
+        "data": "2027-01-07",
+        "hora": "12:45",
+        "mandante": "COSMOPOLITANO SPORTS SP",
+        "visitante": "EC ÁGUA SANTA SP",
+        "canal": "paulistao"
+      },
+      {
+        "numero": 98,
+        "data": "2027-01-07",
+        "hora": "15:00",
+        "mandante": "MADUREIRA EC RJ",
+        "visitante": "CLUBE DO REMO PA",
+        "canal": "paulistao"
+      },
+      {
+        "numero": 161,
+        "data": "2027-01-10",
+        "hora": "08:45",
+        "mandante": "EC ÁGUA SANTA SP",
+        "visitante": "MADUREIRA EC RJ",
+        "canal": "paulistao"
+      },
+      {
+        "numero": 162,
+        "data": "2027-01-10",
+        "hora": "11:00",
+        "mandante": "COSMOPOLITANO SPORTS SP",
+        "visitante": "CLUBE DO REMO PA",
+        "canal": "paulistao"
+      }
+    ]
+  },
+  {
+    "grupo": 18,
+    "sede": "ARARAS",
+    "estadio": "Estádio Dr. Hermínio Ometto",
+    "jogos": [
+      {
+        "numero": 35,
+        "data": "2027-01-03",
+        "hora": "19:00",
+        "mandante": "SANTOS FC SP",
+        "visitante": "OLÍMPICA DE ITABAIANA SE",
+        "canal": "cazetv"
+      },
+      {
+        "numero": 36,
+        "data": "2027-01-03",
+        "hora": "21:15",
+        "mandante": "UNIÃO SÃO JOÃO SP",
+        "visitante": "PORTO VITÓRIA FC ES",
+        "canal": "paulistao"
+      },
+      {
+        "numero": 99,
+        "data": "2027-01-06",
+        "hora": "15:15",
+        "mandante": "UNIÃO SÃO JOÃO SP",
+        "visitante": "OLÍMPICA DE ITABAIANA SE",
+        "canal": "paulistao"
+      },
+      {
+        "numero": 100,
+        "data": "2027-01-06",
+        "hora": "17:30",
+        "mandante": "PORTO VITÓRIA FC ES",
+        "visitante": "SANTOS FC SP",
+        "canal": "record"
+      },
+      {
+        "numero": 163,
+        "data": "2027-01-09",
+        "hora": "16:45",
+        "mandante": "OLÍMPICA DE ITABAIANA SE",
+        "visitante": "PORTO VITÓRIA FC ES",
+        "canal": "paulistao"
+      },
+      {
+        "numero": 164,
+        "data": "2027-01-09",
+        "hora": "19:00",
+        "mandante": "UNIÃO SÃO JOÃO SP",
+        "visitante": "SANTOS FC SP",
+        "canal": "cazetv"
+      }
+    ]
+  },
+  {
+    "grupo": 19,
+    "sede": "GUARULHOS",
+    "estadio": "Estádio Antônio Soares de Oliveira",
+    "jogos": [
+      {
+        "numero": 37,
+        "data": "2027-01-04",
+        "hora": "12:45",
+        "mandante": "AA FLAMENGO SP",
+        "visitante": "EC CAMPO GRANDE MS",
+        "canal": "paulistao"
+      },
+      {
+        "numero": 38,
+        "data": "2027-01-04",
+        "hora": "15:00",
+        "mandante": "CEARÁ SC CE",
+        "visitante": "EC XV DE PIRACICABA SP",
+        "canal": "paulistao"
+      },
+      {
+        "numero": 101,
+        "data": "2027-01-07",
+        "hora": "12:45",
+        "mandante": "EC CAMPO GRANDE MS",
+        "visitante": "CEARÁ SC CE",
+        "canal": "paulistao"
+      },
+      {
+        "numero": 102,
+        "data": "2027-01-07",
+        "hora": "15:00",
+        "mandante": "AA FLAMENGO SP",
+        "visitante": "EC XV DE PIRACICABA SP",
+        "canal": "paulistao"
+      },
+      {
+        "numero": 165,
+        "data": "2027-01-10",
+        "hora": "12:45",
+        "mandante": "EC XV DE PIRACICABA SP",
+        "visitante": "EC CAMPO GRANDE MS",
+        "canal": "paulistao"
+      },
+      {
+        "numero": 166,
+        "data": "2027-01-10",
+        "hora": "15:00",
+        "mandante": "AA FLAMENGO SP",
+        "visitante": "CEARÁ SC CE",
+        "canal": "paulistao"
+      }
+    ]
+  },
+  {
+    "grupo": 20,
+    "sede": "TERCEIRO MILÊNIO - CAPITAL",
+    "estadio": "Estádio Maria Felizarda",
+    "jogos": [
+      {
+        "numero": 39,
+        "data": "2027-01-04",
+        "hora": "16:45",
+        "mandante": "TERCEIRO MILÊNIO SP",
+        "visitante": "TAILÂNDIA FC PA",
+        "canal": "paulistao"
+      },
+      {
+        "numero": 40,
+        "data": "2027-01-04",
+        "hora": "19:00",
+        "mandante": "RETRÔ FC PE",
+        "visitante": "PORTUGUESA SAF SP",
+        "canal": "paulistao"
+      },
+      {
+        "numero": 103,
+        "data": "2027-01-07",
+        "hora": "16:45",
+        "mandante": "TERCEIRO MILÊNIO SP",
+        "visitante": "PORTUGUESA SAF SP",
+        "canal": "paulistao"
+      },
+      {
+        "numero": 104,
+        "data": "2027-01-07",
+        "hora": "19:00",
+        "mandante": "TAILÂNDIA FC PA",
+        "visitante": "RETRÔ FC PE",
+        "canal": "paulistao"
+      },
+      {
+        "numero": 167,
+        "data": "2027-01-10",
+        "hora": "08:45",
+        "mandante": "PORTUGUESA SAF SP",
+        "visitante": "TAILÂNDIA FC PA",
+        "canal": "paulistao"
+      },
+      {
+        "numero": 168,
+        "data": "2027-01-10",
+        "hora": "11:00",
+        "mandante": "TERCEIRO MILÊNIO SP",
+        "visitante": "RETRÔ FC PE",
+        "canal": "paulistao"
+      }
+    ]
+  },
+  {
+    "grupo": 21,
+    "sede": "MOGI DAS CRUZES",
+    "estadio": "Estádio Pref. Francisco Ribeiro Nogueira",
+    "jogos": [
+      {
+        "numero": 41,
+        "data": "2027-01-03",
+        "hora": "08:45",
+        "mandante": "UNIÃO MOGI DAS CRUZES FC SP",
+        "visitante": "BARRA FC LTDA. SC",
+        "canal": "paulistao"
+      },
+      {
+        "numero": 42,
+        "data": "2027-01-03",
+        "hora": "11:00",
+        "mandante": "VASCO DA GAMA SAF RJ",
+        "visitante": "SC CAMAÇARIENSE BA",
+        "canal": "record-tv-aberta"
+      },
+      {
+        "numero": 105,
+        "data": "2027-01-06",
+        "hora": "12:45",
+        "mandante": "UNIÃO MOGI DAS CRUZES FC SP",
+        "visitante": "SC CAMAÇARIENSE BA",
+        "canal": "paulistao"
+      },
+      {
+        "numero": 106,
+        "data": "2027-01-06",
+        "hora": "15:00",
+        "mandante": "BARRA FC LTDA. SC",
+        "visitante": "VASCO DA GAMA SAF RJ",
+        "canal": "cazetv"
+      },
+      {
+        "numero": 169,
+        "data": "2027-01-09",
+        "hora": "10:30",
+        "mandante": "UNIÃO MOGI DAS CRUZES FC SP",
+        "visitante": "VASCO DA GAMA SAF RJ",
+        "canal": "cazetv"
+      },
+      {
+        "numero": 170,
+        "data": "2027-01-09",
+        "hora": "12:45",
+        "mandante": "SC CAMAÇARIENSE BA",
+        "visitante": "BARRA FC LTDA. SC",
+        "canal": "paulistao"
+      }
+    ]
+  },
+  {
+    "grupo": 22,
+    "sede": "ITAQUAQUECETUBA",
+    "estadio": "Estádio Ildeu Silvestre do Carmo",
+    "jogos": [
+      {
+        "numero": 43,
+        "data": "2027-01-04",
+        "hora": "12:45",
+        "mandante": "ITAQUAQUECETUBA AC SP",
+        "visitante": "SOBRADINHO EC DF",
+        "canal": "paulistao"
+      },
+      {
+        "numero": 44,
+        "data": "2027-01-04",
+        "hora": "15:00",
+        "mandante": "AMÉRICA FC SAF MG",
+        "visitante": "FERROVIÁRIA SAF SP",
+        "canal": "paulistao"
+      },
+      {
+        "numero": 107,
+        "data": "2027-01-07",
+        "hora": "12:45",
+        "mandante": "SOBRADINHO EC DF",
+        "visitante": "AMÉRICA FC SAF MG",
+        "canal": "paulistao"
+      },
+      {
+        "numero": 108,
+        "data": "2027-01-07",
+        "hora": "15:00",
+        "mandante": "ITAQUAQUECETUBA AC SP",
+        "visitante": "FERROVIÁRIA SAF SP",
+        "canal": "paulistao"
+      },
+      {
+        "numero": 171,
+        "data": "2027-01-10",
+        "hora": "08:45",
+        "mandante": "FERROVIÁRIA SAF SP",
+        "visitante": "SOBRADINHO EC DF",
+        "canal": "paulistao"
+      },
+      {
+        "numero": 172,
+        "data": "2027-01-10",
+        "hora": "11:00",
+        "mandante": "ITAQUAQUECETUBA AC SP",
+        "visitante": "AMÉRICA FC SAF MG",
+        "canal": "paulistao"
+      }
+    ]
+  },
+  {
+    "grupo": 23,
+    "sede": "TAUBATÉ",
+    "estadio": "Estádio Joaquim de Morais Filho",
+    "jogos": [
+      {
+        "numero": 45,
+        "data": "2027-01-04",
+        "hora": "17:15",
+        "mandante": "SC INTERNACIONAL RS",
+        "visitante": "INDEPENDÊNCIA FC AC",
+        "canal": "paulistao"
+      },
+      {
+        "numero": 46,
+        "data": "2027-01-04",
+        "hora": "19:30",
+        "mandante": "EC TAUBATÉ SP",
+        "visitante": "GA SAMPAIO RR",
+        "canal": "paulistao"
+      },
+      {
+        "numero": 109,
+        "data": "2027-01-07",
+        "hora": "18:45",
+        "mandante": "EC TAUBATÉ SP",
+        "visitante": "INDEPENDÊNCIA FC AC",
+        "canal": "paulistao"
+      },
+      {
+        "numero": 110,
+        "data": "2027-01-07",
+        "hora": "21:00",
+        "mandante": "GA SAMPAIO RR",
+        "visitante": "SC INTERNACIONAL RS",
+        "canal": "cazetv"
+      },
+      {
+        "numero": 173,
+        "data": "2027-01-10",
+        "hora": "16:45",
+        "mandante": "INDEPENDÊNCIA FC AC",
+        "visitante": "GA SAMPAIO RR",
+        "canal": "paulistao"
+      },
+      {
+        "numero": 174,
+        "data": "2027-01-10",
+        "hora": "19:00",
+        "mandante": "EC TAUBATÉ SP",
+        "visitante": "SC INTERNACIONAL RS",
+        "canal": "cazetv"
+      }
+    ]
+  },
+  {
+    "grupo": 24,
+    "sede": "GUARATINGUETÁ",
+    "estadio": "Estádio Prof. Dario Rodrigues Leite",
+    "jogos": [
+      {
+        "numero": 47,
+        "data": "2027-01-04",
+        "hora": "12:45",
+        "mandante": "ATLÉTICO GUARATINGUETÁ SAF SP",
+        "visitante": "RIO GRANDE SAF RN",
+        "canal": "paulistao"
+      },
+      {
+        "numero": 48,
+        "data": "2027-01-04",
+        "hora": "15:00",
+        "mandante": "VILA NOVA FC GO",
+        "visitante": "SÃO JOSÉ EC SAF SP",
+        "canal": "paulistao"
+      },
+      {
+        "numero": 111,
+        "data": "2027-01-07",
+        "hora": "12:45",
+        "mandante": "RIO GRANDE SAF RN",
+        "visitante": "VILA NOVA FC GO",
+        "canal": "paulistao"
+      },
+      {
+        "numero": 112,
+        "data": "2027-01-07",
+        "hora": "15:00",
+        "mandante": "ATLÉTICO GUARATINGUETÁ SAF SP",
+        "visitante": "SÃO JOSÉ EC SAF SP",
+        "canal": "paulistao"
+      },
+      {
+        "numero": 175,
+        "data": "2027-01-10",
+        "hora": "08:45",
+        "mandante": "SÃO JOSÉ EC SAF SP",
+        "visitante": "RIO GRANDE SAF RN",
+        "canal": "paulistao"
+      },
+      {
+        "numero": 176,
+        "data": "2027-01-10",
+        "hora": "11:00",
+        "mandante": "ATLÉTICO GUARATINGUETÁ SAF SP",
+        "visitante": "VILA NOVA FC GO",
+        "canal": "paulistao"
+      }
+    ]
+  },
+  {
+    "grupo": 25,
+    "sede": "BARUERI",
+    "estadio": "Arena Crefisa Barueri",
+    "jogos": [
+      {
+        "numero": 49,
+        "data": "2027-01-05",
+        "hora": "18:45",
+        "mandante": "SANTA CRUZ FC PE",
+        "visitante": "FC CASCAVEL PR",
+        "canal": "paulistao"
+      },
+      {
+        "numero": 50,
+        "data": "2027-01-05",
+        "hora": "21:00",
+        "mandante": "SE PALMEIRAS SP",
+        "visitante": "PINHEIRO AC MA",
+        "canal": "cazetv"
+      },
+      {
+        "numero": 113,
+        "data": "2027-01-08",
+        "hora": "18:45",
+        "mandante": "PINHEIRO AC MA",
+        "visitante": "SANTA CRUZ FC PE",
+        "canal": "paulistao"
+      },
+      {
+        "numero": 114,
+        "data": "2027-01-08",
+        "hora": "21:00",
+        "mandante": "SE PALMEIRAS SP",
+        "visitante": "FC CASCAVEL PR",
+        "canal": "record"
+      },
+      {
+        "numero": 177,
+        "data": "2027-01-11",
+        "hora": "16:45",
+        "mandante": "FC CASCAVEL PR",
+        "visitante": "PINHEIRO AC MA",
+        "canal": "paulistao"
+      },
+      {
+        "numero": 178,
+        "data": "2027-01-11",
+        "hora": "19:00",
+        "mandante": "SE PALMEIRAS SP",
+        "visitante": "SANTA CRUZ FC PE",
+        "canal": "cazetv"
+      }
+    ]
+  },
+  {
+    "grupo": 26,
+    "sede": "SANTANA DE PARNAÍBA",
+    "estadio": "Estádio Municipal de Santana de Parnaíba",
+    "jogos": [
+      {
+        "numero": 51,
+        "data": "2027-01-04",
+        "hora": "16:45",
+        "mandante": "EC JUVENTUDE RS",
+        "visitante": "FLUMINENSE DE FEIRA FC BA",
+        "canal": "paulistao"
+      },
+      {
+        "numero": 52,
+        "data": "2027-01-04",
+        "hora": "19:00",
+        "mandante": "SFERA SAF SP",
+        "visitante": "SÃO PAULO FC DO AMAPÁ AP",
+        "canal": "paulistao"
+      },
+      {
+        "numero": 115,
+        "data": "2027-01-07",
+        "hora": "16:45",
+        "mandante": "SÃO PAULO FC DO AMAPÁ AP",
+        "visitante": "EC JUVENTUDE RS",
+        "canal": "paulistao"
+      },
+      {
+        "numero": 116,
+        "data": "2027-01-07",
+        "hora": "19:00",
+        "mandante": "SFERA SAF SP",
+        "visitante": "FLUMINENSE DE FEIRA FC BA",
+        "canal": "paulistao"
+      },
+      {
+        "numero": 179,
+        "data": "2027-01-10",
+        "hora": "15:00",
+        "mandante": "FLUMINENSE DE FEIRA FC BA",
+        "visitante": "SÃO PAULO FC DO AMAPÁ AP",
+        "canal": "paulistao"
+      },
+      {
+        "numero": 180,
+        "data": "2027-01-10",
+        "hora": "17:15",
+        "mandante": "SFERA SAF SP",
+        "visitante": "EC JUVENTUDE RS",
+        "canal": "paulistao"
+      }
+    ]
+  },
+  {
+    "grupo": 27,
+    "sede": "OSASCO",
+    "estadio": "Estádio Pref. José Liberatti",
+    "jogos": [
+      {
+        "numero": 53,
+        "data": "2027-01-04",
+        "hora": "18:45",
+        "mandante": "OSASCO SPORTING SP",
+        "visitante": "BATALHÃO FC TO",
+        "canal": "paulistao"
+      },
+      {
+        "numero": 54,
+        "data": "2027-01-04",
+        "hora": "21:00",
+        "mandante": "FLUMINENSE FC RJ",
+        "visitante": "NACIONAL FAST CLUBE AM",
+        "canal": "cazetv"
+      },
+      {
+        "numero": 117,
+        "data": "2027-01-07",
+        "hora": "19:00",
+        "mandante": "BATALHÃO FC TO",
+        "visitante": "FLUMINENSE FC RJ",
+        "canal": "cazetv"
+      },
+      {
+        "numero": 118,
+        "data": "2027-01-07",
+        "hora": "21:15",
+        "mandante": "OSASCO SPORTING SP",
+        "visitante": "NACIONAL FAST CLUBE AM",
+        "canal": "paulistao"
+      },
+      {
+        "numero": 181,
+        "data": "2027-01-10",
+        "hora": "08:45",
+        "mandante": "NACIONAL FAST CLUBE AM",
+        "visitante": "BATALHÃO FC TO",
+        "canal": "paulistao"
+      },
+      {
+        "numero": 182,
+        "data": "2027-01-10",
+        "hora": "11:00",
+        "mandante": "OSASCO SPORTING SP",
+        "visitante": "FLUMINENSE FC RJ",
+        "canal": "record-tv-aberta"
+      }
+    ]
+  },
+  {
+    "grupo": 28,
+    "sede": "CENTRO OLÍMPICO - CAPITAL",
+    "estadio": "Estádio CERET",
+    "jogos": [
+      {
+        "numero": 55,
+        "data": "2027-01-04",
+        "hora": "16:45",
+        "mandante": "AD CENTRO OLÍMPICO SP",
+        "visitante": "SAMPAIO CORRÊA FE RJ",
+        "canal": "paulistao"
+      },
+      {
+        "numero": 56,
+        "data": "2027-01-04",
+        "hora": "19:00",
+        "mandante": "CRB AL",
+        "visitante": "AA PORTUGUESA SP",
+        "canal": "paulistao"
+      },
+      {
+        "numero": 119,
+        "data": "2027-01-07",
+        "hora": "18:45",
+        "mandante": "SAMPAIO CORRÊA FE RJ",
+        "visitante": "CRB AL",
+        "canal": "paulistao"
+      },
+      {
+        "numero": 120,
+        "data": "2027-01-07",
+        "hora": "21:00",
+        "mandante": "AD CENTRO OLÍMPICO SP",
+        "visitante": "AA PORTUGUESA SP",
+        "canal": "paulistao"
+      },
+      {
+        "numero": 183,
+        "data": "2027-01-10",
+        "hora": "15:00",
+        "mandante": "AA PORTUGUESA SP",
+        "visitante": "SAMPAIO CORRÊA FE RJ",
+        "canal": "paulistao"
+      },
+      {
+        "numero": 184,
+        "data": "2027-01-10",
+        "hora": "17:15",
+        "mandante": "AD CENTRO OLÍMPICO SP",
+        "visitante": "CRB AL",
+        "canal": "paulistao"
+      }
+    ]
+  },
+  {
+    "grupo": 29,
+    "sede": "NACIONAL - CAPITAL",
+    "estadio": "Estádio Nicolau Alayon",
+    "jogos": [
+      {
+        "numero": 57,
+        "data": "2027-01-04",
+        "hora": "08:45",
+        "mandante": "NACIONAL AC SP",
+        "visitante": "PATRIOTAS FC PR",
+        "canal": "paulistao"
+      },
+      {
+        "numero": 58,
+        "data": "2027-01-04",
+        "hora": "11:00",
+        "mandante": "SPORT RECIFE PE",
+        "visitante": "SÃO BERNARDO FC SAF SP",
+        "canal": "paulistao"
+      },
+      {
+        "numero": 121,
+        "data": "2027-01-07",
+        "hora": "12:45",
+        "mandante": "NACIONAL AC SP",
+        "visitante": "SÃO BERNARDO FC SAF SP",
+        "canal": "paulistao"
+      },
+      {
+        "numero": 122,
+        "data": "2027-01-07",
+        "hora": "15:00",
+        "mandante": "PATRIOTAS FC PR",
+        "visitante": "SPORT RECIFE PE",
+        "canal": "paulistao"
+      },
+      {
+        "numero": 185,
+        "data": "2027-01-10",
+        "hora": "12:45",
+        "mandante": "SÃO BERNARDO FC SAF SP",
+        "visitante": "PATRIOTAS FC PR",
+        "canal": "paulistao"
+      },
+      {
+        "numero": 186,
+        "data": "2027-01-10",
+        "hora": "15:00",
+        "mandante": "NACIONAL AC SP",
+        "visitante": "SPORT RECIFE PE",
+        "canal": "paulistao"
+      }
+    ]
+  },
+  {
+    "grupo": 30,
+    "sede": "JUVENTUS - CAPITAL",
+    "estadio": "Estádio Conde Rodolfo Crespi",
+    "jogos": [
+      {
+        "numero": 59,
+        "data": "2027-01-03",
+        "hora": "12:45",
+        "mandante": "CA JUVENTUS SP",
+        "visitante": "CANAÃ EC DF",
+        "canal": "paulistao"
+      },
+      {
+        "numero": 60,
+        "data": "2027-01-03",
+        "hora": "15:00",
+        "mandante": "CRICIÚMA EC SC",
+        "visitante": "EC SÃO BERNARDO SAF SP",
+        "canal": "paulistao"
+      },
+      {
+        "numero": 123,
+        "data": "2027-01-06",
+        "hora": "08:45",
+        "mandante": "CANAÃ EC DF",
+        "visitante": "CRICIÚMA EC SC",
+        "canal": "paulistao"
+      },
+      {
+        "numero": 124,
+        "data": "2027-01-06",
+        "hora": "11:00",
+        "mandante": "CA JUVENTUS SP",
+        "visitante": "EC SÃO BERNARDO SAF SP",
+        "canal": "paulistao"
+      },
+      {
+        "numero": 187,
+        "data": "2027-01-09",
+        "hora": "12:45",
+        "mandante": "EC SÃO BERNARDO SAF SP",
+        "visitante": "CANAÃ EC DF",
+        "canal": "paulistao"
+      },
+      {
+        "numero": 188,
+        "data": "2027-01-09",
+        "hora": "15:00",
+        "mandante": "CA JUVENTUS SP",
+        "visitante": "CRICIÚMA EC SC",
+        "canal": "paulistao"
+      }
+    ]
+  },
+  {
+    "grupo": 31,
+    "sede": "SANTO ANDRÉ",
+    "estadio": "Estádio Pref. Bruno José Daniel",
+    "jogos": [
+      {
+        "numero": 61,
+        "data": "2027-01-05",
+        "hora": "15:00",
+        "mandante": "CRUZEIRO EC SAF MG",
+        "visitante": "TREZE FC PB",
+        "canal": "record"
+      },
+      {
+        "numero": 62,
+        "data": "2027-01-05",
+        "hora": "17:15",
+        "mandante": "EC SANTO ANDRÉ SP",
+        "visitante": "AMADENSE EC SE",
+        "canal": "paulistao"
+      },
+      {
+        "numero": 125,
+        "data": "2027-01-08",
+        "hora": "16:45",
+        "mandante": "EC SANTO ANDRÉ SP",
+        "visitante": "TREZE FC PB",
+        "canal": "paulistao"
+      },
+      {
+        "numero": 126,
+        "data": "2027-01-08",
+        "hora": "19:00",
+        "mandante": "AMADENSE EC SE",
+        "visitante": "CRUZEIRO EC SAF MG",
+        "canal": "cazetv"
+      },
+      {
+        "numero": 189,
+        "data": "2027-01-11",
+        "hora": "18:45",
+        "mandante": "TREZE FC PB",
+        "visitante": "AMADENSE EC SE",
+        "canal": "paulistao"
+      },
+      {
+        "numero": 190,
+        "data": "2027-01-11",
+        "hora": "21:00",
+        "mandante": "EC SANTO ANDRÉ SP",
+        "visitante": "CRUZEIRO EC SAF MG",
+        "canal": "cazetv"
+      }
+    ]
+  },
+  {
+    "grupo": 32,
+    "sede": "IBRACHINA - CAPITAL",
+    "estadio": "Ibrachina Arena",
+    "jogos": [
+      {
+        "numero": 63,
+        "data": "2027-01-04",
+        "hora": "12:45",
+        "mandante": "IBRACHINA FC SP",
+        "visitante": "PAYSANDU SC PA",
+        "canal": "paulistao"
+      },
+      {
+        "numero": 64,
+        "data": "2027-01-04",
+        "hora": "15:00",
+        "mandante": "ATLÉTICO GOIANIENSE SAF GO",
+        "visitante": "BRASILIENSE SAF DF",
+        "canal": "paulistao"
+      },
+      {
+        "numero": 127,
+        "data": "2027-01-07",
+        "hora": "12:45",
+        "mandante": "PAYSANDU SC PA",
+        "visitante": "ATLÉTICO GOIANIENSE SAF GO",
+        "canal": "paulistao"
+      },
+      {
+        "numero": 128,
+        "data": "2027-01-07",
+        "hora": "15:00",
+        "mandante": "IBRACHINA FC SP",
+        "visitante": "BRASILIENSE SAF DF",
+        "canal": "paulistao"
+      },
+      {
+        "numero": 191,
+        "data": "2027-01-10",
+        "hora": "08:45",
+        "mandante": "BRASILIENSE SAF DF",
+        "visitante": "PAYSANDU SC PA",
+        "canal": "paulistao"
+      },
+      {
+        "numero": 192,
+        "data": "2027-01-10",
+        "hora": "11:00",
+        "mandante": "IBRACHINA FC SP",
+        "visitante": "ATLÉTICO GOIANIENSE SAF GO",
+        "canal": "paulistao"
+      }
+    ]
+  }
+]

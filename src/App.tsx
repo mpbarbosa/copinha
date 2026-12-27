@@ -1,0 +1,38 @@
+import { useEffect } from "react";
+
+import { tituloDoDocumento } from "@/pagina-core";
+import { Cabecalho } from "@/src/components/Cabecalho";
+import { Rodape } from "@/src/components/Rodape";
+import { Tela } from "@/src/components/Tela";
+import { ACERVO } from "@/src/data/acervo";
+import { ProvedorDeNavegacao, useNavegacao } from "@/src/navegacao";
+
+const Moldura = () => {
+  const { rota } = useNavegacao();
+
+  useEffect(() => {
+    document.title = tituloDoDocumento(rota, ACERVO);
+  }, [rota]);
+
+  return (
+    <>
+      <a
+        href="#conteudo"
+        className="sr-only z-[60] rounded-md bg-destaque px-4 py-3 text-sobre-destaque focus:not-sr-only focus:fixed focus:left-2 focus:top-2"
+      >
+        Pular para o conteúdo
+      </a>
+      <Cabecalho />
+      <main id="conteudo" tabIndex={-1} className="min-h-[60vh] outline-none">
+        <Tela rota={rota} />
+      </main>
+      <Rodape />
+    </>
+  );
+};
+
+export const App = () => (
+  <ProvedorDeNavegacao>
+    <Moldura />
+  </ProvedorDeNavegacao>
+);

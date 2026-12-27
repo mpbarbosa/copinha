@@ -1,0 +1,67 @@
+/** Formatos compartilhados entre servidor e cliente. Comece por aqui. */
+
+export type Fase = "grupos" | "fase2" | "fase3" | "oitavas" | "quartas" | "semi" | "final";
+
+export type Situacao = "agendado" | "ao-vivo" | "encerrado" | "adiado" | "wo";
+
+/**
+ * A tabela da FPF distingue "Record" de "Record, TV aberta" e não explica a
+ * primeira. Os dois casos ficam separados para não prometer TV aberta à toa.
+ */
+export type Canal = "paulistao" | "cazetv" | "record" | "record-tv-aberta";
+
+export interface Clube {
+  /** Identidade e endereço: `/clube/<id>`. Não muda depois de publicado. */
+  id: string;
+  nome: string;
+  uf: string;
+  /** Nome e UF exatamente como na tabela da FPF. */
+  nomeFpf: string;
+}
+
+export interface Sede {
+  id: string;
+  /** Como o torneio chama a sede; na capital, é o nome do clube ou centro. */
+  nome: string;
+  cidade: string;
+  estadio: string;
+}
+
+export interface Grupo {
+  numero: number;
+  sede: string;
+  clubes: string[];
+}
+
+/** Quem ocupa um lado da partida: já definido, ou ainda por definir. */
+export type Vaga =
+  | { tipo: "clube"; clube: string }
+  | { tipo: "grupo"; grupo: number; posicao: 1 | 2 }
+  | { tipo: "vencedor"; partida: string };
+
+export interface Partida {
+  /** `g08-1` nos grupos; `mm-01` a `mm-63` no mata-mata. */
+  id: string;
+  /** Número do jogo na tabela da FPF; só a 1ª fase usa esta numeração. */
+  numeroFpf?: number;
+  fase: Fase;
+  grupo?: number;
+  /** Instante em UTC. Nulo até a FPF publicar. */
+  inicio: string | null;
+  sede: string | null;
+  mandante: Vaga;
+  visitante: Vaga;
+  situacao: Situacao;
+  gols: [number, number] | null;
+  penaltis?: [number, number];
+  cartoes?: { vermelhos: [number, number]; amarelos: [number, number] };
+  canais: Canal[];
+}
+
+/** Toda resposta de dados diz de onde veio e de quando é. */
+export interface Envelope<T> {
+  source: "tabela-fpf";
+  note: string;
+  updatedAt: string;
+  data: T;
+}
