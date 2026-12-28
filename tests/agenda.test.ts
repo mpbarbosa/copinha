@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 
 import {
+  dataEHora,
   diaDaSemana,
   diaDe,
   diaPadrao,
@@ -106,4 +107,8 @@ test("a busca ignora acento e caixa e casa início de palavra", () => {
   assert.deepEqual(buscar("rinthians"), []);
   assert.equal(buscar("  ").length, 128);
   assert.equal(textoCorresponde("Grupo 3 Franca", "grupo 3"), true);
+});
+
+test("data e hora saem no fuso de Brasília", () => {
+  assert.equal(dataEHora("2027-01-06T00:30:00Z"), "05/01/2027, 21:30");
 });

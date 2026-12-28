@@ -1,5 +1,7 @@
 import { expect, test } from "@playwright/test";
 
+import pacote from "../../package.json" with { type: "json" };
+
 const PAGINAS = [
   "/", "/ao-vivo", "/jogos", "/jogos/2027-01-03", "/grupos", "/grupo/8", "/mata-mata",
   "/mata-mata/final", "/partida/mm-01", "/partida/mm-63", "/jogos/2027-01-12",
@@ -51,6 +53,14 @@ test("o ícone do site é servido", async ({ request }) => {
   const resposta = await request.get("/favicon.svg");
   expect(resposta.status()).toBe(200);
   expect(resposta.headers()["content-type"]).toContain("image/svg+xml");
+});
+
+test("o rodapé diz a mesma versão que o servidor", async ({ page }) => {
+  const { sha, builtAt } = await (await page.request.get("/api/health")).json();
+  await page.goto("/");
+  const rodape = page.getByRole("contentinfo");
+  await expect(rodape).toContainText(`Versão ${pacote.version} · commit ${sha} · gerado em`);
+  await expect(rodape.locator("time")).toHaveAttribute("datetime", builtAt);
 });
 
 test("nenhuma página estoura a largura, tem alvo pequeno ou registra erro", async ({ page }) => {
