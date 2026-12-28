@@ -1,7 +1,8 @@
 /** Título de cada página, igual no servidor (prévia de link) e no cliente. */
 
+import { diasDaFase, numeroNaChave, type Vista } from "@/chave-core";
 import type { Acervo, Rota } from "@/route-core";
-import type { Partida, Vaga } from "@/src/types";
+import type { Fase, Partida, Vaga } from "@/src/types";
 
 /** Nome ainda em aberto no plano (seção 11); trocar aqui muda o site inteiro. */
 export const NOME_DO_SITE = "Copinha 2027";
@@ -10,6 +11,33 @@ export const diaCurto = (dia: string): string => {
   const [, mes, numero] = dia.split("-");
   return `${numero}/${mes}`;
 };
+
+export const NOMES_DAS_FASES: Record<Fase, string> = {
+  grupos: "Fase de grupos",
+  fase2: "2ª fase",
+  fase3: "3ª fase",
+  oitavas: "Oitavas de final",
+  quartas: "Quartas de final",
+  semi: "Semifinal",
+  final: "Final",
+};
+
+/** "Grupo 8" ou "2ª fase, partida 1". A final é uma só. */
+export const lugarNoTorneio = (partida: Partida): string => {
+  const numero = numeroNaChave(partida);
+  if (numero === null) return `Grupo ${partida.grupo}`;
+  const fase = NOMES_DAS_FASES[partida.fase];
+  return partida.fase === "final" ? fase : `${fase}, partida ${numero}`;
+};
+
+/** Os dias que a FPF reserva à fase: "12 ou 13/01". */
+export const diasReservados = (fase: Fase): string => {
+  const [primeiro, segundo] = diasDaFase(fase).map(diaCurto);
+  return segundo ? `${primeiro!.slice(0, 2)} ou ${segundo}` : (primeiro ?? "");
+};
+
+export const nomeDaVista = (vista: Vista): string =>
+  vista === "final" ? "Fase final" : `Grupos ${4 * vista - 3} a ${4 * vista}`;
 
 export const nomeDaVaga = (vaga: Vaga, acervo: Pick<Acervo, "clubes">): string => {
   switch (vaga.tipo) {
@@ -39,7 +67,7 @@ export const tituloDaRota = (rota: Rota, acervo: Acervo): string => {
     case "grupo":
       return `Grupo ${rota.numero}`;
     case "mata-mata":
-      return "Mata-mata";
+      return rota.vista ? `Mata-mata: ${nomeDaVista(rota.vista).toLowerCase()}` : "Mata-mata";
     case "clubes":
       return "Clubes";
     case "clube":

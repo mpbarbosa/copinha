@@ -88,7 +88,7 @@ test("depois da hora marcada, um jogo sem dados não se diz agendado", () => {
 
 test("filtros de clube, cidade e canal se somam", () => {
   const filtrar = (parte: object) => filtrarJogos(partidas, { ...SEM_FILTROS, ...parte }, ACERVO);
-  assert.equal(filtrar({}).length, 192);
+  assert.equal(filtrar({}).length, 192 + 63);
   assert.equal(filtrar({ clube: "corinthians" }).length, 3);
   assert.equal(filtrar({ cidade: "São Paulo" }).length, 30);
   assert.equal(filtrar({ canal: "cazetv" }).length, 18);

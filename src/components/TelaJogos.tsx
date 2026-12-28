@@ -11,7 +11,8 @@ import {
   SEM_FILTROS,
   type Filtros,
 } from "@/agenda-core";
-import { diaCurto } from "@/pagina-core";
+import { diasDaFase } from "@/chave-core";
+import { diaCurto, NOMES_DAS_FASES } from "@/pagina-core";
 import { PRIMEIRO_DIA } from "@/route-core";
 import { CampoDeBusca, CampoDeEscolha } from "@/src/components/Campos";
 import { Cartao } from "@/src/components/Cartao";
@@ -22,7 +23,7 @@ import { CLASSE_DE_LINK, Secao } from "@/src/components/Secao";
 import { ACERVO } from "@/src/data/acervo";
 import { Link } from "@/src/navegacao";
 import { usePartidas } from "@/src/partidas";
-import type { Canal } from "@/src/types";
+import type { Canal, Fase } from "@/src/types";
 import { useAgora } from "@/src/useAgora";
 import { useAtivoAVista } from "@/src/useAtivoAVista";
 
@@ -66,6 +67,9 @@ export const TelaJogos = ({ dia: pedido, titulo }: { dia: string | null; titulo:
   const dia = pedido ?? diaPadrao(partidas, agora) ?? PRIMEIRO_DIA;
 
   const doDia = jogosDoDia(partidas, dia);
+  const faseDoDia = (Object.keys(NOMES_DAS_FASES) as Fase[]).find((fase) =>
+    diasDaFase(fase).includes(dia),
+  );
   const jogos = filtrarJogos(doDia, filtros, ACERVO);
   const mudar = (parte: Partial<Filtros>) => setFiltros((atuais) => ({ ...atuais, ...parte }));
 
@@ -126,7 +130,17 @@ export const TelaJogos = ({ dia: pedido, titulo }: { dia: string | null; titulo:
           ) : (
             <Cartao>
               {doDia.length === 0 ? (
-                <p>Não há jogos publicados para este dia.</p>
+                <>
+                  <p>Não há jogos publicados para este dia.</p>
+                  {faseDoDia && (
+                    <>
+                      <p>A FPF reserva a data para: {NOMES_DAS_FASES[faseDoDia].toLowerCase()}.</p>
+                      <Link para={{ secao: "mata-mata", vista: null }} className={CLASSE_DE_LINK}>
+                        Ver a chave do mata-mata
+                      </Link>
+                    </>
+                  )}
+                </>
               ) : (
                 <>
                   <p>Nenhum jogo deste dia combina com os filtros.</p>

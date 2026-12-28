@@ -1,7 +1,8 @@
-import { clubeDaVaga, diaDaSemana, diaDe, placarOuHora } from "@/agenda-core";
-import { diaCurto, nomeDaVaga } from "@/pagina-core";
+import { clubeDaVaga, diaDaSemana, diaDe } from "@/agenda-core";
+import { diaCurto, diasReservados, lugarNoTorneio, nomeDaVaga } from "@/pagina-core";
 import { Escudo } from "@/src/components/Escudo";
 import { EtiquetaDeCanal, EtiquetaDeSituacao } from "@/src/components/Etiquetas";
+import { Placar } from "@/src/components/Placar";
 import { ACERVO } from "@/src/data/acervo";
 import { Link } from "@/src/navegacao";
 import type { Partida, Vaga } from "@/src/types";
@@ -32,6 +33,9 @@ interface PropsDoCartao {
 const CartaoDeJogo = ({ partida, agora, comDia }: PropsDoCartao) => {
   const sede = ACERVO.sedes.find((item) => item.id === partida.sede);
   const dia = partida.inicio && diaDe(partida.inicio);
+  const data = dia ? `${diaDaSemana(dia)}, ${diaCurto(dia)}` : diasReservados(partida.fase);
+  // Nas listas com data, que são de um grupo ou clube, o grupo é óbvio; a fase, não.
+  const lugar = (!comDia || partida.fase !== "grupos") && lugarNoTorneio(partida);
 
   return (
     <Link
@@ -40,22 +44,19 @@ const CartaoDeJogo = ({ partida, agora, comDia }: PropsDoCartao) => {
     >
       <span className="flex flex-wrap items-center justify-between gap-2 border-b border-borda bg-trilho px-4 py-2 font-dados text-xs text-tinta-suave">
         <span>
-          {comDia && dia && `${diaDaSemana(dia)}, ${diaCurto(dia)}`}
-          {!comDia && partida.grupo && `Grupo ${partida.grupo}`}
+          {[comDia && data, lugar].filter(Boolean).join(" · ")}
         </span>
         <EtiquetaDeSituacao partida={partida} agora={agora} />
       </span>
       <span className="grid flex-1 grid-cols-[1fr_auto_1fr] items-center gap-3 px-4 py-4">
         <Lado vaga={partida.mandante} />
-        <span className="font-titulo text-2xl tracking-wide">{placarOuHora(partida)}</span>
+        <span className="font-titulo text-2xl tracking-wide">
+          <Placar partida={partida} />
+        </span>
         <Lado vaga={partida.visitante} direita />
       </span>
       <span className="flex flex-wrap items-center justify-between gap-2 border-t border-borda px-4 py-2.5 text-sm text-tinta-suave">
-        {sede && (
-          <span>
-            {sede.estadio}, {sede.cidade}
-          </span>
-        )}
+        <span>{sede ? `${sede.estadio}, ${sede.cidade}` : "Local a definir"}</span>
         <span className="flex flex-wrap gap-2">
           {partida.canais.map((canal) => (
             <EtiquetaDeCanal key={canal} canal={canal} />

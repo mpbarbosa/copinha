@@ -3,6 +3,7 @@
  * cliente para escolher a tela, então os dois nunca discordam.
  */
 
+import { VISTAS, type Vista } from "@/chave-core";
 import type { Clube, Grupo, Partida, Sede } from "@/src/types";
 
 export type Rota =
@@ -12,7 +13,8 @@ export type Rota =
   | { secao: "jogos"; dia: string | null }
   | { secao: "grupos" }
   | { secao: "grupo"; numero: number }
-  | { secao: "mata-mata" }
+  /** Sem vista, a tela escolhe: o setor do meu time ou, no fim, a fase final. */
+  | { secao: "mata-mata"; vista: Vista | null }
   | { secao: "clubes" }
   | { secao: "clube"; id: string }
   | { secao: "partida"; id: string }
@@ -49,9 +51,10 @@ export const lerRota = (caminho: string): Rota => {
         return { secao: "jogos", dia: null };
       case "ao-vivo":
       case "grupos":
-      case "mata-mata":
       case "clubes":
         return { secao };
+      case "mata-mata":
+        return { secao, vista: null };
       default:
         return NAO_ENCONTRADA;
     }
@@ -60,6 +63,10 @@ export const lerRota = (caminho: string): Rota => {
   switch (secao) {
     case "jogos":
       return ehDiaDoTorneio(item) ? { secao, dia: item } : NAO_ENCONTRADA;
+    case "mata-mata": {
+      const vista = VISTAS.find((opcao) => String(opcao) === item);
+      return vista ? { secao, vista } : NAO_ENCONTRADA;
+    }
     case "grupo":
       return /^[1-9]\d?$/.test(item) ? { secao, numero: Number(item) } : NAO_ENCONTRADA;
     case "clube":
@@ -78,6 +85,8 @@ export const formatarRota = (rota: Rota): string => {
       return "/";
     case "jogos":
       return rota.dia ? `/jogos/${rota.dia}` : "/jogos";
+    case "mata-mata":
+      return rota.vista ? `/mata-mata/${rota.vista}` : "/mata-mata";
     case "grupo":
       return `/grupo/${rota.numero}`;
     case "clube":

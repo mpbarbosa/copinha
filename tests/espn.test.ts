@@ -21,7 +21,7 @@ import {
 import { criarConsultor } from "@/espn-store";
 import { executar } from "@/lancamento-core";
 import { aplicarManual, MANUAL_VAZIO } from "@/manual-core";
-import { ACERVO, ACERVO_COMPLETO } from "@/src/data/acervo";
+import { ACERVO } from "@/src/data/acervo";
 import { APELIDOS_ESPN } from "@/src/data/apelidos-espn";
 import type { Manual, Partida, PlacarEspn } from "@/src/types";
 
@@ -323,12 +323,14 @@ test("com o ESPN fora do ar, o último placar continua, até depois de reiniciar
 
 /** mm-33, sem data, com dois clubes que já se enfrentaram no grupo 8. */
 const REENCONTRO: Partida = {
-  ...ACERVO_COMPLETO.partidas.find(({ id }) => id === "mm-33")!,
+  ...ACERVO.partidas.find(({ id }) => id === "mm-33")!,
   mandante: JOGO.mandante,
   visitante: JOGO.visitante,
 };
 const comReencontro = (mudancas: Partial<Partida> = {}) => [
-  ...partidas.map((partida): Partida => ({ ...partida, situacao: "encerrado", gols: [0, 0] })),
+  ...partidas
+    .filter(({ fase }) => fase === "grupos")
+    .map((partida): Partida => ({ ...partida, situacao: "encerrado", gols: [0, 0] })),
   { ...REENCONTRO, ...mudancas },
 ];
 const no = (dia: string) => new Date(`${dia}T18:30:00-03:00`);

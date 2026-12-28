@@ -1,7 +1,17 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
-import { CHAVE, idDoMataMata, resolverChave, vencedorDe } from "@/chave-core";
+import {
+  CHAVE,
+  idDoMataMata,
+  idsDaVista,
+  proximaNaChave,
+  resolverChave,
+  setorDoGrupo,
+  vencedorDe,
+  vistaDaPartida,
+  VISTAS,
+} from "@/chave-core";
 import { ACERVO } from "@/src/data/acervo";
 import type { Partida, Vaga } from "@/src/types";
 
@@ -139,7 +149,7 @@ const com = (placares: [string, string, number, number][], extras: Partial<Parti
   });
 const resolver = (partidas: Partida[], sorteios = {}, chave = CHAVE) => {
   const { partidas: resolvidas, provisorios } = resolverChave(
-    [...partidas, ...chave],
+    [...partidas.filter(({ fase }) => fase === "grupos"), ...chave],
     ACERVO.grupos,
     sorteios,
   );
@@ -149,7 +159,7 @@ const resolver = (partidas: Partida[], sorteios = {}, chave = CHAVE) => {
 
 test("antes dos jogos, nenhuma vaga tem clube, nem provisório", () => {
   const { resolvidas, provisorios } = resolver(ACERVO.partidas);
-  assert.deepEqual(resolvidas, [...ACERVO.partidas, ...CHAVE]);
+  assert.deepEqual(resolvidas, ACERVO.partidas);
   assert.deepEqual(provisorios, {});
 });
 
@@ -192,4 +202,20 @@ test("mantém placar, data e sede, e só avança quem tem o jogo decidido", () =
   assert.equal(de(1).sede, "franca");
   assert.deepEqual(de(33).mandante, { tipo: "clube", clube: "a" });
   assert.deepEqual(de(33).visitante, { tipo: "vencedor", partida: "mm-02" });
+});
+
+test("as nove vistas cobrem a chave sem repetir, e cada jogo leva ao da coluna seguinte", () => {
+  const ids = VISTAS.flatMap((vista) => idsDaVista(vista).flat());
+  assert.deepEqual([...ids].sort(), CHAVE.map(({ id }) => id));
+  for (const vista of VISTAS) {
+    const [quatro, dois, um] = idsDaVista(vista);
+    assert.deepEqual(quatro!.map(proximaNaChave), [dois![0], dois![0], dois![1], dois![1]]);
+    assert.deepEqual(dois!.map(proximaNaChave), [um![0], um![0]]);
+    for (const id of [...quatro!, ...dois!, ...um!]) assert.equal(vistaDaPartida(id), vista);
+  }
+  assert.equal(proximaNaChave("mm-63"), null);
+  // Os grupos de cada setor são os dos jogos dele.
+  for (const { id, mandante, visitante } of CHAVE)
+    for (const vaga of [mandante, visitante])
+      if (vaga.tipo === "grupo") assert.equal(setorDoGrupo(vaga.grupo), vistaDaPartida(id));
 });
