@@ -24,7 +24,7 @@ export interface GrupoFpf {
   jogos: JogoFpf[];
 }
 
-const CANAIS: readonly Canal[] = ["paulistao", "cazetv", "record", "record-tv-aberta"];
+export const CANAIS: readonly Canal[] = ["paulistao", "cazetv", "record", "record-tv-aberta"];
 
 const lerCanal = (valor: string): Canal => {
   const canal = CANAIS.find((conhecido) => conhecido === valor);

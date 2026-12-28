@@ -9,8 +9,8 @@ import { classificarGrupo } from "@/classificacao-core";
 import { aplicarManual, lerManual } from "@/manual-core";
 import { diaCurto, nomeDaVaga } from "@/pagina-core";
 import { PRIMEIRO_DIA, ULTIMO_DIA, type Acervo } from "@/route-core";
-import type { Lancamento, Manual, Partida, Situacao } from "@/src/types";
-import { instanteDeBrasilia } from "@/tabela-core";
+import type { Canal, Lancamento, Manual, Partida, Situacao } from "@/src/types";
+import { CANAIS, instanteDeBrasilia } from "@/tabela-core";
 
 export const AJUDA = `Consultar (não altera nada):
   mostrar <dia>                       jogos do dia, com o código de cada um; ex.: 2027-01-02
@@ -28,11 +28,20 @@ Lançar (o placar segue a ordem mostrada, mandante x visitante):
   cartoes <jogo> <vermelhos> <amarelos>   ex.: cartoes g08-1 0x1 2x3
   horario <jogo> <dia> <hora>         de Brasília; ex.: horario g08-1 2027-01-04 15:00
   sede <jogo> <sede>                  ex.: sede g08-1 sorocaba
+  canal <jogo> <canal> [canal]...     ex.: canal mm-01 cazetv; ou a-definir, para tirar o canal
+                                      canais: ${CANAIS.join(", ")}
   sorteio <grupo> <clube> <clube>...  na ordem sorteada pela FPF
 
 Desfazer:
   apagar <jogo>                       volta ao que o ESPN e a tabela da FPF informam
   apagar-sorteio <grupo>`;
+
+/** O que continua valendo quando o jogo é adiado ou decidido por W.O. */
+const soAgenda = ({ inicio, sede, canais }: Lancamento): Lancamento => ({
+  ...(inicio && { inicio }),
+  ...(sede && { sede }),
+  ...(canais && { canais }),
+});
 
 /** Erro de quem digitou: a mensagem basta, sem pilha de chamadas. */
 export class ErroDeLancamento extends Error {}
@@ -72,6 +81,7 @@ const descrever = (partida: Partida, acervo: Acervo): string => {
     ...(cartoes
       ? [`vermelhos ${cartoes.vermelhos.join("x")}, amarelos ${cartoes.amarelos.join("x")}`]
       : []),
+    `canal: ${partida.canais.join(", ") || "a definir"}`,
     ...(sede ? [sede.cidade === sede.nome ? sede.nome : `${sede.cidade} (${sede.nome})`] : []),
   ].join(" | ");
 };
@@ -202,18 +212,16 @@ export const executar = (
       semSobras(1);
       exigirClubes(acharPartida());
       const gols = resto[0] === undefined ? undefined : lerPar(resto[0], "Placar");
-      return lancar(({ inicio, sede }) => ({
-        ...(inicio && { inicio }),
-        ...(sede && { sede }),
+      return lancar((atual) => ({
+        ...soAgenda(atual),
         situacao: "wo",
         ...(gols && { gols }),
       }));
     }
     case "adiado":
       semSobras(0);
-      return lancar(({ inicio, sede }) => ({
-        ...(inicio && { inicio }),
-        ...(sede && { sede }),
+      return lancar((atual) => ({
+        ...soAgenda(atual),
         situacao: "adiado",
       }));
     case "cartoes": {
@@ -241,6 +249,12 @@ export const executar = (
     case "sede":
       semSobras(1);
       return lancar((atual) => ({ ...atual, sede: resto[0] ?? "" }));
+    case "canal": {
+      if (resto.length === 0) falhar(`Informe o canal: ${CANAIS.join(", ")} ou a-definir.`);
+      const semCanal = resto.length === 1 && resto[0] === "a-definir";
+      // Quem recusa um canal desconhecido é a validação, ao gravar.
+      return lancar((atual) => ({ ...atual, canais: semCanal ? [] : (resto as Canal[]) }));
+    }
     case "sorteio":
       return gravar({ ...manual, sorteios: { ...manual.sorteios, [alvo]: resto } }, (lido) =>
         descreverGrupo(alvo, lido, acervo),

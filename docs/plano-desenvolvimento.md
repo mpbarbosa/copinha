@@ -299,7 +299,8 @@ inaceitável**, lançar à mão no mesmo dia e decidir sobre a API Futebol.
   Em três jogos decididos nos pênaltis o ESPN divergiu da Wikipédia: um veio como 0 × 0 sem os
   pênaltis e dois como vitória por um gol. O classificado foi sempre o mesmo. Empate sem pênaltis
   não avança ninguém até o lançamento manual
-- [ ] Processo para incluir data, sede e canal quando a FPF publicar cada fase
+- [x] Processo para incluir data, sede e canal quando a FPF publicar cada fase: `lancar horario`,
+  `sede` e `canal`, em [operação](operacao.md)
 
 **Pronto quando** os 63 cruzamentos conferem com os artigos 5º a 10.
 

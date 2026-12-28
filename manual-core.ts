@@ -7,6 +7,7 @@
 
 import type { Acervo } from "@/route-core";
 import type { Lancamento, Manual, Partida, Situacao } from "@/src/types";
+import { CANAIS } from "@/tabela-core";
 
 export const MANUAL_VAZIO: Manual = { atualizadoEm: null, partidas: {}, sorteios: {} };
 
@@ -18,6 +19,7 @@ const CAMPOS: readonly (keyof Lancamento)[] = [
   "cartoes",
   "inicio",
   "sede",
+  "canais",
 ];
 
 const ehObjeto = (valor: unknown): valor is Record<string, unknown> =>
@@ -43,7 +45,7 @@ const defeitoDoLancamento = (
   const estranho = Object.keys(valor).find((campo) => !CAMPOS.some((item) => item === campo));
   if (estranho) return `campo desconhecido: ${estranho}`;
 
-  const { situacao, gols, penaltis, cartoes, inicio, sede } = valor;
+  const { situacao, gols, penaltis, cartoes, inicio, sede, canais } = valor;
   if (situacao !== undefined && !SITUACOES.some((item) => item === situacao))
     return "situação desconhecida";
   if (gols !== undefined && !ehPar(gols)) return "placar inválido";
@@ -68,6 +70,11 @@ const defeitoDoLancamento = (
   }
   if (inicio !== undefined && !ehInstante(inicio)) return "horário inválido";
   if (sede !== undefined && !sedes.some((item) => item.id === sede)) return "sede desconhecida";
+  if (canais !== undefined) {
+    if (!Array.isArray(canais) || !canais.every((item) => CANAIS.some((canal) => canal === item)))
+      return "canal desconhecido";
+    if (new Set(canais).size !== canais.length) return "canal repetido";
+  }
   return null;
 };
 

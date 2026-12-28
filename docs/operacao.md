@@ -60,7 +60,7 @@ O placar segue a ordem mostrada na lista: primeiro o clube da esquerda.
 | Saiu gol | `lancar ao-vivo g03-1 1x0` |
 | Terminou | `lancar encerrado g03-1 2x1` |
 | Lancei errado | repita o comando com o valor certo |
-| Lancei no jogo errado | `lancar apagar g03-1` (apaga também cartões, horário e sede lançados) |
+| Lancei no jogo errado | `lancar apagar g03-1` (apaga também cartões, horário, sede e canal lançados) |
 
 - **Leia a resposta.** Ela mostra o jogo antes e agora, com os nomes dos clubes.
 - **Encerre todos os jogos.** Um jogo esquecido como `ao-vivo` aparece como "Placar desatualizado"
@@ -99,6 +99,7 @@ Os 63 jogos vão de `mm-01` a `mm-63`, na numeração do regulamento. `lancar mo
   recusa placar de jogo ainda sem os dois clubes: resolva antes o desempate ou o jogo anterior.
 - **Lance o horário de cada jogo** assim que a FPF o publicar: `lancar horario mm-01 2027-01-12 15:00`.
   Sem ele, o ESPN só é consultado nos dias reservados à fase, e a cada 10 minutos até o jogo começar.
+- **Sede e canal** seguem o mesmo caminho: `lancar sede mm-01 franca` e `lancar canal mm-01 cazetv`.
 - **Empate pede os pênaltis:** `lancar encerrado mm-01 1x1 4x3`, na mesma ordem do placar.
 - **Confira os empates do dia.** Em 2026 o ESPN omitiu os pênaltis de um jogo e registrou outros dois
   como vitória por um gol.
@@ -110,11 +111,14 @@ Os 63 jogos vão de `mm-01` a `mm-63`, na numeração do regulamento. `lancar mo
 |---|---|
 | Horário | `lancar horario g08-1 2027-01-04 15:00` (de Brasília) |
 | Sede | `lancar sede g08-1 franca` (códigos em `lancar sedes`) |
+| Canal | `lancar canal g08-1 cazetv`; mais de um: `lancar canal g08-1 cazetv record` |
+| Canal retirado, sem outro no lugar | `lancar canal g08-1 a-definir` |
 | Adiado, sem nova data | `lancar adiado g08-1` |
 | Remarcado | `lancar horario ...`; o jogo volta a "agendado" |
 | W.O. | `lancar wo g08-1 3x0`; sem o placar, se a FPF não o informar |
 
-Mudança de canal e estádio fora das 32 sedes ainda pedem mudança no código.
+Os códigos de canal são `paulistao` (YouTube), `cazetv`, `record` e `record-tv-aberta`. Canal fora
+dessa lista e estádio fora das 32 sedes ainda pedem mudança no código.
 
 ## Se algo falhar
 
