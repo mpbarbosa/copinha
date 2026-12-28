@@ -1,0 +1,584 @@
+{
+  "fontes": {
+    "jogos": "Placares e classificados: ESPN (bra.saopaulo_youth_cup), lidos em 27/12/2026.",
+    "tabela": "Tabelas finais: Wikipédia em português, Copa São Paulo de Futebol Júnior de 2026, lida em 27/12/2026. Colunas: clube, pontos, jogos, vitórias, empates, derrotas, gols pró, gols contra. O gols contra do Ituano, vazio lá, foi deduzido do saldo."
+  },
+  "grupos": [
+    {
+      "numero": 1,
+      "jogos": [
+        ["2026-01-03T16:00Z", "Santa Fé-SP", 0, 2, "Atlético-BA"],
+        ["2026-01-03T18:15Z", "Chapecoense", 3, 2, "Volta Redonda"],
+        ["2026-01-06T16:00Z", "Santa Fé-SP", 1, 1, "Volta Redonda"],
+        ["2026-01-06T18:15Z", "Atlético-BA", 1, 1, "Chapecoense"],
+        ["2026-01-09T16:00Z", "Volta Redonda", 2, 3, "Atlético-BA"],
+        ["2026-01-09T18:15Z", "Santa Fé-SP", 0, 3, "Chapecoense"]
+      ],
+      "tabela": [
+        ["Chapecoense", 7, 3, 2, 1, 0, 7, 3],
+        ["Atlético-BA", 7, 3, 2, 1, 0, 6, 3],
+        ["Volta Redonda", 1, 3, 0, 1, 2, 5, 7],
+        ["Santa Fé-SP", 1, 3, 0, 1, 2, 1, 6]
+      ],
+      "classificados": ["Atlético-BA", "Chapecoense"]
+    },
+    {
+      "numero": 2,
+      "jogos": [
+        ["2026-01-02T18:45Z", "Votuporanguense", 2, 1, "Galvez"],
+        ["2026-01-02T21:00Z", "Grêmio", 3, 0, "Falcon"],
+        ["2026-01-05T19:00Z", "Galvez", 0, 7, "Grêmio"],
+        ["2026-01-05T21:15Z", "Votuporanguense", 3, 0, "Falcon"],
+        ["2026-01-08T22:15Z", "Falcon", 3, 0, "Galvez"],
+        ["2026-01-09T00:30Z", "Votuporanguense", 1, 1, "Grêmio"]
+      ],
+      "tabela": [
+        ["Grêmio", 7, 3, 2, 1, 0, 11, 1],
+        ["Votuporanguense", 7, 3, 2, 1, 0, 6, 2],
+        ["Falcon", 3, 3, 1, 0, 2, 3, 6],
+        ["Galvez", 0, 3, 0, 0, 3, 1, 12]
+      ],
+      "classificados": ["Grêmio", "Votuporanguense"]
+    },
+    {
+      "numero": 3,
+      "jogos": [
+        ["2026-01-03T16:00Z", "Tanabi", 1, 0, "Sobradinho"],
+        ["2026-01-03T18:15Z", "Goiás", 3, 1, "América-RN"],
+        ["2026-01-06T16:00Z", "Tanabi", 0, 5, "América-RN"],
+        ["2026-01-06T18:15Z", "Sobradinho", 1, 2, "Goiás"],
+        ["2026-01-09T16:00Z", "América-RN", 3, 2, "Sobradinho"],
+        ["2026-01-09T18:15Z", "Tanabi", 0, 2, "Goiás"]
+      ],
+      "tabela": [
+        ["Goiás", 9, 3, 3, 0, 0, 7, 2],
+        ["América-RN", 6, 3, 2, 0, 1, 9, 5],
+        ["Tanabi", 3, 3, 1, 0, 2, 1, 7],
+        ["Sobradinho", 0, 3, 0, 0, 3, 3, 6]
+      ],
+      "classificados": ["América-RN", "Goiás"]
+    },
+    {
+      "numero": 4,
+      "jogos": [
+        ["2026-01-02T19:15Z", "Mirassol", 2, 1, "Forte"],
+        ["2026-01-02T21:30Z", "Sport", 2, 1, "Linense"],
+        ["2026-01-05T21:30Z", "Mirassol", 1, 0, "Linense"],
+        ["2026-01-05T23:45Z", "Forte", 1, 1, "Sport"],
+        ["2026-01-08T21:15Z", "Linense", 1, 3, "Forte"],
+        ["2026-01-08T23:30Z", "Mirassol", 0, 3, "Sport"]
+      ],
+      "tabela": [
+        ["Sport", 7, 3, 2, 1, 0, 6, 2],
+        ["Mirassol", 6, 3, 2, 0, 1, 3, 4],
+        ["Forte", 4, 3, 1, 1, 1, 5, 4],
+        ["Linense", 0, 3, 0, 0, 3, 2, 6]
+      ],
+      "classificados": ["Mirassol", "Sport"]
+    },
+    {
+      "numero": 5,
+      "jogos": [
+        ["2026-01-03T22:15Z", "Araçatuba", 1, 3, "Maricá"],
+        ["2026-01-04T00:30Z", "Athletico-PR", 1, 1, "Osasco Sporting"],
+        ["2026-01-06T21:45Z", "Araçatuba", 1, 2, "Osasco Sporting"],
+        ["2026-01-07T00:00Z", "Maricá", 0, 1, "Athletico-PR"],
+        ["2026-01-09T21:45Z", "Osasco Sporting", 1, 1, "Maricá"],
+        ["2026-01-10T00:00Z", "Araçatuba", 1, 2, "Athletico-PR"]
+      ],
+      "tabela": [
+        ["Athletico-PR", 7, 3, 2, 1, 0, 4, 2],
+        ["Osasco Sporting", 5, 3, 1, 2, 0, 4, 3],
+        ["Maricá", 4, 3, 1, 1, 1, 4, 3],
+        ["Araçatuba", 0, 3, 0, 0, 3, 3, 7]
+      ],
+      "classificados": ["Athletico-PR", "Osasco Sporting"]
+    },
+    {
+      "numero": 6,
+      "jogos": [
+        ["2026-01-03T20:15Z", "Grêmio Prudente", 2, 1, "Carajás"],
+        ["2026-01-03T22:30Z", "Ceará", 2, 0, "Olímpico"],
+        ["2026-01-06T22:15Z", "Grêmio Prudente", 4, 0, "Olímpico"],
+        ["2026-01-07T00:30Z", "Carajás", 0, 3, "Ceará"],
+        ["2026-01-09T19:45Z", "Olímpico", 1, 0, "Carajás"],
+        ["2026-01-09T22:00Z", "Grêmio Prudente", 2, 1, "Ceará"]
+      ],
+      "tabela": [
+        ["Grêmio Prudente", 9, 3, 3, 0, 0, 8, 2],
+        ["Ceará", 6, 3, 2, 0, 1, 6, 2],
+        ["Olímpico", 3, 3, 1, 0, 2, 1, 6],
+        ["Carajás", 0, 3, 0, 0, 3, 1, 6]
+      ],
+      "classificados": ["Ceará", "Grêmio Prudente"]
+    },
+    {
+      "numero": 7,
+      "jogos": [
+        ["2026-01-03T21:45Z", "Assisense", 2, 0, "Naviraiense"],
+        ["2026-01-04T00:00Z", "Athletic", 1, 0, "Guarani-SP"],
+        ["2026-01-06T21:45Z", "Assisense", 0, 3, "Guarani-SP"],
+        ["2026-01-07T00:00Z", "Naviraiense", 0, 3, "Athletic"],
+        ["2026-01-09T21:45Z", "Guarani-SP", 4, 0, "Naviraiense"],
+        ["2026-01-10T00:00Z", "Assisense", 0, 6, "Athletic"]
+      ],
+      "tabela": [
+        ["Athletic", 9, 3, 3, 0, 0, 10, 0],
+        ["Guarani-SP", 6, 3, 2, 0, 1, 7, 1],
+        ["Assisense", 3, 3, 1, 0, 2, 2, 9],
+        ["Naviraiense", 0, 3, 0, 0, 3, 0, 9]
+      ],
+      "classificados": ["Athletic", "Guarani-SP"]
+    },
+    {
+      "numero": 8,
+      "jogos": [
+        ["2026-01-03T17:45Z", "Corinthians", 1, 0, "Trindade"],
+        ["2026-01-03T20:00Z", "XV de Jaú", 2, 1, "Luverdense"],
+        ["2026-01-06T20:15Z", "XV de Jaú", 2, 1, "Trindade"],
+        ["2026-01-06T22:30Z", "Luverdense", 0, 0, "Corinthians"],
+        ["2026-01-09T19:00Z", "Trindade", 0, 1, "Luverdense"],
+        ["2026-01-09T21:15Z", "XV de Jaú", 2, 3, "Corinthians"]
+      ],
+      "tabela": [
+        ["Corinthians", 7, 3, 2, 1, 0, 4, 2],
+        ["XV de Jaú", 6, 3, 2, 0, 1, 6, 5],
+        ["Luverdense", 4, 3, 1, 1, 1, 2, 2],
+        ["Trindade", 0, 3, 0, 0, 3, 1, 4]
+      ],
+      "classificados": ["Corinthians", "XV de Jaú"]
+    },
+    {
+      "numero": 9,
+      "jogos": [
+        ["2026-01-03T11:45Z", "América-SP", 0, 0, "CSA"],
+        ["2026-01-03T14:00Z", "Bahia", 5, 0, "Inter de Limeira"],
+        ["2026-01-06T11:45Z", "América-SP", 0, 0, "Inter de Limeira"],
+        ["2026-01-06T14:00Z", "CSA", 0, 0, "Bahia"],
+        ["2026-01-09T11:45Z", "Inter de Limeira", 3, 1, "CSA"],
+        ["2026-01-09T14:00Z", "América-SP", 0, 4, "Bahia"]
+      ],
+      "tabela": [
+        ["Bahia", 7, 3, 2, 1, 0, 9, 0],
+        ["Inter de Limeira", 4, 3, 1, 1, 1, 3, 6],
+        ["CSA", 2, 3, 0, 2, 1, 1, 3],
+        ["América-SP", 2, 3, 0, 2, 1, 0, 4]
+      ],
+      "classificados": ["Bahia", "Inter de Limeira"]
+    },
+    {
+      "numero": 10,
+      "jogos": [
+        ["2026-01-03T21:00Z", "Comercial-SP", 1, 2, "Atlético-PI"],
+        ["2026-01-03T23:15Z", "América-MG", 4, 1, "Noroeste"],
+        ["2026-01-06T21:00Z", "Comercial-SP", 2, 0, "Noroeste"],
+        ["2026-01-06T23:15Z", "Atlético-PI", 0, 2, "América-MG"],
+        ["2026-01-09T21:00Z", "Noroeste", 0, 5, "Atlético-PI"],
+        ["2026-01-09T23:15Z", "Comercial-SP", 0, 3, "América-MG"]
+      ],
+      "tabela": [
+        ["América-MG", 9, 3, 3, 0, 0, 9, 1],
+        ["Atlético-PI", 6, 3, 2, 0, 1, 7, 3],
+        ["Comercial-SP", 3, 3, 1, 0, 2, 3, 5],
+        ["Noroeste", 0, 3, 0, 0, 3, 1, 11]
+      ],
+      "classificados": ["América-MG", "Atlético-PI"]
+    },
+    {
+      "numero": 11,
+      "jogos": [
+        ["2026-01-03T16:00Z", "CA Bandeirante", 0, 0, "Tuna Luso"],
+        ["2026-01-03T18:15Z", "Santa Cruz", 1, 3, "Botafogo-SP"],
+        ["2026-01-06T16:00Z", "CA Bandeirante", 1, 3, "Botafogo-SP"],
+        ["2026-01-06T18:15Z", "Tuna Luso", 1, 1, "Santa Cruz"],
+        ["2026-01-09T16:00Z", "Botafogo-SP", 1, 0, "Tuna Luso"],
+        ["2026-01-09T18:15Z", "CA Bandeirante", 0, 0, "Santa Cruz"]
+      ],
+      "tabela": [
+        ["Botafogo-SP", 9, 3, 3, 0, 0, 7, 2],
+        ["Tuna Luso", 2, 3, 0, 2, 1, 1, 2],
+        ["Santa Cruz", 2, 3, 0, 2, 1, 2, 4],
+        ["CA Bandeirante", 2, 3, 0, 2, 1, 1, 3]
+      ],
+      "classificados": ["Botafogo-SP", "Tuna Luso"]
+    },
+    {
+      "numero": 12,
+      "jogos": [
+        ["2026-01-03T20:15Z", "I9", 0, 3, "Guanabara City"],
+        ["2026-01-03T22:30Z", "Vasco", 2, 0, "Velo Clube"],
+        ["2026-01-06T18:00Z", "Guanabara City", 3, 1, "Vasco"],
+        ["2026-01-06T20:15Z", "I9", 2, 2, "Velo Clube"],
+        ["2026-01-09T20:15Z", "Velo Clube", 1, 1, "Guanabara City"],
+        ["2026-01-09T22:30Z", "I9", 1, 3, "Vasco"]
+      ],
+      "tabela": [
+        ["Guanabara City", 7, 3, 2, 1, 0, 7, 2],
+        ["Vasco", 6, 3, 2, 0, 1, 6, 4],
+        ["Velo Clube", 2, 3, 0, 2, 1, 3, 5],
+        ["I9", 1, 3, 0, 1, 2, 3, 8]
+      ],
+      "classificados": ["Guanabara City", "Vasco"]
+    },
+    {
+      "numero": 13,
+      "jogos": [
+        ["2026-01-03T22:15Z", "Francana", 1, 0, "Esporte-PB"],
+        ["2026-01-04T00:30Z", "Cruzeiro", 3, 0, "Barra-SC"],
+        ["2026-01-06T21:15Z", "Francana", 1, 0, "Barra-SC"],
+        ["2026-01-06T23:30Z", "Esporte-PB", 0, 1, "Cruzeiro"],
+        ["2026-01-09T22:15Z", "Barra-SC", 2, 1, "Esporte-PB"],
+        ["2026-01-10T00:30Z", "Francana", 0, 1, "Cruzeiro"]
+      ],
+      "tabela": [
+        ["Cruzeiro", 9, 3, 3, 0, 0, 5, 0],
+        ["Francana", 6, 3, 2, 0, 1, 2, 1],
+        ["Barra-SC", 3, 3, 1, 0, 2, 2, 5],
+        ["Esporte-PB", 0, 3, 0, 0, 3, 1, 4]
+      ],
+      "classificados": ["Cruzeiro", "Francana"]
+    },
+    {
+      "numero": 14,
+      "jogos": [
+        ["2026-01-02T11:45Z", "Meia Noite", 0, 0, "Real-RR"],
+        ["2026-01-02T14:00Z", "Coritiba", 2, 4, "Ponte Preta"],
+        ["2026-01-05T16:00Z", "Meia Noite", 0, 2, "Ponte Preta"],
+        ["2026-01-05T18:15Z", "Real-RR", 0, 9, "Coritiba"],
+        ["2026-01-08T16:00Z", "Ponte Preta", 2, 1, "Real-RR"],
+        ["2026-01-08T18:15Z", "Meia Noite", 2, 0, "Coritiba"]
+      ],
+      "tabela": [
+        ["Ponte Preta", 9, 3, 3, 0, 0, 8, 3],
+        ["Meia Noite", 4, 3, 1, 1, 1, 2, 2],
+        ["Coritiba", 3, 3, 1, 0, 2, 11, 6],
+        ["Real-RR", 1, 3, 0, 1, 2, 1, 11]
+      ],
+      "classificados": ["Meia Noite", "Ponte Preta"]
+    },
+    {
+      "numero": 15,
+      "jogos": [
+        ["2026-01-04T17:00Z", "Ferroviária", 1, 0, "Quixadá"],
+        ["2026-01-04T19:15Z", "Cuiabá", 2, 0, "America"],
+        ["2026-01-07T17:00Z", "Ferroviária", 2, 1, "America"],
+        ["2026-01-07T19:15Z", "Quixadá", 1, 1, "Cuiabá"],
+        ["2026-01-10T18:00Z", "Ferroviária", 0, 0, "Cuiabá"],
+        ["2026-01-10T20:15Z", "America", 1, 0, "Quixadá"]
+      ],
+      "tabela": [
+        ["Ferroviária", 7, 3, 2, 1, 0, 3, 1],
+        ["Cuiabá", 5, 3, 1, 2, 0, 3, 1],
+        ["America", 3, 3, 1, 0, 2, 2, 4],
+        ["Quixadá", 1, 3, 0, 1, 2, 1, 3]
+      ],
+      "classificados": ["Cuiabá", "Ferroviária"]
+    },
+    {
+      "numero": 16,
+      "jogos": [
+        ["2026-01-04T20:15Z", "São-Carlense", 2, 2, "União Cacoalense"],
+        ["2026-01-04T22:30Z", "Santos", 3, 0, "Real Brasília"],
+        ["2026-01-07T20:15Z", "São-Carlense", 1, 1, "Real Brasília"],
+        ["2026-01-07T22:30Z", "União Cacoalense", 1, 2, "Santos"],
+        ["2026-01-10T11:45Z", "Real Brasília", 3, 0, "União Cacoalense"],
+        ["2026-01-10T14:00Z", "São-Carlense", 1, 2, "Santos"]
+      ],
+      "tabela": [
+        ["Santos", 9, 3, 3, 0, 0, 7, 2],
+        ["Real Brasília", 4, 3, 1, 1, 1, 4, 4],
+        ["São-Carlense", 2, 3, 0, 2, 1, 4, 5],
+        ["União Cacoalense", 1, 3, 0, 1, 2, 3, 7]
+      ],
+      "classificados": ["Real Brasília", "Santos"]
+    },
+    {
+      "numero": 17,
+      "jogos": [
+        ["2026-01-04T16:00Z", "Cosmopolitano", 0, 0, "São Luís-MA"],
+        ["2026-01-04T18:15Z", "Figueirense", 1, 6, "Bragantino"],
+        ["2026-01-07T16:00Z", "Cosmopolitano", 1, 4, "Bragantino"],
+        ["2026-01-07T18:15Z", "São Luís-MA", 1, 1, "Figueirense"],
+        ["2026-01-10T16:00Z", "Bragantino", 2, 0, "São Luís-MA"],
+        ["2026-01-10T18:15Z", "Cosmopolitano", 1, 3, "Figueirense"]
+      ],
+      "tabela": [
+        ["Bragantino", 9, 3, 3, 0, 0, 12, 2],
+        ["Figueirense", 4, 3, 1, 1, 1, 5, 8],
+        ["São Luís-MA", 2, 3, 0, 2, 1, 1, 3],
+        ["Cosmopolitano", 1, 3, 0, 1, 2, 2, 7]
+      ],
+      "classificados": ["Bragantino", "Figueirense"]
+    },
+    {
+      "numero": 18,
+      "jogos": [
+        ["2026-01-04T16:00Z", "Comercial Tietê", 2, 4, "Canaã"],
+        ["2026-01-04T18:15Z", "Criciúma", 0, 2, "XV de Piracicaba"],
+        ["2026-01-07T16:00Z", "Comercial Tietê", 1, 0, "XV de Piracicaba"],
+        ["2026-01-07T18:15Z", "Canaã", 0, 3, "Criciúma"],
+        ["2026-01-10T16:00Z", "XV de Piracicaba", 0, 3, "Canaã"],
+        ["2026-01-10T18:15Z", "Comercial Tietê", 2, 1, "Criciúma"]
+      ],
+      "tabela": [
+        ["Canaã", 6, 3, 2, 0, 1, 7, 5],
+        ["Comercial Tietê", 6, 3, 2, 0, 1, 5, 5],
+        ["Criciúma", 3, 3, 1, 0, 2, 4, 4],
+        ["XV de Piracicaba", 3, 3, 1, 0, 2, 2, 4]
+      ],
+      "classificados": ["Canaã", "Comercial Tietê"]
+    },
+    {
+      "numero": 19,
+      "jogos": [
+        ["2026-01-04T11:45Z", "Real Soccer", 0, 0, "Independente-AP"],
+        ["2026-01-04T14:00Z", "São Paulo", 2, 0, "Maruinense"],
+        ["2026-01-07T18:00Z", "Independente-AP", 0, 2, "São Paulo"],
+        ["2026-01-07T20:15Z", "Real Soccer", 0, 1, "Maruinense"],
+        ["2026-01-10T19:15Z", "Maruinense", 0, 1, "Independente-AP"],
+        ["2026-01-10T21:30Z", "Real Soccer", 1, 6, "São Paulo"]
+      ],
+      "tabela": [
+        ["São Paulo", 9, 3, 3, 0, 0, 10, 1],
+        ["Independente-AP", 4, 3, 1, 1, 1, 1, 2],
+        ["Maruinense", 3, 3, 1, 0, 2, 1, 3],
+        ["Real Soccer", 1, 3, 0, 1, 2, 1, 7]
+      ],
+      "classificados": ["Independente-AP", "São Paulo"]
+    },
+    {
+      "numero": 20,
+      "jogos": [
+        ["2026-01-04T16:00Z", "Paulínia", 0, 1, "Operário-PR"],
+        ["2026-01-04T18:15Z", "Vila Nova-GO", 0, 1, "Portuguesa-SP"],
+        ["2026-01-07T16:00Z", "Paulínia", 1, 3, "Portuguesa-SP"],
+        ["2026-01-07T18:15Z", "Operário-PR", 1, 1, "Vila Nova-GO"],
+        ["2026-01-10T16:00Z", "Portuguesa-SP", 0, 1, "Operário-PR"],
+        ["2026-01-10T18:15Z", "Paulínia", 1, 1, "Vila Nova-GO"]
+      ],
+      "tabela": [
+        ["Operário-PR", 7, 3, 2, 1, 0, 3, 1],
+        ["Portuguesa-SP", 6, 3, 2, 0, 1, 4, 2],
+        ["Vila Nova-GO", 2, 3, 0, 2, 1, 2, 3],
+        ["Paulínia", 1, 3, 0, 1, 2, 2, 5]
+      ],
+      "classificados": ["Operário-PR", "Portuguesa-SP"]
+    },
+    {
+      "numero": 21,
+      "jogos": [
+        ["2026-01-04T16:00Z", "Atlético Guaratinguetá", 0, 2, "Nacional-AM"],
+        ["2026-01-04T18:15Z", "Juventude", 0, 0, "São José-SP"],
+        ["2026-01-07T16:00Z", "Atlético Guaratinguetá", 1, 2, "São José-SP"],
+        ["2026-01-07T18:15Z", "Nacional-AM", 0, 3, "Juventude"],
+        ["2026-01-10T16:00Z", "São José-SP", 1, 0, "Nacional-AM"],
+        ["2026-01-10T18:15Z", "Atlético Guaratinguetá", 0, 5, "Juventude"]
+      ],
+      "tabela": [
+        ["Juventude", 7, 3, 2, 1, 0, 8, 0],
+        ["São José-SP", 7, 3, 2, 1, 0, 3, 1],
+        ["Nacional-AM", 3, 3, 1, 0, 2, 2, 4],
+        ["Atlético Guaratinguetá", 0, 3, 0, 0, 3, 1, 9]
+      ],
+      "classificados": ["Juventude", "São José-SP"]
+    },
+    {
+      "numero": 22,
+      "jogos": [
+        ["2026-01-04T11:45Z", "Taubaté", 2, 0, "Estrela de Março"],
+        ["2026-01-04T14:00Z", "Botafogo", 1, 0, "Águia de Marabá"],
+        ["2026-01-07T22:15Z", "Taubaté", 1, 2, "Águia de Marabá"],
+        ["2026-01-08T00:30Z", "Estrela de Março", 0, 1, "Botafogo"],
+        ["2026-01-10T19:45Z", "Águia de Marabá", 1, 0, "Estrela de Março"],
+        ["2026-01-10T22:00Z", "Taubaté", 0, 5, "Botafogo"]
+      ],
+      "tabela": [
+        ["Botafogo", 9, 3, 3, 0, 0, 7, 0],
+        ["Águia de Marabá", 6, 3, 2, 0, 1, 3, 2],
+        ["Taubaté", 3, 3, 1, 0, 2, 3, 7],
+        ["Estrela de Março", 0, 3, 0, 0, 3, 0, 4]
+      ],
+      "classificados": ["Botafogo", "Águia de Marabá"]
+    },
+    {
+      "numero": 23,
+      "jogos": [
+        ["2026-01-04T16:00Z", "Fortaleza", 1, 0, "Centro Olímpico"],
+        ["2026-01-04T18:15Z", "União Mogi", 2, 0, "Confiança-PB"],
+        ["2026-01-07T16:00Z", "União Mogi", 1, 0, "Centro Olímpico"],
+        ["2026-01-07T18:15Z", "Confiança-PB", 2, 4, "Fortaleza"],
+        ["2026-01-10T16:00Z", "Centro Olímpico", 0, 2, "Confiança-PB"],
+        ["2026-01-10T18:15Z", "União Mogi", 1, 5, "Fortaleza"]
+      ],
+      "tabela": [
+        ["Fortaleza", 9, 3, 3, 0, 0, 10, 3],
+        ["União Mogi", 6, 3, 2, 0, 1, 4, 5],
+        ["Confiança-PB", 3, 3, 1, 0, 2, 4, 6],
+        ["Centro Olímpico", 0, 3, 0, 0, 3, 0, 4]
+      ],
+      "classificados": ["Fortaleza", "União Mogi"]
+    },
+    {
+      "numero": 24,
+      "jogos": [
+        ["2026-01-04T16:00Z", "Itaquá", 2, 1, "Juventude-MA"],
+        ["2026-01-04T18:15Z", "Náutico", 0, 2, "Novorizontino"],
+        ["2026-01-07T16:00Z", "Itaquá", 0, 0, "Novorizontino"],
+        ["2026-01-07T18:15Z", "Juventude-MA", 1, 3, "Náutico"],
+        ["2026-01-10T16:00Z", "Novorizontino", 2, 2, "Juventude-MA"],
+        ["2026-01-10T18:15Z", "Itaquá", 1, 0, "Náutico"]
+      ],
+      "tabela": [
+        ["Itaquá", 7, 3, 2, 1, 0, 3, 1],
+        ["Novorizontino", 5, 3, 1, 2, 0, 4, 2],
+        ["Náutico", 3, 3, 1, 0, 2, 3, 4],
+        ["Juventude-MA", 1, 3, 0, 1, 2, 4, 7]
+      ],
+      "classificados": ["Itaquá", "Novorizontino"]
+    },
+    {
+      "numero": 25,
+      "jogos": [
+        ["2026-01-05T22:15Z", "Sfera", 0, 1, "Brasiliense"],
+        ["2026-01-06T00:30Z", "Fluminense", 2, 0, "Água Santa"],
+        ["2026-01-08T19:30Z", "Brasiliense", 0, 1, "Fluminense"],
+        ["2026-01-08T21:45Z", "Sfera", 3, 3, "Água Santa"],
+        ["2026-01-11T11:45Z", "Água Santa", 2, 1, "Brasiliense"],
+        ["2026-01-11T14:00Z", "Sfera", 1, 2, "Fluminense"]
+      ],
+      "tabela": [
+        ["Fluminense", 9, 3, 3, 0, 0, 5, 1],
+        ["Água Santa", 4, 3, 1, 1, 1, 5, 6],
+        ["Brasiliense", 3, 3, 1, 0, 2, 2, 3],
+        ["Sfera", 1, 3, 0, 1, 2, 4, 6]
+      ],
+      "classificados": ["Fluminense", "Água Santa"]
+    },
+    {
+      "numero": 26,
+      "jogos": [
+        ["2026-01-04T16:00Z", "Referência", 1, 1, "Ivinhema"],
+        ["2026-01-04T18:15Z", "Real-RS", 0, 3, "Ituano"],
+        ["2026-01-07T16:00Z", "Referência", 1, 2, "Ituano"],
+        ["2026-01-07T18:15Z", "Ivinhema", 2, 1, "Real-RS"],
+        ["2026-01-10T16:00Z", "Ituano", 3, 1, "Ivinhema"],
+        ["2026-01-10T18:15Z", "Referência", 3, 1, "Real-RS"]
+      ],
+      "tabela": [
+        ["Ituano", 9, 3, 3, 0, 0, 8, 2],
+        ["Referência", 4, 3, 1, 1, 1, 5, 4],
+        ["Ivinhema", 4, 3, 1, 1, 1, 4, 5],
+        ["Real-RS", 0, 3, 0, 0, 3, 2, 8]
+      ],
+      "classificados": ["Ituano", "Referência"]
+    },
+    {
+      "numero": 27,
+      "jogos": [
+        ["2026-01-05T20:15Z", "Remo", 2, 0, "Batalhão"],
+        ["2026-01-05T22:30Z", "Palmeiras", 4, 2, "Monte Roraima"],
+        ["2026-01-08T20:15Z", "Monte Roraima", 3, 1, "Remo"],
+        ["2026-01-08T22:30Z", "Palmeiras", 9, 0, "Batalhão"],
+        ["2026-01-11T11:45Z", "Batalhão", 2, 3, "Monte Roraima"],
+        ["2026-01-11T14:00Z", "Palmeiras", 3, 0, "Remo"]
+      ],
+      "tabela": [
+        ["Palmeiras", 9, 3, 3, 0, 0, 16, 2],
+        ["Monte Roraima", 6, 3, 2, 0, 1, 8, 7],
+        ["Remo", 3, 3, 1, 0, 2, 3, 6],
+        ["Batalhão", 0, 3, 0, 0, 3, 2, 14]
+      ],
+      "classificados": ["Monte Roraima", "Palmeiras"]
+    },
+    {
+      "numero": 28,
+      "jogos": [
+        ["2026-01-03T16:00Z", "Flamengo-SP", 1, 0, "Rio Branco-ES"],
+        ["2026-01-03T18:15Z", "Vitória", 2, 2, "Capivariano"],
+        ["2026-01-06T15:45Z", "Flamengo-SP", 0, 0, "Capivariano"],
+        ["2026-01-06T18:00Z", "Rio Branco-ES", 0, 2, "Vitória"],
+        ["2026-01-09T16:00Z", "Capivariano", 3, 3, "Rio Branco-ES"],
+        ["2026-01-09T18:15Z", "Flamengo-SP", 1, 0, "Vitória"]
+      ],
+      "tabela": [
+        ["Flamengo-SP", 7, 3, 2, 1, 0, 2, 0],
+        ["Vitória", 4, 3, 1, 1, 1, 4, 3],
+        ["Capivariano", 3, 3, 0, 3, 0, 5, 5],
+        ["Rio Branco-ES", 1, 3, 0, 1, 2, 3, 6]
+      ],
+      "classificados": ["Flamengo-SP", "Vitória"]
+    },
+    {
+      "numero": 29,
+      "jogos": [
+        ["2026-01-04T22:15Z", "Osasco Audax", 1, 1, "Quinho"],
+        ["2026-01-05T00:30Z", "Atlético-MG", 4, 2, "União Rondonópolis"],
+        ["2026-01-07T21:45Z", "Osasco Audax", 6, 0, "União Rondonópolis"],
+        ["2026-01-08T00:00Z", "Quinho", 0, 3, "Atlético-MG"],
+        ["2026-01-10T21:45Z", "União Rondonópolis", 2, 2, "Quinho"],
+        ["2026-01-11T00:00Z", "Osasco Audax", 3, 0, "Atlético-MG"]
+      ],
+      "tabela": [
+        ["Osasco Audax", 7, 3, 2, 1, 0, 10, 1],
+        ["Atlético-MG", 6, 3, 2, 0, 1, 7, 5],
+        ["Quinho", 2, 3, 0, 2, 1, 3, 6],
+        ["União Rondonópolis", 1, 3, 0, 1, 2, 4, 12]
+      ],
+      "classificados": ["Atlético-MG", "Osasco Audax"]
+    },
+    {
+      "numero": 30,
+      "jogos": [
+        ["2026-01-04T14:00Z", "Ibrachina", 5, 0, "Ferroviário-CE"],
+        ["2026-01-04T16:15Z", "Bangu", 1, 1, "Santo André"],
+        ["2026-01-07T14:00Z", "Ibrachina", 1, 1, "Santo André"],
+        ["2026-01-07T16:15Z", "Ferroviário-CE", 0, 0, "Bangu"],
+        ["2026-01-10T14:00Z", "Santo André", 3, 0, "Ferroviário-CE"],
+        ["2026-01-10T16:15Z", "Ibrachina", 2, 1, "Bangu"]
+      ],
+      "tabela": [
+        ["Ibrachina", 7, 3, 2, 1, 0, 8, 2],
+        ["Santo André", 5, 3, 1, 2, 0, 5, 2],
+        ["Bangu", 2, 3, 0, 2, 1, 2, 3],
+        ["Ferroviário-CE", 1, 3, 0, 1, 2, 0, 8]
+      ],
+      "classificados": ["Ibrachina", "Santo André"]
+    },
+    {
+      "numero": 31,
+      "jogos": [
+        ["2026-01-03T16:00Z", "Juventus-SP", 3, 3, "FC Cascavel"],
+        ["2026-01-03T18:15Z", "Retrô", 3, 2, "São Bento"],
+        ["2026-01-06T16:00Z", "Juventus-SP", 2, 0, "São Bento"],
+        ["2026-01-06T18:15Z", "FC Cascavel", 0, 2, "Retrô"],
+        ["2026-01-09T16:00Z", "São Bento", 1, 6, "FC Cascavel"],
+        ["2026-01-09T18:15Z", "Juventus-SP", 0, 0, "Retrô"]
+      ],
+      "tabela": [
+        ["Retrô", 7, 3, 2, 1, 0, 5, 2],
+        ["Juventus-SP", 5, 3, 1, 2, 0, 5, 3],
+        ["FC Cascavel", 4, 3, 1, 1, 1, 9, 6],
+        ["São Bento", 0, 3, 0, 0, 3, 3, 11]
+      ],
+      "classificados": ["Juventus-SP", "Retrô"]
+    },
+    {
+      "numero": 32,
+      "jogos": [
+        ["2026-01-04T15:45Z", "Nacional-SP", 2, 0, "CSE"],
+        ["2026-01-04T18:00Z", "Internacional-RS", 0, 0, "Portuguesa Santista"],
+        ["2026-01-07T11:45Z", "Nacional-SP", 0, 0, "Portuguesa Santista"],
+        ["2026-01-07T14:00Z", "CSE", 0, 3, "Internacional-RS"],
+        ["2026-01-10T11:45Z", "Portuguesa Santista", 0, 1, "CSE"],
+        ["2026-01-10T14:00Z", "Nacional-SP", 3, 0, "Internacional-RS"]
+      ],
+      "tabela": [
+        ["Nacional-SP", 7, 3, 2, 1, 0, 5, 0],
+        ["Internacional-RS", 4, 3, 1, 1, 1, 3, 3],
+        ["CSE", 3, 3, 1, 0, 2, 1, 5],
+        ["Portuguesa Santista", 2, 3, 0, 2, 1, 0, 1]
+      ],
+      "classificados": ["Internacional-RS", "Nacional-SP"]
+    }
+  ]
+}
