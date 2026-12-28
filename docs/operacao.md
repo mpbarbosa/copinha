@@ -14,12 +14,13 @@ não trouxer, trouxer errado ou não informar: cartões, sorteio, W.O. e mudanç
 - **Cartões não precisam do placar:** `lancar cartoes` completa o que veio do ESPN.
 - **Veja `/api/health` antes e durante os jogos:**
 
-| Campo | O que fazer |
+| Sinal | O que fazer |
 |---|---|
 | `espn.avisos` com "clube desconhecido" | Acrescente o número entre parênteses em `src/data/apelidos-espn.ts` e publique. Até lá, lance à mão |
 | `espn.avisos` com "na tabela é" | O horário do ESPN difere do nosso. Confira na FPF |
 | `espn.avisos` com "situação sem tradução" | Provável W.O. ou jogo interrompido. Confira na FPF e lance à mão |
 | `espn.falhasSeguidas` acima de 0 | O ESPN não responde. Ficam os últimos placares; lance à mão se demorar |
+| "Placar desatualizado" no site | O ESPN não confirma aquele jogo há mais de 3 minutos. Lance o placar à mão |
 | `manual.divergemDoEspn` | Jogo que o ESPN encerrou com outro resultado. Confira e corrija ou apague o lançamento |
 
 ## Antes de cada dia de jogos
@@ -61,7 +62,8 @@ O placar segue a ordem mostrada na lista: primeiro o clube da esquerda.
 | Lancei no jogo errado | `lancar apagar g03-1` (apaga também cartões, horário e sede lançados) |
 
 - **Leia a resposta.** Ela mostra o jogo antes e agora, com os nomes dos clubes.
-- **Encerre todos os jogos.** Um jogo esquecido como `ao-vivo` continua assim no site.
+- **Encerre todos os jogos.** Um jogo esquecido como `ao-vivo` aparece como "Placar desatualizado"
+  três horas depois do início.
 - **Só lance o que você confirmou** na transmissão ou no site da FPF. Sem informação, não lance: o
   site mostra "Sem placar ainda", que é a verdade.
 - **Se faltar gente**, lance só os encerrados. É o que mais importa.

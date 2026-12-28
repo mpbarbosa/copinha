@@ -1,6 +1,7 @@
 import { useEffect } from "react";
 
 import { tituloDoDocumento } from "@/pagina-core";
+import { AvisoDeContato } from "@/src/components/Avisos";
 import { Cabecalho } from "@/src/components/Cabecalho";
 import { Rodape } from "@/src/components/Rodape";
 import { Tela } from "@/src/components/Tela";
@@ -25,6 +26,7 @@ const Moldura = () => {
       </a>
       <Cabecalho />
       <main id="conteudo" tabIndex={-1} className="min-h-[60vh] outline-none">
+        <AvisoDeContato />
         <Tela rota={rota} />
       </main>
       <Rodape />

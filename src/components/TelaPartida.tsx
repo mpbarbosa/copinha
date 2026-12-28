@@ -7,6 +7,7 @@ import {
   placarOuHora,
 } from "@/agenda-core";
 import { nomeDaPartida, nomeDaVaga } from "@/pagina-core";
+import { AvisoDePlacar } from "@/src/components/Avisos";
 import { Escudo } from "@/src/components/Escudo";
 import { EtiquetaDeCanal, EtiquetaDeSituacao } from "@/src/components/Etiquetas";
 import { ListaDeJogos } from "@/src/components/ListaDeJogos";
@@ -44,6 +45,11 @@ export const TelaPartida = ({ partida }: { partida: Partida }) => {
       {/* O placar já mostra os nomes; o título fica para leitores de tela. */}
       <h1 className="sr-only">{nomeDaPartida(partida, ACERVO)}</h1>
 
+      {partida.desatualizada && (
+        <div className="mb-3">
+          <AvisoDePlacar partidas={[partida]} agora={agora} />
+        </div>
+      )}
       <div className="overflow-hidden rounded-xl border border-borda bg-superficie shadow-sm">
         <div className="flex flex-wrap items-center justify-between gap-2 border-b border-borda bg-trilho px-4 py-2">
           {grupo ? (

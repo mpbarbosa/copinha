@@ -158,6 +158,7 @@ torneio-core.ts           fases e cruzamentos
 classificacao-core.ts     pontos, desempate e situação no grupo
 chave-core.ts             resolve as vagas do mata-mata
 agenda-core.ts            jogos por dia, ao vivo e próximos
+atualidade-core.ts        quando um "ao vivo" está velho
 espn-core.ts              tradução e validação do ESPN (feito)
 espn-store.ts             consulta em ciclo e último estado, em disco (feito)
 manual-core.ts            validação e junção das correções
@@ -208,6 +209,8 @@ interface Partida {
 2. **Vaga provisória não é vaga garantida.** Uma vaga de grupo só vira definitiva quando a posição
    está matematicamente decidida.
 3. **Sem minuto de jogo.** Mostramos "ao vivo" e o placar, como o brasileirao já decidiu.
+   Um placar ao vivo sem confirmação há mais de 3 minutos aparece como "Placar desatualizado",
+   com a hora da última confirmação. O mesmo vale para jogo "ao vivo" 3 horas depois do início.
 4. **O classificado vem dos pênaltis**, nunca do placar: 2 × 2 com 4 a 2 nos pênaltis.
 5. **Horários em UTC, dias em Brasília.** Um jogo às 21h30 já é o dia seguinte em UTC.
 6. **Clubes homônimos têm identificadores distintos:** Portuguesa e Portuguesa Santista, São
@@ -271,7 +274,7 @@ cada par se enfrentando uma vez.
 
 - [x] Adaptador do ESPN, apelidos dos clubes e memória em disco
 - [x] Lançamento manual e [procedimento de operação](operacao.md) escrito
-- [ ] Tela Ao vivo, com aviso de dado desatualizado
+- [x] Tela Ao vivo, com aviso de dado desatualizado
 - [ ] Ensaio com os 255 resultados de 2026
 - [ ] Congelar mudanças arriscadas na noite de 1/1
 

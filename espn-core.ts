@@ -13,9 +13,11 @@ export interface MemoriaEspn {
   mudouEm: string | null;
   /** Pelo `id` da partida. */
   placares: Record<string, PlacarEspn>;
+  /** Dos jogos ao vivo: quando o ESPN confirmou o placar pela última vez, mudando ou não. */
+  vistos: Record<string, string>;
 }
 
-export const MEMORIA_VAZIA: MemoriaEspn = { mudouEm: null, placares: {} };
+export const MEMORIA_VAZIA: MemoriaEspn = { mudouEm: null, placares: {}, vistos: {} };
 
 const MINUTO = 60_000;
 const HORA = 60 * MINUTO;
@@ -41,6 +43,9 @@ const ehPar = (valor: unknown): valor is [number, number] =>
   Array.isArray(valor) &&
   valor.length === 2 &&
   valor.every((item) => Number.isInteger(item) && item >= 0 && item <= 99);
+
+const ehInstante = (valor: unknown): valor is string =>
+  typeof valor === "string" && !Number.isNaN(Date.parse(valor));
 
 /** O ESPN manda os gols como texto e os pênaltis como número. */
 const numero = (valor: unknown): number =>
@@ -248,7 +253,7 @@ const mesmoPlacar = (a: PlacarEspn | undefined, b: PlacarEspn): boolean =>
   String(a.penaltis) === String(b.penaltis);
 
 /**
- * A memória com a leitura nova. Devolve a mesma memória quando nada mudou.
+ * A memória com a leitura nova. Devolve a mesma memória quando não há nada a guardar.
  * Jogo ausente da leitura fica como estava: o ESPN omitir não quer dizer que não houve.
  */
 export const juntarLeitura = (
@@ -265,12 +270,19 @@ export const juntarLeitura = (
     // Encerrado pode ser corrigido, mas não volta a "por começar".
     return !(atual.situacao === "encerrado" && lido.situacao === "agendado");
   });
-  return mudados.length === 0
-    ? memoria
-    : {
-        mudouEm: agora.toISOString(),
-        placares: { ...memoria.placares, ...Object.fromEntries(mudados) },
-      };
+  const placares = { ...memoria.placares, ...Object.fromEntries(mudados) };
+  const confirmados = Object.keys(lidos).filter(
+    (id) => placares[id]?.situacao === "ao-vivo" && mesmoPlacar(placares[id], lidos[id]!),
+  );
+  if (mudados.length === 0 && confirmados.length === 0) return memoria;
+  return {
+    mudouEm: mudados.length > 0 ? agora.toISOString() : memoria.mudouEm,
+    placares,
+    vistos: Object.fromEntries([
+      ...Object.entries(memoria.vistos).filter(([id]) => placares[id]?.situacao === "ao-vivo"),
+      ...confirmados.map((id) => [id, agora.toISOString()]),
+    ]),
+  };
 };
 
 /** Lê a memória gravada em disco. O que não vale é descartado: o ESPN informa de novo. */
@@ -285,10 +297,12 @@ export const lerMemoria = (bruto: unknown): MemoriaEspn => {
       ? ehPar(valor.gols)
       : valor.gols === null;
   });
+  const vistos = Object.entries(objeto(bruto.vistos)).filter(([, valor]) => ehInstante(valor));
   return {
-    mudouEm: typeof mudouEm === "string" && !Number.isNaN(Date.parse(mudouEm)) ? mudouEm : null,
+    mudouEm: ehInstante(mudouEm) ? mudouEm : null,
     // O filtro acima acabou de provar o formato.
     placares: Object.fromEntries(validos) as MemoriaEspn["placares"],
+    vistos: Object.fromEntries(vistos) as MemoriaEspn["vistos"],
   };
 };
 

@@ -29,6 +29,8 @@ const Etiqueta = ({ cor, children }: { cor: string; children: ReactNode }) => (
 export const EtiquetaDeSituacao = ({ partida, agora }: { partida: Partida; agora: Date }) => {
   if (semInformacao(partida, agora)) return <Etiqueta cor="text-alerta">Sem placar ainda</Etiqueta>;
 
+  if (partida.desatualizada) return <Etiqueta cor="text-alerta">Placar desatualizado</Etiqueta>;
+
   const { nome, cor } = SITUACOES[partida.situacao];
   return (
     <Etiqueta cor={cor}>

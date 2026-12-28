@@ -159,9 +159,15 @@ const placar = (situacao: PlacarEspn["situacao"], gols: [number, number] | null,
 
 test("a memória só muda quando o placar muda, e aceita correção", () => {
   const juntar = (de: ReturnType<typeof placar>, para: ReturnType<typeof placar>) =>
-    juntarLeitura({ mudouEm: null, placares: de }, para, DURANTE).placares["g08-2"];
-  const vivo = { mudouEm: null, placares: placar("ao-vivo", [1, 0]) };
-  assert.equal(juntarLeitura(vivo, placar("ao-vivo", [1, 0]), DURANTE), vivo);
+    juntarLeitura({ ...MEMORIA_VAZIA, placares: de }, para, DURANTE).placares["g08-2"];
+  const vivo = { ...MEMORIA_VAZIA, placares: placar("ao-vivo", [1, 0]) };
+  // O mesmo placar não é mudança, mas confirma que ele ainda vale.
+  const confirmado = juntarLeitura(vivo, placar("ao-vivo", [1, 0]), DURANTE);
+  assert.deepEqual(confirmado, { ...vivo, vistos: { "g08-2": DURANTE.toISOString() } });
+  assert.equal(juntarLeitura(confirmado, {}, new Date()), confirmado);
+  assert.deepEqual(juntarLeitura(confirmado, placar("encerrado", [1, 0]), DURANTE).vistos, {});
+  const fim = { ...MEMORIA_VAZIA, placares: placar("encerrado", [1, 0]) };
+  assert.equal(juntarLeitura(fim, placar("encerrado", [1, 0]), DURANTE), fim);
   assert.equal(juntarLeitura(vivo, {}, DURANTE), vivo);
   assert.equal(juntarLeitura(MEMORIA_VAZIA, placar("agendado", null), DURANTE), MEMORIA_VAZIA);
   assert.equal(juntarLeitura(vivo, placar("encerrado", [1, 0]), DURANTE).mudouEm, DURANTE.toISOString());
@@ -186,7 +192,9 @@ test("a memória gravada é conferida, item a item", () => {
     e: { evento: "1", situacao: "adiado", gols: [1, 0] },
     f: null,
   };
-  assert.deepEqual(lerMemoria({ mudouEm: "x", placares: { ...bons, ...ruins } }), { mudouEm: null, placares: bons });
+  assert.deepEqual(lerMemoria({ mudouEm: "x", placares: { ...bons, ...ruins } }), { ...MEMORIA_VAZIA, placares: bons });
+  const vistos = { "g08-2": DURANTE.toISOString(), "g08-3": "ontem" };
+  assert.deepEqual(lerMemoria({ placares: bons, vistos }).vistos, { "g08-2": DURANTE.toISOString() });
   for (const bruto of [null, [], {}, { placares: 1 }]) assert.deepEqual(lerMemoria(bruto), MEMORIA_VAZIA);
 });
 
