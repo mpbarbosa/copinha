@@ -7,6 +7,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 
 import { diaDe } from "@/agenda-core";
+import { caminhoDoClube } from "@/caminho-core";
 import { CHAVE, resolverChave, semVencedor as semVencedorDe, vencedorDe } from "@/chave-core";
 import { classificarGrupo } from "@/classificacao-core";
 import { aplicarEspn, juntarLeitura, lerDia, MEMORIA_VAZIA } from "@/espn-core";
@@ -149,6 +150,21 @@ test("os 63 jogos de mata-mata de 2026 seguem a nossa chave até o campeão", ()
     resolverChave(aplicarEspn([...dosGrupos, ...CHAVE], memoria), GRUPOS, {}).partidas;
   const semVencedor: string[] = [];
 
+  // A cada dia, o caminho de cada clube; no fim, conferido com o que aconteceu.
+  const previstos: { clube: string; quando: string; caminho: ReturnType<typeof caminhoDoClube> }[] = [];
+  const anotar = (quando: string, partidas: Partida[]) => {
+    for (const grupo of GRUPOS)
+      for (const clube of grupo.clubes)
+        previstos.push({ clube, quando, caminho: caminhoDoClube(clube, grupo, partidas) });
+  };
+  for (const dia of DIAS.map(em2027)) {
+    const ate = dosGrupos.map((partida): Partida =>
+      diaDe(partida.inicio!) < dia ? partida : { ...partida, situacao: "agendado", gols: null },
+    );
+    anotar(`antes de ${dia}`, resolverChave([...ate, ...CHAVE], GRUPOS, {}).partidas);
+  }
+  anotar("fim dos grupos", resolver());
+
   for (const dia of [...new Set(MATA_MATA.map((jogo) => jogo.dia))]) {
     const doDia = MATA_MATA.filter((jogo) => jogo.dia === dia);
     const chave = resolver();
@@ -182,6 +198,7 @@ test("os 63 jogos de mata-mata de 2026 seguem a nossa chave até o campeão", ()
           },
         };
       }
+    anotar(dia, resolver());
   }
 
   assert.equal(semVencedor.length, 1);
@@ -189,4 +206,49 @@ test("os 63 jogos de mata-mata de 2026 seguem a nossa chave até o campeão", ()
   assert.equal(final.filter(({ situacao }) => situacao === "encerrado").length, 192 + 63);
   assert.equal(vencedorDe(final.at(-1)!), "Cruzeiro");
   assert.deepEqual([...final.at(-1)!.gols!].sort(), [1, 2]);
+
+  const clubeEm = (partida: Partida, lado: "mandante" | "visitante") => {
+    const vaga = partida[lado];
+    return vaga.tipo === "clube" ? vaga.clube : "";
+  };
+  const doClube = (clube: string) =>
+    final.filter(
+      (partida) =>
+        partida.fase !== "grupos" &&
+        [clubeEm(partida, "mandante"), clubeEm(partida, "visitante")].includes(clube),
+    );
+  const grupoDe = (clube: string) => GRUPOS.find(({ clubes }) => clubes.includes(clube))!.numero;
+  let conferidos = 0;
+  for (const { clube, quando, caminho } of previstos) {
+    const jogos = doClube(clube);
+    const onde = `${clube}, ${quando}`;
+    if (caminho.situacao === "campeao") assert.equal(clube, "Cruzeiro", onde);
+    else if (caminho.situacao === "eliminado")
+      assert.equal(caminho.fase, jogos.at(-1)?.fase ?? "grupos", onde);
+    else
+      for (const { fase, opcoes } of caminho.passos) {
+        const real = jogos.find((partida) => partida.fase === fase);
+        if (!real) continue;
+        const opcao = opcoes.find(({ partida }) => partida.id === real.id);
+        assert.ok(opcao, `${onde}: não previu ${real.id}`);
+        const lados = ["mandante", "visitante"] as const;
+        const lado = lados.find((item) => clubeEm(real, item) !== clube)!;
+        const adversario = clubeEm(real, lado);
+        if (opcao.ladoDoAdversario) assert.equal(opcao.ladoDoAdversario, lado, onde);
+        if (opcao.candidatos) assert.ok(opcao.candidatos.includes(adversario), onde);
+        const [primeiro, ultimo] = opcao.grupos;
+        const numero = grupoDe(adversario);
+        assert.ok(primeiro <= numero && numero <= ultimo, `${onde}: ${adversario}`);
+        conferidos++;
+      }
+  }
+  assert.ok(conferidos > 1000, String(conferidos));
+  // No último dia, cada clube está onde parou.
+  const fins = previstos.slice(-128).map(({ caminho }) =>
+    caminho.situacao === "eliminado" ? caminho.fase : caminho.situacao,
+  );
+  const quantos = Object.fromEntries([...new Set(fins)].map((fim) => [fim, fins.filter((x) => x === fim).length]));
+  assert.deepEqual(quantos, {
+    grupos: 64, fase2: 32, fase3: 16, oitavas: 8, quartas: 4, semi: 2, final: 1, campeao: 1,
+  });
 });

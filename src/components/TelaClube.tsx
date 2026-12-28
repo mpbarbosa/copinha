@@ -1,4 +1,5 @@
 import { jogosDoClube } from "@/agenda-core";
+import { CaminhoAteAFinal } from "@/src/components/CaminhoAteAFinal";
 import { Cartao } from "@/src/components/Cartao";
 import { Escudo } from "@/src/components/Escudo";
 import { ListaDeClubes } from "@/src/components/ListaDeClubes";
@@ -44,6 +45,9 @@ export const TelaClube = ({ clube }: { clube: Clube }) => {
 
       <Secao titulo="Jogos">
         <ListaDeJogos partidas={jogosDoClube(partidas, clube.id)} agora={agora} comDia />
+      </Secao>
+      <Secao titulo="Caminho até a final">
+        <CaminhoAteAFinal clube={clube} grupo={grupo} agora={agora} />
       </Secao>
       <Secao
         titulo="Adversários no grupo"

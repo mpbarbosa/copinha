@@ -22,6 +22,18 @@ export const NOMES_DAS_FASES: Record<Fase, string> = {
   final: "Final",
 };
 
+/** Onde o clube parou. Quem perde a final é o vice. */
+export const fraseDeEliminacao = (fase: Fase): string => {
+  if (fase === "final") return "Vice-campeão da Copinha 2027.";
+  const plural = fase === "oitavas" || fase === "quartas";
+  const nome = NOMES_DAS_FASES[fase];
+  return `Eliminado ${plural ? "nas" : "na"} ${nome.charAt(0).toLowerCase()}${nome.slice(1)}.`;
+};
+
+/** "grupos 1 e 2" ou "grupos 5 a 8". */
+export const nomeDosGrupos = ([primeiro, ultimo]: [number, number]): string =>
+  `grupos ${primeiro} ${ultimo - primeiro > 1 ? "a" : "e"} ${ultimo}`;
+
 /** "Grupo 8" ou "2ª fase, partida 1". A final é uma só. */
 export const lugarNoTorneio = (partida: Partida): string => {
   const numero = numeroNaChave(partida);

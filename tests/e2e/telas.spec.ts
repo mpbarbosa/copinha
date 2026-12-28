@@ -74,7 +74,8 @@ test("Clubes: homônimos aparecem com o estado", async ({ page }) => {
   await expect(page.getByText("2 clubes")).toBeVisible();
   await page.getByRole("link", { name: "Botafogo SP" }).click();
   await expect(page).toHaveURL("/clube/botafogo-sp");
-  await expect(jogos(page)).toHaveCount(3);
+  const lista = page.getByRole("region", { name: "Jogos", exact: true });
+  await expect(lista.locator('a[href^="/partida/"]')).toHaveCount(3);
 });
 
 test("Meu time: escolha vale no Início e nos Grupos e pode ser desfeita", async ({ page }) => {

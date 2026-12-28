@@ -122,7 +122,8 @@ test("os jogos do mata-mata aparecem nas outras telas", async ({ page }) => {
   await expect(confronto(page, "02")).toContainText("2ª fase, partida 2");
   for (const [caminho, numero] of [["/", "02"], ["/jogos", "02"], ["/clube/avai", "33"], ["/clube/avai", "01"]] as const) {
     await abrirComApi(page, caminho);
-    await expect(confronto(page, numero), caminho).toBeVisible();
+    // Na página do clube, o jogo também aparece no caminho até a final, mais abaixo.
+    await expect(confronto(page, numero).first(), caminho).toContainText(`fase, partida ${Number(numero)}`);
   }
 });
 
@@ -134,4 +135,34 @@ test("a chave abre no setor do meu time e, com as quartas definidas, na fase fin
   const definida = { mandante: clube("santos"), visitante: clube("avai") };
   await abrir(page, "/mata-mata", { "mm-57": definida, "mm-58": definida, "mm-59": definida, "mm-60": definida });
   await expect(atual(page)).toHaveText("Fase final");
+});
+
+test("Clube: o caminho até a final acompanha a chave", async ({ page }) => {
+  const caminho = page.getByRole("region", { name: "Caminho até a final" });
+  await abrir(page, "/clube/votuporanguense", {}, { "mm-01": { mandante: "votuporanguense" } });
+  await expect(caminho.getByRole("listitem")).toHaveCount(6);
+  const primeira = caminho.getByRole("listitem").first();
+  await expect(primeira.getByRole("link")).toHaveCount(2);
+  await expect(primeira).toContainText("Se for 1º do grupo, a posição de hoje");
+  await expect(primeira).toContainText("Se for 2º do grupo1º do grupo 2");
+  await expect(caminho).toContainText("Quem vier dos grupos 17 a 32");
+
+  const naChave = {
+    ...PENALTIS,
+    "mm-01": { ...PENALTIS["mm-01"], penaltis: [5, 4] },
+    "mm-33": { mandante: clube("santos") },
+  };
+  await abrir(page, "/clube/santos", naChave);
+  await expect(caminho.getByRole("listitem")).toHaveCount(5);
+  await expect(caminho).toContainText("Corinthians (SP) ou Comercial de Ribeirão Preto (SP)");
+  const sobra = await page.evaluate(
+    () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+  );
+  expect(sobra).toBe(0);
+  await caminho.getByRole("link").first().click();
+  await expect(page).toHaveURL("/partida/mm-33");
+
+  await abrir(page, "/clube/avai", naChave);
+  await expect(caminho).toContainText("Eliminado na 2ª fase.");
+  await expect(caminho.getByRole("link")).toHaveCount(0);
 });
