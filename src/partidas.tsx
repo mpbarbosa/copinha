@@ -2,19 +2,21 @@ import { createContext, useContext, useEffect, useMemo, useState, type ReactNode
 
 import { marcarSemContato, type Contato } from "@/atualidade-core";
 import { ACERVO } from "@/src/data/acervo";
-import type { Envelope, Partida } from "@/src/types";
+import type { Manual, Partida, RespostaDePartidas } from "@/src/types";
 
 const INTERVALO = 30_000;
 const LIMITE_DO_PEDIDO = 10_000;
 
 interface Estado {
   partidas: Partida[];
+  sorteios: Manual["sorteios"];
   contato: Contato;
 }
 
 /** Começa pela tabela embutida: a agenda aparece mesmo com o servidor fora do ar. */
 const INICIAL: Estado = {
   partidas: ACERVO.partidas,
+  sorteios: {},
   contato: { respondeu: null, falhou: null },
 };
 
@@ -37,14 +39,14 @@ export const ProvedorDePartidas = ({ children }: { children: ReactNode }) => {
       try {
         const resposta = await fetch("/api/partidas", { signal: este.signal });
         if (!resposta.ok) throw new Error(`resposta ${resposta.status}`);
-        const { data } = (await resposta.json()) as Envelope<Partida[]>;
+        const { data, sorteios } = (await resposta.json()) as RespostaDePartidas;
         if (desmontado || pedido !== este) return;
-        setEstado({ partidas: data, contato: { respondeu: Date.now(), falhou: null } });
+        setEstado({ partidas: data, sorteios, contato: { respondeu: Date.now(), falhou: null } });
       } catch {
         if (desmontado || pedido !== este) return;
         // Valem os últimos dados; a próxima volta tenta de novo.
-        setEstado(({ partidas, contato }) => ({
-          partidas,
+        setEstado(({ contato, ...resto }) => ({
+          ...resto,
           contato: { ...contato, falhou: Date.now() },
         }));
       } finally {
@@ -72,6 +74,9 @@ export const ProvedorDePartidas = ({ children }: { children: ReactNode }) => {
 
 /** Os jogos com o último placar conhecido. */
 export const usePartidas = (): Partida[] => useContext(Contexto).partidas;
+
+/** Por grupo, a ordem que a FPF sorteou entre clubes empatados em tudo. */
+export const useSorteios = (): Manual["sorteios"] => useContext(Contexto).sorteios;
 
 /** Se o navegador está conseguindo falar com o site. */
 export const useContato = (): Contato => useContext(Contexto).contato;

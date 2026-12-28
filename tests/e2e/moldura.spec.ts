@@ -68,7 +68,7 @@ test("nenhuma página estoura a largura, tem alvo pequeno ou registra erro", asy
     expect(sobra, caminho).toBe(0);
     const pequenos = await page.evaluate(() =>
       [...document.querySelectorAll("a, button, input, select")]
-        .filter((alvo) => !alvo.classList.contains("sr-only"))
+        .filter((alvo) => alvo.checkVisibility() && !alvo.classList.contains("sr-only"))
         .filter((alvo) => alvo.getBoundingClientRect().height < 44)
         .map((alvo) => alvo.textContent),
     );

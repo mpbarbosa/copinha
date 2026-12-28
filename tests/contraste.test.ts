@@ -28,7 +28,7 @@ const FUNDOS_POR_TEXTO: Record<string, string[]> = {
   "tinta-selecionada": ["selecionado"],
   destaque: ["fundo", "superficie", "trilho"],
   "sobre-destaque": ["destaque"],
-  alerta: ["fundo", "superficie"],
+  alerta: ["fundo", "superficie", "trilho"],
   perigo: ["fundo", "superficie"],
 };
 

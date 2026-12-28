@@ -1,9 +1,8 @@
 import { jogosDoGrupo } from "@/agenda-core";
-import { Cartao } from "@/src/components/Cartao";
-import { ListaDeClubes } from "@/src/components/ListaDeClubes";
 import { ListaDeJogos } from "@/src/components/ListaDeJogos";
 import { Pagina } from "@/src/components/Pagina";
 import { CLASSE_DE_LINK, Secao } from "@/src/components/Secao";
+import { TabelaDoGrupo } from "@/src/components/TabelaDoGrupo";
 import { ACERVO } from "@/src/data/acervo";
 import { Link } from "@/src/navegacao";
 import { usePartidas } from "@/src/partidas";
@@ -21,18 +20,14 @@ export const TelaGrupo = ({ grupo }: { grupo: Grupo }) => {
       descricao={sede && `${sede.estadio}, ${sede.cidade}`}
     >
       <Secao
-        titulo="Clubes"
+        titulo="Classificação"
         acao={
           <Link para={{ secao: "grupos" }} className={CLASSE_DE_LINK}>
             Todos os grupos
           </Link>
         }
       >
-        <Cartao>
-          <ListaDeClubes
-            clubes={grupo.clubes.map((id) => ACERVO.clubes.find((clube) => clube.id === id)!)}
-          />
-        </Cartao>
+        <TabelaDoGrupo grupo={grupo} />
       </Secao>
       <Secao titulo="Jogos">
         <ListaDeJogos partidas={jogosDoGrupo(partidas, grupo.numero)} agora={agora} comDia />

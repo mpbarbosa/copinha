@@ -95,3 +95,8 @@ export interface Envelope<T> {
   updatedAt: string;
   data: T;
 }
+
+/** `GET /api/partidas`. Os sorteios vão junto porque a classificação é calculada no navegador. */
+export interface RespostaDePartidas extends Envelope<Partida[]> {
+  sorteios: Manual["sorteios"];
+}
