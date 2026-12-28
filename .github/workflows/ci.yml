@@ -41,7 +41,7 @@ jobs:
             if curl -fsS http://127.0.0.1:3210/api/health; then break; fi
             sleep 0.5
           done
-          curl -fsS http://127.0.0.1:3210/api/health | grep -q '"partidas":192'
+          curl -fsS http://127.0.0.1:3210/api/health | grep -q '"partidas":255'
           curl -fsS http://127.0.0.1:3210/ | grep -q 'Copinha'
       - name: Scripts de publicação
         run: shellcheck scripts/*.sh scripts/servidor/*.sh

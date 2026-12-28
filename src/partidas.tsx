@@ -41,7 +41,12 @@ export const ProvedorDePartidas = ({ children }: { children: ReactNode }) => {
         if (!resposta.ok) throw new Error(`resposta ${resposta.status}`);
         const { data, sorteios } = (await resposta.json()) as RespostaDePartidas;
         if (desmontado || pedido !== este) return;
-        setEstado({ partidas: data, sorteios, contato: { respondeu: Date.now(), falhou: null } });
+        setEstado({
+          // Sem página própria, um jogo do mata-mata viraria link quebrado nas telas de hoje.
+          partidas: data.filter(({ fase }) => fase === "grupos"),
+          sorteios,
+          contato: { respondeu: Date.now(), falhou: null },
+        });
       } catch {
         if (desmontado || pedido !== este) return;
         // Valem os últimos dados; a próxima volta tenta de novo.

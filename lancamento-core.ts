@@ -4,6 +4,7 @@
  */
 
 import { clubeDaVaga, diaDe, horaDe, jogosDoDia } from "@/agenda-core";
+import { CHAVE, resolverChave } from "@/chave-core";
 import { classificarGrupo } from "@/classificacao-core";
 import { aplicarManual, lerManual } from "@/manual-core";
 import { diaCurto, nomeDaVaga } from "@/pagina-core";
@@ -13,14 +14,16 @@ import { instanteDeBrasilia } from "@/tabela-core";
 
 export const AJUDA = `Consultar (não altera nada):
   mostrar <dia>                       jogos do dia, com o código de cada um; ex.: 2027-01-02
-  mostrar <jogo>                      um jogo; ex.: g08-1
+  mostrar <jogo>                      um jogo; ex.: g08-1 ou mm-01
+  mostrar <fase>                      jogos do mata-mata: fase2, fase3, oitavas, quartas, semi ou final
   grupo <número>                      classificação e o que falta para desempatar
   sedes                               os códigos das sedes
 
 Lançar (o placar segue a ordem mostrada, mandante x visitante):
   ao-vivo <jogo> <placar>             ex.: ao-vivo g08-1 1x0
   encerrado <jogo> <placar>           ex.: encerrado g08-1 2x1
-  wo <jogo> [placar]                  o placar só se a FPF o informar
+  encerrado <jogo> <placar> <pênaltis>    mata-mata empatado; ex.: encerrado mm-01 1x1 4x3
+  wo <jogo> [placar]                  o placar só se a FPF o informar; sem ele, ninguém avança na chave
   adiado <jogo>                       apaga placar e cartões
   cartoes <jogo> <vermelhos> <amarelos>   ex.: cartoes g08-1 0x1 2x3
   horario <jogo> <dia> <hora>         de Brasília; ex.: horario g08-1 2027-01-04 15:00
@@ -53,7 +56,7 @@ const NOMES: Record<Situacao, string> = {
 };
 
 const descrever = (partida: Partida, acervo: Acervo): string => {
-  const { gols, cartoes, inicio } = partida;
+  const { gols, penaltis, cartoes, inicio } = partida;
   const sede = acervo.sedes.find((item) => item.id === partida.sede);
   // Com o estado: há quatro clubes chamados América.
   const [mandante, visitante] = [partida.mandante, partida.visitante].map((vaga) => {
@@ -64,6 +67,7 @@ const descrever = (partida: Partida, acervo: Acervo): string => {
     partida.id,
     inicio ? `${diaCurto(diaDe(inicio))} ${horaDe(inicio)}` : "sem data",
     `${mandante} ${gols ? `${gols[0]} x ${gols[1]}` : "x"} ${visitante}`,
+    ...(penaltis ? [`pênaltis ${penaltis.join(" x ")}`] : []),
     NOMES[partida.situacao],
     ...(cartoes
       ? [`vermelhos ${cartoes.vermelhos.join("x")}, amarelos ${cartoes.amarelos.join("x")}`]
@@ -71,6 +75,10 @@ const descrever = (partida: Partida, acervo: Acervo): string => {
     ...(sede ? [sede.cidade === sede.nome ? sede.nome : `${sede.cidade} (${sede.nome})`] : []),
   ].join(" | ");
 };
+
+/** As partidas com os lançamentos e, no mata-mata, com os clubes que já têm vaga. */
+const montar = (manual: Manual, { partidas, grupos }: Acervo): Partida[] =>
+  resolverChave(aplicarManual(partidas, manual), grupos, manual.sorteios).partidas;
 
 const descreverGrupo = (numero: string, manual: Manual, acervo: Acervo): string => {
   const grupo =
@@ -108,7 +116,7 @@ export const executar = (
   acervo: Acervo,
   agora: Date,
 ): Resultado => {
-  const partidas = aplicarManual(acervo.partidas, manual);
+  const partidas = montar(manual, acervo);
 
   const gravar = (novo: Omit<Manual, "atualizadoEm">, texto: (lido: Manual) => string) => {
     // A mesma validação do site: o que ele recusaria não chega ao arquivo.
@@ -124,6 +132,12 @@ export const executar = (
     partidas.find((partida) => partida.id === alvo) ??
     falhar(`Jogo inexistente: "${alvo}". Veja os códigos com: mostrar <dia>`);
 
+  /** Placar num jogo da chave ainda sem os dois clubes é código trocado. */
+  const exigirClubes = ({ mandante, visitante }: Partida) => {
+    if (mandante.tipo !== "clube" || visitante.tipo !== "clube")
+      falhar(`${alvo} ainda não tem os dois clubes definidos. Confira o código.`);
+  };
+
   const semSobras = (maximo: number) => {
     if (resto.length > maximo) falhar(`Sobrou texto no comando: ${resto.slice(maximo).join(" ")}`);
   };
@@ -134,7 +148,7 @@ export const executar = (
     return gravar(
       { ...manual, partidas: { ...manual.partidas, [alvo]: lancamento } },
       (lido) => {
-        const depois = aplicarManual(acervo.partidas, lido).find(({ id }) => id === alvo)!;
+        const depois = montar(lido, acervo).find(({ id }) => id === alvo)!;
         return `antes:  ${descrever(antes, acervo)}\nagora:  ${descrever(depois, acervo)}`;
       },
     );
@@ -143,6 +157,13 @@ export const executar = (
   switch (comando) {
     case "mostrar": {
       semSobras(0);
+      if (CHAVE.some(({ fase }) => fase === alvo))
+        return {
+          texto: partidas
+            .filter(({ fase }) => fase === alvo)
+            .map((partida) => descrever(partida, acervo))
+            .join("\n"),
+        };
       if (!/^\d{4}-/.test(alvo)) return { texto: descrever(acharPartida(), acervo) };
       const jogos = jogosDoDia(partidas, alvo);
       return {
@@ -158,8 +179,10 @@ export const executar = (
       return { texto: acervo.sedes.map(({ id, estadio }) => `${id} | ${estadio}`).join("\n") };
     case "ao-vivo":
     case "encerrado": {
-      semSobras(1);
-      const { inicio } = acharPartida();
+      semSobras(2);
+      const partida = acharPartida();
+      exigirClubes(partida);
+      const { inicio } = partida;
       // Pega o código trocado: placar de um jogo que ainda nem começou.
       if (inicio && Date.parse(inicio) > agora.getTime())
         falhar(
@@ -167,10 +190,17 @@ export const executar = (
             "Confira o código; se o jogo foi antecipado, lance o horário antes.",
         );
       const gols = lerPar(resto[0], "Placar");
-      return lancar((atual) => ({ ...atual, situacao: comando, gols }));
+      const penaltis = resto[1] === undefined ? undefined : lerPar(resto[1], "Pênaltis");
+      return lancar(({ penaltis: _anteriores, ...atual }) => ({
+        ...atual,
+        situacao: comando,
+        gols,
+        ...(penaltis && { penaltis }),
+      }));
     }
     case "wo": {
       semSobras(1);
+      exigirClubes(acharPartida());
       const gols = resto[0] === undefined ? undefined : lerPar(resto[0], "Placar");
       return lancar(({ inicio, sede }) => ({
         ...(inicio && { inicio }),
@@ -220,8 +250,8 @@ export const executar = (
       acharPartida();
       const { [alvo]: apagado, ...outros } = manual.partidas;
       if (!apagado) falhar(`${alvo} não tem lançamento.`);
-      return gravar({ ...manual, partidas: outros }, () => {
-        const original = acervo.partidas.find(({ id }) => id === alvo)!;
+      return gravar({ ...manual, partidas: outros }, (lido) => {
+        const original = montar(lido, acervo).find(({ id }) => id === alvo)!;
         return `agora:  ${descrever(original, acervo)}`;
       });
     }

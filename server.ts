@@ -9,16 +9,17 @@ import path from "node:path";
 import express, { type Request, type Response } from "express";
 
 import { marcarDesatualizadas } from "@/atualidade-core";
-import { aplicarEspn, divergencias } from "@/espn-core";
+import { resolverChave, semVencedor, type ChaveResolvida } from "@/chave-core";
+import { aplicarEspn, divergencias, type MemoriaEspn } from "@/espn-core";
 import { ARQUIVO_ESPN, criarConsultor, ENDERECO_ESPN } from "@/espn-store";
 import { aplicarManual } from "@/manual-core";
 import { ARQUIVO_MANUAL, criarLeitor } from "@/manual-store";
 import { comTitulo, tituloDoDocumento } from "@/pagina-core";
 import { resolverRota } from "@/route-core";
-import { ACERVO } from "@/src/data/acervo";
+import { ACERVO, ACERVO_COMPLETO } from "@/src/data/acervo";
 import { CLUBES } from "@/src/data/clubes";
-import { GRUPOS, PARTIDAS, TABELA_ATUALIZADA_EM } from "@/src/data/tabela";
-import type { Partida, RespostaDePartidas } from "@/src/types";
+import { GRUPOS, TABELA_ATUALIZADA_EM } from "@/src/data/tabela";
+import type { Manual, RespostaDePartidas } from "@/src/types";
 
 declare const __BUILD_SHA__: string | undefined;
 declare const __BUILD_TIME__: string | undefined;
@@ -32,12 +33,24 @@ const endereco = process.env.HOST ?? "0.0.0.0";
 
 const lerLancamentos = criarLeitor(ARQUIVO_MANUAL);
 const espn = criarConsultor({ arquivo: ARQUIVO_ESPN, endereco: ENDERECO_ESPN }, () =>
-  partidasAtuais(),
+  resolvidas().partidas,
 );
 
-/** Tabela da FPF, placares do ESPN por cima e, por último, o que foi lançado à mão. */
-const partidasAtuais = (): Partida[] =>
-  aplicarManual(aplicarEspn(PARTIDAS, espn.memoria()), lerLancamentos().manual);
+let guardada: { memoria: MemoriaEspn; manual: Manual; chave: ChaveResolvida } | undefined;
+
+/**
+ * Tabela da FPF, placares do ESPN por cima e, por último, o que foi lançado à mão; no
+ * mata-mata, os clubes que já têm vaga. Só refaz a conta quando uma das fontes muda.
+ */
+const resolvidas = (): ChaveResolvida => {
+  const memoria = espn.memoria();
+  const { manual } = lerLancamentos();
+  if (guardada?.memoria !== memoria || guardada.manual !== manual) {
+    const partidas = aplicarManual(aplicarEspn(ACERVO_COMPLETO.partidas, memoria), manual);
+    guardada = { memoria, manual, chave: resolverChave(partidas, GRUPOS, manual.sorteios) };
+  }
+  return guardada.chave;
+};
 
 const app = express();
 app.disable("x-powered-by");
@@ -52,7 +65,9 @@ app.get("/api/health", (_req, res) => {
     uptime: process.uptime(),
     clubes: CLUBES.length,
     grupos: GRUPOS.length,
-    partidas: PARTIDAS.length,
+    partidas: ACERVO_COMPLETO.partidas.length,
+    /** Mata-mata encerrado sem dizer quem passou: alguém precisa lançar os pênaltis. */
+    semVencedor: semVencedor(resolvidas().partidas),
     manual: {
       lancamentos: Object.keys(manual.partidas).length,
       sorteios: Object.keys(manual.sorteios).length,
@@ -68,6 +83,7 @@ app.get("/api/partidas", (_req, res) => {
   const { manual } = lerLancamentos();
   const memoria = espn.memoria();
   const { mudouEm, placares } = memoria;
+  const { partidas, provisorios } = resolvidas();
   const lancado = Object.keys(manual.partidas).length > 0;
   const doEspn = Object.keys(placares).length > 0;
   const acrescimos = [
@@ -78,11 +94,12 @@ app.get("/api/partidas", (_req, res) => {
   const resposta: RespostaDePartidas = {
     source: lancado ? "lancamento-manual" : doEspn ? "espn" : "tabela-fpf",
     note: acrescimos.length
-      ? `Tabela da 1ª fase publicada pela FPF, com ${acrescimos.join(" e ")}.`
-      : "Tabela da 1ª fase publicada pela FPF. Ainda sem placares.",
+      ? `Tabela da 1ª fase e chave do regulamento da FPF, com ${acrescimos.join(" e ")}.`
+      : "Tabela da 1ª fase e chave do regulamento da FPF. Ainda sem placares.",
     updatedAt: datas.filter((data) => typeof data === "string").sort().at(-1)!,
-    data: marcarDesatualizadas(partidasAtuais(), memoria, manual, new Date()),
+    data: marcarDesatualizadas(partidas, memoria, manual, new Date()),
     sorteios: manual.sorteios,
+    provisorios,
   };
   // Guardar é permitido, mas sempre perguntando antes: o ETag responde 304.
   res.set("Cache-Control", "no-cache").json(resposta);
