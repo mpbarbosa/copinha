@@ -4,7 +4,7 @@ import { aplicarEspn } from "@/espn-core";
 import { ARQUIVO_ESPN, lerMemoriaDoDisco } from "@/espn-store";
 import { ErroDeLancamento, executar } from "@/lancamento-core";
 import { ARQUIVO_MANUAL, gravarArquivo, lerArquivo } from "@/manual-store";
-import { ACERVO } from "@/src/data/acervo";
+import { ACERVO_COMPLETO } from "@/src/data/acervo";
 
 const comando = process.argv.slice(2);
 
@@ -14,8 +14,8 @@ try {
   if (problemas.length > 0)
     throw new ErroDeLancamento(`Corrija ${ARQUIVO_MANUAL} antes: ${problemas.join("; ")}.`);
   // Com os placares do ESPN, a consulta mostra o mesmo que o site.
-  const partidas = aplicarEspn(ACERVO.partidas, lerMemoriaDoDisco(ARQUIVO_ESPN));
-  const resultado = executar(comando, manual, { ...ACERVO, partidas }, new Date());
+  const partidas = aplicarEspn(ACERVO_COMPLETO.partidas, lerMemoriaDoDisco(ARQUIVO_ESPN));
+  const resultado = executar(comando, manual, { ...ACERVO_COMPLETO, partidas }, new Date());
   if (resultado.manual) gravarArquivo(ARQUIVO_MANUAL, resultado.manual, comando);
   console.log(resultado.texto);
 } catch (erro) {

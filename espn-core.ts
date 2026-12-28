@@ -6,6 +6,7 @@
  */
 
 import { diaDe, horaDe } from "@/agenda-core";
+import { diasDaFase } from "@/chave-core";
 import type { Clube, Manual, Partida, PlacarEspn } from "@/src/types";
 
 export interface MemoriaEspn {
@@ -137,6 +138,10 @@ const clubesPossiveis = (
 const clubeDoLado = (partida: Partida, lado: "mandante" | "visitante"): string | null =>
   partida[lado].tipo === "clube" ? partida[lado].clube : null;
 
+/** O dia do jogo ou, enquanto a FPF não o marca, os dias reservados à fase dele. */
+const diasPossiveis = ({ inicio, fase }: Partida): readonly string[] =>
+  inicio ? [diaDe(inicio)] : diasDaFase(fase);
+
 export interface LeituraDoDia {
   /** Pelo `id` da partida. Inclui os jogos ainda sem placar. */
   placares: Record<string, PlacarEspn>;
@@ -194,8 +199,11 @@ export const lerDia = (
         return [{ partida, lados: [outro, um] as const }];
       return [];
     });
-    const distancia = ({ inicio }: Partida) =>
-      inicio ? Math.abs(Date.parse(inicio) - Date.parse(jogo.inicio)) : 0;
+    const distancia = (partida: Partida) => {
+      if (partida.inicio) return Math.abs(Date.parse(partida.inicio) - Date.parse(jogo.inicio));
+      // Dois clubes do mesmo grupo podem se reencontrar na 3ª fase: sem data, vale a da fase.
+      return diasPossiveis(partida).includes(diaDe(jogo.inicio)) ? 0 : Number.POSITIVE_INFINITY;
+    };
     const casados = doPar.filter(({ partida }) => distancia(partida) <= FOLGA_DA_DATA);
     const [casado] = casados;
     if (!casado || casados.length > 1) {
@@ -323,20 +331,26 @@ export const divergencias = (
   { placares }: Pick<MemoriaEspn, "placares">,
   { partidas }: Pick<Manual, "partidas">,
 ): string[] =>
-  Object.entries(partidas).flatMap(([id, { situacao, gols }]) => {
+  Object.entries(partidas).flatMap(([id, { situacao, gols, penaltis }]) => {
     const espn = placares[id];
     if (!situacao || espn?.situacao !== "encerrado") return [];
-    return situacao === "encerrado" && String(gols) === String(espn.gols) ? [] : [id];
+    // O ESPN às vezes omite os pênaltis: a falta deles não contradiz quem os lançou.
+    const mesmosPenaltis = !espn.penaltis || String(penaltis) === String(espn.penaltis);
+    return situacao === "encerrado" && String(gols) === String(espn.gols) && mesmosPenaltis
+      ? []
+      : [id];
   });
 
-const emCampo = ({ inicio, situacao }: Partida, agora: Date): boolean => {
+const emCampo = (partida: Partida, agora: Date): boolean => {
+  const { inicio, situacao } = partida;
   if (situacao !== "agendado" && situacao !== "ao-vivo") return false;
-  const passado = agora.getTime() - (inicio ? Date.parse(inicio) : Number.POSITIVE_INFINITY);
+  if (!inicio) return situacao === "ao-vivo" && diasPossiveis(partida).includes(diaDe(agora));
+  const passado = agora.getTime() - Date.parse(inicio);
   return passado >= 0 && passado <= DURACAO_MAXIMA;
 };
 
 const diasDe = (partidas: Partida[]): string[] =>
-  [...new Set(partidas.flatMap(({ inicio }) => (inicio ? [diaDe(inicio)] : [])))].sort();
+  [...new Set(partidas.flatMap(diasPossiveis))].sort();
 
 /** Os dias com jogo em campo agora: pedem consulta frequente. */
 export const diasEmCampo = (partidas: Partida[], agora: Date): string[] =>

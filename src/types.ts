@@ -73,6 +73,8 @@ export interface PlacarEspn {
 export interface Lancamento {
   situacao?: Situacao;
   gols?: [number, number];
+  /** Só num mata-mata empatado. */
+  penaltis?: [number, number];
   cartoes?: Partida["cartoes"];
   /** Novo horário, em UTC. */
   inicio?: string;
@@ -96,7 +98,15 @@ export interface Envelope<T> {
   data: T;
 }
 
+/** Clubes que ocupariam as vagas de uma partida se os grupos acabassem agora. */
+export interface Provisorios {
+  mandante?: string;
+  visitante?: string;
+}
+
 /** `GET /api/partidas`. Os sorteios vão junto porque a classificação é calculada no navegador. */
 export interface RespostaDePartidas extends Envelope<Partida[]> {
   sorteios: Manual["sorteios"];
+  /** Pelo `id` da partida da 2ª fase; só as que têm alguma vaga provisória. */
+  provisorios: Record<string, Provisorios>;
 }

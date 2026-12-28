@@ -21,7 +21,7 @@ import {
 import { criarConsultor } from "@/espn-store";
 import { executar } from "@/lancamento-core";
 import { aplicarManual, MANUAL_VAZIO } from "@/manual-core";
-import { ACERVO } from "@/src/data/acervo";
+import { ACERVO, ACERVO_COMPLETO } from "@/src/data/acervo";
 import { APELIDOS_ESPN } from "@/src/data/apelidos-espn";
 import type { Manual, Partida, PlacarEspn } from "@/src/types";
 
@@ -319,4 +319,46 @@ test("com o ESPN fora do ar, o último placar continua, até depois de reiniciar
   assert.deepEqual(refeito.memoria(), MEMORIA_VAZIA);
   await refeito.consultar(depois(12));
   assert.deepEqual(refeito.memoria().placares, primeiro.memoria().placares);
+});
+
+/** mm-33, sem data, com dois clubes que já se enfrentaram no grupo 8. */
+const REENCONTRO: Partida = {
+  ...ACERVO_COMPLETO.partidas.find(({ id }) => id === "mm-33")!,
+  mandante: JOGO.mandante,
+  visitante: JOGO.visitante,
+};
+const comReencontro = (mudancas: Partial<Partida> = {}) => [
+  ...partidas.map((partida): Partida => ({ ...partida, situacao: "encerrado", gols: [0, 0] })),
+  { ...REENCONTRO, ...mudancas },
+];
+const no = (dia: string) => new Date(`${dia}T18:30:00-03:00`);
+
+test("partida do mata-mata sem data casa só nos dias da fase dela", () => {
+  const em = (date: string) => ler([evento("fim", [COR, CER], { date })], no("2027-01-14"), comReencontro());
+  assert.deepEqual(Object.keys(em("2027-01-14T18:00Z").placares), ["mm-33"]);
+  // O jogo do grupo, relido, continua sendo o do grupo.
+  assert.deepEqual(Object.keys(em(JOGO.inicio!).placares), ["g08-2"]);
+  assert.match(em("2027-01-17T18:00Z").avisos[0]!, /data distante da tabela/);
+});
+
+test("sem data marcada, o ESPN é consultado nos dias da fase", () => {
+  const tabela = comReencontro();
+  assert.deepEqual(diasAConsultar(tabela, no("2027-01-14")), ["2027-01-14", "2027-01-15"]);
+  assert.deepEqual(diasEmCampo(tabela, no("2027-01-14")), []);
+  const vivo = comReencontro({ situacao: "ao-vivo", gols: [0, 0] });
+  assert.deepEqual(diasEmCampo(vivo, no("2027-01-14")), ["2027-01-14", "2027-01-15"]);
+  assert.equal(espera(vivo, 0, no("2027-01-14")), 30_000);
+  // Esquecida como "ao vivo", não prende a consulta rápida para sempre.
+  assert.deepEqual(diasEmCampo(vivo, no("2027-01-20")), []);
+});
+
+test("pênaltis diferentes são divergência; pênaltis omitidos pelo ESPN, não", () => {
+  const comparar = (penaltis?: [number, number]) =>
+    divergencias(
+      { placares: { "mm-01": { evento: "1", situacao: "encerrado", gols: [1, 1], ...(penaltis && { penaltis }) } } },
+      { partidas: { "mm-01": { situacao: "encerrado", gols: [1, 1], penaltis: [4, 3] } } },
+    );
+  assert.deepEqual(comparar(), []);
+  assert.deepEqual(comparar([4, 3]), []);
+  assert.deepEqual(comparar([3, 4]), ["mm-01"]);
 });

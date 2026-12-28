@@ -11,7 +11,14 @@ import type { Lancamento, Manual, Partida, Situacao } from "@/src/types";
 export const MANUAL_VAZIO: Manual = { atualizadoEm: null, partidas: {}, sorteios: {} };
 
 const SITUACOES: readonly Situacao[] = ["agendado", "ao-vivo", "encerrado", "adiado", "wo"];
-const CAMPOS: readonly (keyof Lancamento)[] = ["situacao", "gols", "cartoes", "inicio", "sede"];
+const CAMPOS: readonly (keyof Lancamento)[] = [
+  "situacao",
+  "gols",
+  "penaltis",
+  "cartoes",
+  "inicio",
+  "sede",
+];
 
 const ehObjeto = (valor: unknown): valor is Record<string, unknown> =>
   typeof valor === "object" && valor !== null && !Array.isArray(valor);
@@ -27,12 +34,16 @@ const ehInstante = (valor: unknown): valor is string =>
   new Date(valor).toISOString() === valor;
 
 /** O primeiro defeito de um lançamento, ou nulo se ele vale. */
-const defeitoDoLancamento = (valor: unknown, { sedes }: Pick<Acervo, "sedes">): string | null => {
+const defeitoDoLancamento = (
+  valor: unknown,
+  { fase }: Pick<Partida, "fase">,
+  { sedes }: Pick<Acervo, "sedes">,
+): string | null => {
   if (!ehObjeto(valor)) return "não é um objeto";
   const estranho = Object.keys(valor).find((campo) => !CAMPOS.some((item) => item === campo));
   if (estranho) return `campo desconhecido: ${estranho}`;
 
-  const { situacao, gols, cartoes, inicio, sede } = valor;
+  const { situacao, gols, penaltis, cartoes, inicio, sede } = valor;
   if (situacao !== undefined && !SITUACOES.some((item) => item === situacao))
     return "situação desconhecida";
   if (gols !== undefined && !ehPar(gols)) return "placar inválido";
@@ -40,6 +51,15 @@ const defeitoDoLancamento = (valor: unknown, { sedes }: Pick<Acervo, "sedes">): 
     return "placar em jogo que não começou";
   if (!gols && (situacao === "ao-vivo" || situacao === "encerrado")) return "falta o placar";
   if (situacao === "wo" && ehPar(gols) && gols[0] === gols[1]) return "W.O. não termina empatado";
+  const empate = ehPar(gols) && gols[0] === gols[1];
+  if (penaltis !== undefined) {
+    if (fase === "grupos") return "a fase de grupos não tem pênaltis";
+    if (!ehPar(penaltis)) return "pênaltis inválidos";
+    if (!empate) return "pênaltis só decidem empate";
+    if (situacao === "encerrado" && penaltis[0] === penaltis[1])
+      return "a disputa de pênaltis não termina empatada";
+  } else if (fase !== "grupos" && situacao === "encerrado" && empate)
+    return "faltam os pênaltis do empate";
   if (cartoes !== undefined) {
     // Sem situação lançada, os cartões completam o placar que veio do ESPN.
     if (!gols && situacao !== undefined) return "cartões em jogo sem placar";
@@ -87,11 +107,10 @@ export const lerManual = (bruto: unknown, acervo: Acervo): Leitura => {
       }),
     );
 
-  const partidas = aceitar(bruto.partidas, "partida", (id, valor) =>
-    acervo.partidas.some((partida) => partida.id === id)
-      ? defeitoDoLancamento(valor, acervo)
-      : "partida inexistente",
-  );
+  const partidas = aceitar(bruto.partidas, "partida", (id, valor) => {
+    const partida = acervo.partidas.find((item) => item.id === id);
+    return partida ? defeitoDoLancamento(valor, partida, acervo) : "partida inexistente";
+  });
   const sorteios = aceitar(bruto.sorteios, "sorteio do grupo", (numero, valor) =>
     defeitoDoSorteio(numero, valor, acervo),
   );

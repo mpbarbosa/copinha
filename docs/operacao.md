@@ -21,6 +21,7 @@ não trouxer, trouxer errado ou não informar: cartões, sorteio, W.O. e mudanç
 | `espn.avisos` com "situação sem tradução" | Provável W.O. ou jogo interrompido. Confira na FPF e lance à mão |
 | `espn.falhasSeguidas` acima de 0 | O ESPN não responde. Ficam os últimos placares; lance à mão se demorar |
 | "Placar desatualizado" no site | O ESPN não confirma aquele jogo há mais de 3 minutos. Lance o placar à mão |
+| `semVencedor` com algum jogo | Mata-mata encerrado sem dizer quem passou. Lance o placar com os pênaltis |
 | `manual.divergemDoEspn` | Jogo que o ESPN encerrou com outro resultado. Confira e corrija ou apague o lançamento |
 
 ## Antes de cada dia de jogos
@@ -89,6 +90,20 @@ O placar segue a ordem mostrada na lista: primeiro o clube da esquerda.
 - **Falta "sorteio":** a FPF sorteia em público. Lance os clubes na ordem sorteada, com os códigos
   que o próprio comando mostrou: `lancar sorteio 8 corinthians tirol`. Nunca lance uma ordem suposta.
 
+## Mata-mata
+
+Os 63 jogos vão de `mm-01` a `mm-63`, na numeração do regulamento. `lancar mostrar fase2` lista os da
+2ª fase, com ou sem data; valem também `fase3`, `oitavas`, `quartas`, `semi` e `final`.
+
+- **Quem avança é calculado.** O clube só ocupa a vaga quando a posição no grupo é certa. O comando
+  recusa placar de jogo ainda sem os dois clubes: resolva antes o desempate ou o jogo anterior.
+- **Lance o horário de cada jogo** assim que a FPF o publicar: `lancar horario mm-01 2027-01-12 15:00`.
+  Sem ele, o ESPN só é consultado nos dias reservados à fase, e a cada 10 minutos até o jogo começar.
+- **Empate pede os pênaltis:** `lancar encerrado mm-01 1x1 4x3`, na mesma ordem do placar.
+- **Confira os empates do dia.** Em 2026 o ESPN omitiu os pênaltis de um jogo e registrou outros dois
+  como vitória por um gol.
+- **W.O. sem placar não leva ninguém adiante.** Se a FPF não informar o placar, consulte-a.
+
 ## Mudanças da FPF
 
 | Mudou | Comando |
@@ -99,7 +114,7 @@ O placar segue a ordem mostrada na lista: primeiro o clube da esquerda.
 | Remarcado | `lancar horario ...`; o jogo volta a "agendado" |
 | W.O. | `lancar wo g08-1 3x0`; sem o placar, se a FPF não o informar |
 
-Mudança de canal, estádio fora das 32 sedes e jogos do mata-mata ainda pedem mudança no código.
+Mudança de canal e estádio fora das 32 sedes ainda pedem mudança no código.
 
 ## Se algo falhar
 

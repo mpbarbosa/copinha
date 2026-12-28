@@ -8,7 +8,7 @@ import { placarOuHora } from "@/agenda-core";
 import { ErroDeLancamento, executar } from "@/lancamento-core";
 import { aplicarManual, lerManual, MANUAL_VAZIO } from "@/manual-core";
 import { criarLeitor, gravarArquivo, lerArquivo } from "@/manual-store";
-import { ACERVO } from "@/src/data/acervo";
+import { ACERVO, ACERVO_COMPLETO } from "@/src/data/acervo";
 import type { Manual } from "@/src/types";
 import { instanteDeBrasilia } from "@/tabela-core";
 
@@ -180,4 +180,59 @@ test("o site relê o arquivo quando ele muda e resiste a um arquivo quebrado", (
   const historico = readFileSync(path.join(pasta, "dados", "historico.log"), "utf8");
   assert.equal(historico.trim().split("\n").length, 3);
   assert.match(historico, /^2027-01-12T12:00:00.000Z encerrado g08-1 2x1$/m);
+});
+
+/** O acervo com os clubes já escritos na partida 01 da chave. */
+const COM_CHAVE = {
+  ...ACERVO_COMPLETO,
+  partidas: ACERVO_COMPLETO.partidas.map((partida) =>
+    partida.id === "mm-01" || partida.id === "mm-02"
+      ? {
+          ...partida,
+          mandante: { tipo: "clube" as const, clube: partida.id === "mm-01" ? "franca-a" : "c" },
+          visitante: { tipo: "clube" as const, clube: partida.id === "mm-01" ? "b" : "d" },
+        }
+      : partida,
+  ),
+};
+const naChave = (comando: string, manual = MANUAL_VAZIO) =>
+  executar(comando.split(" "), manual, COM_CHAVE, DEPOIS);
+
+test("no mata-mata, os pênaltis lançados decidem quem avança", () => {
+  const { manual, texto } = naChave("encerrado mm-01 1x1 4x5");
+  assert.deepEqual(manual!.partidas["mm-01"], {
+    situacao: "encerrado",
+    gols: [1, 1],
+    penaltis: [4, 5],
+  });
+  assert.match(texto, /1 x 1 .*pênaltis 4 x 5/);
+  assert.match(naChave("mostrar mm-33", manual).texto, /b x Vencedor da partida 2/);
+  assert.equal(naChave("mostrar fase2", manual).texto.split("\n").length, 32);
+
+  // Corrigir o placar não pode carregar os pênaltis antigos.
+  const corrigido = naChave("encerrado mm-01 2x1", manual).manual!;
+  assert.equal(corrigido.partidas["mm-01"]!.penaltis, undefined);
+  assert.match(naChave("mostrar mm-33", corrigido).texto, /franca-a x/);
+  assert.match(naChave("apagar mm-01", manual).texto, /agendado/);
+  // Durante a disputa, os pênaltis podem estar iguais.
+  assert.deepEqual(naChave("ao-vivo mm-01 0x0 2x2").manual!.partidas["mm-01"]!.penaltis, [2, 2]);
+});
+
+test("recusa pênaltis impossíveis e placar de vaga em aberto", () => {
+  for (const [comando, motivo] of [
+    ["encerrado mm-01 1x1", /faltam os pênaltis/],
+    ["encerrado mm-01 1x1 4x4", /não termina empatada/],
+    ["encerrado mm-01 2x1 4x3", /só decidem empate/],
+    ["encerrado mm-01 1x1 quatro", /Pênaltis: use o formato/],
+    ["encerrado g08-1 1x1 4x3", /não tem pênaltis/],
+    ["encerrado mm-33 1x0", /ainda não tem os dois clubes/],
+    ["wo mm-33 3x0", /ainda não tem os dois clubes/],
+  ] as const)
+    assert.throws(
+      () => naChave(comando),
+      (erro) => erro instanceof ErroDeLancamento && motivo.test(erro.message),
+      comando,
+    );
+  // Data e sede podem ser lançadas antes de se saber quem joga.
+  assert.ok(naChave("horario mm-33 2027-01-14 15:00").manual);
 });

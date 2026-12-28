@@ -1,12 +1,13 @@
 /**
- * Ensaio com a fase de grupos de 2026: os placares do ESPN, lidos dia a dia, têm de chegar às
- * tabelas finais publicadas por outra fonte e aos 64 clubes que jogaram a 2ª fase.
+ * Ensaio com a Copinha de 2026: os placares do ESPN, lidos dia a dia, têm de chegar às tabelas
+ * finais publicadas por outra fonte, aos 64 clubes que jogaram a 2ª fase e ao campeão.
  */
 
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
 import { diaDe } from "@/agenda-core";
+import { CHAVE, resolverChave, semVencedor as semVencedorDe, vencedorDe } from "@/chave-core";
 import { classificarGrupo } from "@/classificacao-core";
 import { aplicarEspn, juntarLeitura, lerDia, MEMORIA_VAZIA } from "@/espn-core";
 import type { Clube, Grupo, Partida } from "@/src/types";
@@ -99,4 +100,93 @@ test("os 192 jogos de 2026 levam às 32 tabelas finais e aos 64 classificados", 
       `grupo ${numero}`,
     );
   });
+});
+
+interface JogoDeMataMata {
+  dia: string;
+  fase: string;
+  evento: object;
+}
+
+/** A chave só casa nos dias de cada fase, os mesmos em 2026 e em 2027: basta trocar o ano. */
+const em2027 = (instante: string) => instante.replace(/^2026/, "2027");
+
+const MATA_MATA = dados.mataMata.map((linha, indice): JogoDeMataMata => {
+  const [original, fase, a, golsA, golsB, b, penaltis] = linha as [
+    string, string, string, number, number, string, [number, number]?,
+  ];
+  const inicio = em2027(original);
+  const lado = (clube: string, gols: number, nosPenaltis?: number) => ({
+    score: String(gols),
+    ...(nosPenaltis !== undefined && { shootoutScore: nosPenaltis }),
+    team: { id: `t-${clube}`, displayName: clube },
+  });
+  const name = penaltis ? "STATUS_FINAL_PEN" : "STATUS_FULL_TIME";
+  return {
+    dia: diaDe(new Date(inicio)),
+    fase,
+    evento: {
+      id: `mata-${indice}`,
+      date: inicio,
+      status: { type: { name, state: "post", completed: true } },
+      competitions: [
+        { competitors: [lado(a, golsA, penaltis?.[0]), lado(b, golsB, penaltis?.[1])] },
+      ],
+    },
+  };
+});
+
+test("os 63 jogos de mata-mata de 2026 seguem a nossa chave até o campeão", () => {
+  assert.equal(MATA_MATA.length, 63);
+  const dosGrupos = PARTIDAS.map((partida, indice): Partida => {
+    const [, a, golsA, golsB] = dados.grupos.flatMap(({ jogos }) => jogos)[indice]!;
+    const direto = partida.mandante.tipo === "clube" && partida.mandante.clube === a;
+    const gols = (direto ? [golsA, golsB] : [golsB, golsA]) as [number, number];
+    return { ...partida, inicio: em2027(partida.inicio!), situacao: "encerrado", gols };
+  });
+  let memoria = MEMORIA_VAZIA;
+  const resolver = () =>
+    resolverChave(aplicarEspn([...dosGrupos, ...CHAVE], memoria), GRUPOS, {}).partidas;
+  const semVencedor: string[] = [];
+
+  for (const dia of [...new Set(MATA_MATA.map((jogo) => jogo.dia))]) {
+    const doDia = MATA_MATA.filter((jogo) => jogo.dia === dia);
+    const chave = resolver();
+    const { placares, avisos } = lerDia(
+      { events: doDia.map(({ evento }) => evento) },
+      chave,
+      CLUBES,
+      {},
+      new Date(`${dia}T23:59:00-03:00`),
+    );
+    // Todo jogo real casou com uma partida cujos dois clubes a chave já tinha definido.
+    assert.deepEqual(avisos, [], dia);
+    assert.deepEqual(
+      Object.keys(placares).map((id) => chave.find((partida) => partida.id === id)?.fase).sort(),
+      doDia.map(({ fase }) => fase).sort(),
+      dia,
+    );
+    memoria = juntarLeitura(memoria, placares, new Date());
+
+    for (const partida of resolver())
+      if (semVencedorDe([partida]).length > 0) {
+        semVencedor.push(partida.id);
+        // O ESPN omitiu os pênaltis (4 a 3): sem lançamento à mão, a chave espera.
+        const daCasa = partida.mandante.tipo === "clube" && partida.mandante.clube === "Atlético-PI";
+        const penaltis: [number, number] = daCasa ? [4, 3] : [3, 4];
+        memoria = {
+          ...memoria,
+          placares: {
+            ...memoria.placares,
+            [partida.id]: { ...memoria.placares[partida.id]!, penaltis },
+          },
+        };
+      }
+  }
+
+  assert.equal(semVencedor.length, 1);
+  const final = resolver();
+  assert.equal(final.filter(({ situacao }) => situacao === "encerrado").length, 192 + 63);
+  assert.equal(vencedorDe(final.at(-1)!), "Cruzeiro");
+  assert.deepEqual([...final.at(-1)!.gols!].sort(), [1, 2]);
 });

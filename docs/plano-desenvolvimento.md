@@ -109,7 +109,7 @@ traria um `server.ts` de 1.732 linhas e regras de pontos corridos que não serve
 | Fonte | O que foi verificado | Decisão |
 |---|---|---|
 | [Tabela da FPF (PDF)][tab] | Oficial. Lida em 27/12: 192 jogos com data, hora, estádio e canal | **Fonte da agenda** |
-| ESPN (`bra.saopaulo_youth_cup`) | Em 2026: 255 de 255 jogos, 128 clubes, estádio em todos, pênaltis nos 15 jogos assim decididos. Sem gols por autor nem cartões. Os dias 2 e 3/1/2027 ainda vêm vazios | **Placar principal, com ressalvas** |
+| ESPN (`bra.saopaulo_youth_cup`) | Em 2026: 255 de 255 jogos, 128 clubes, estádio em todos, pênaltis em 15 dos 18 jogos assim decididos. Sem gols por autor nem cartões. Os dias 2 e 3/1/2027 ainda vêm vazios | **Placar principal, com ressalvas** |
 | [API Futebol][apif] | Tem página da [Copinha 2026 ao vivo][apif-copinha]. O plano Flexível custava R$ 99 por campeonato/mês quando avaliado no brasileirao. A documentação prevê gols e cartões; o detalhe para a Copinha não foi confirmado | **Alternativa paga** |
 | Lançamento manual | Não depende de terceiros | **Garantia obrigatória** |
 | [Minutelab][mini] | Tem a agenda, mas os termos proíbem coleta automatizada e redistribuição | Não usar |
@@ -154,9 +154,8 @@ React 19, Vite, TypeScript, Tailwind v4, Express e Node 22, como no brasileirao.
 ```text
 server.ts                 rotas, cache e chamadas externas
 tabela-core.ts            traduz a tabela da FPF (feito)
-torneio-core.ts           fases e cruzamentos
 classificacao-core.ts     pontos, desempate e situação no grupo
-chave-core.ts             resolve as vagas do mata-mata
+chave-core.ts             os 63 cruzamentos e quem ocupa cada vaga (feito)
 agenda-core.ts            jogos por dia, ao vivo e próximos
 atualidade-core.ts        quando um "ao vivo" está velho
 espn-core.ts              tradução e validação do ESPN (feito)
@@ -220,7 +219,7 @@ interface Partida {
 
 | Rota | Conteúdo |
 |---|---|
-| `GET /api/partidas` | Os 255 jogos, com placar e vagas resolvidas, e os sorteios lançados |
+| `GET /api/partidas` | Os 255 jogos, com placar e vagas resolvidas, as vagas provisórias e os sorteios lançados |
 | `GET /api/health` | Versão, fonte ativa, idade do último dado, jogos sem par |
 
 Classificação, clubes, sedes e chave saem dessas respostas e dos dados embutidos no site.
@@ -290,10 +289,15 @@ inaceitável**, lançar à mão no mesmo dia e decidir sobre a API Futebol.
 
 ### Etapa 3: mata-mata (até 11/1)
 
-- [ ] `chave-core.ts` e a tela por setor
-- [ ] Pênaltis, vagas provisórias e definitivas
+- [x] `chave-core.ts`: os 63 cruzamentos, conferidos com o texto da FPF, e as vagas provisórias e
+  definitivas
+- [x] Levar a chave ao servidor: ESPN, lançamento manual com pênaltis e `/api/partidas`
+- [ ] Tela por setor, e os jogos do mata-mata nas telas atuais, que por ora os escondem
 - [ ] "Caminho até a final" na página do clube
-- [ ] Ensaio com os 63 jogos de mata-mata de 2026, até o campeão (Cruzeiro, 2 × 1 no São Paulo)
+- [x] Ensaio com os 63 jogos de mata-mata de 2026, até o campeão (Cruzeiro, 2 × 1 no São Paulo).
+  Em três jogos decididos nos pênaltis o ESPN divergiu da Wikipédia: um veio como 0 × 0 sem os
+  pênaltis e dois como vitória por um gol. O classificado foi sempre o mesmo. Empate sem pênaltis
+  não avança ninguém até o lançamento manual
 - [ ] Processo para incluir data, sede e canal quando a FPF publicar cada fase
 
 **Pronto quando** os 63 cruzamentos conferem com os artigos 5º a 10.
