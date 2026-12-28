@@ -220,11 +220,10 @@ interface Partida {
 
 | Rota | Conteúdo |
 |---|---|
-| `GET /api/partidas` | Os 255 jogos, com placar e vagas resolvidas |
-| `GET /api/grupos` | As 32 classificações |
+| `GET /api/partidas` | Os 255 jogos, com placar e vagas resolvidas, e os sorteios lançados |
 | `GET /api/health` | Versão, fonte ativa, idade do último dado, jogos sem par |
 
-Clubes, sedes e chave saem dessas respostas e dos dados embutidos no site.
+Classificação, clubes, sedes e chave saem dessas respostas e dos dados embutidos no site.
 
 ## 6. Telas
 
@@ -275,11 +274,14 @@ cada par se enfrentando uma vez.
 - [x] Adaptador do ESPN, apelidos dos clubes e memória em disco
 - [x] Lançamento manual e [procedimento de operação](operacao.md) escrito
 - [x] Tela Ao vivo, com aviso de dado desatualizado
-- [ ] Ensaio com os 255 resultados de 2026
+- [x] Ensaio com os 192 jogos de grupo de 2026 (`tests/ensaio-2026.test.ts`): as 32 tabelas e os 64
+  classificados bateram. Em 2026 só pontos, saldo e gols pró decidiram posições; vitórias, cartões,
+  confronto direto e sorteio seguem cobertos apenas por casos montados
+- [x] Tabela de pontos na página de cada grupo, com desempate pendente e vaga garantida
 - [ ] Congelar mudanças arriscadas na noite de 1/1
 
-**Pronto quando** o ensaio de 2026 chega ao campeão correto (Cruzeiro, 2 × 1 no São Paulo) e o
-site segue funcionando com o ESPN desligado.
+**Pronto quando** o ensaio de 2026 chega aos classificados corretos e o site segue funcionando com o
+ESPN desligado.
 
 ### Marco: abertura (2/1, 12h45)
 
@@ -291,6 +293,7 @@ inaceitável**, lançar à mão no mesmo dia e decidir sobre a API Futebol.
 - [ ] `chave-core.ts` e a tela por setor
 - [ ] Pênaltis, vagas provisórias e definitivas
 - [ ] "Caminho até a final" na página do clube
+- [ ] Ensaio com os 63 jogos de mata-mata de 2026, até o campeão (Cruzeiro, 2 × 1 no São Paulo)
 - [ ] Processo para incluir data, sede e canal quando a FPF publicar cada fase
 
 **Pronto quando** os 63 cruzamentos conferem com os artigos 5º a 10.

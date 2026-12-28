@@ -18,7 +18,7 @@ import { resolverRota } from "@/route-core";
 import { ACERVO } from "@/src/data/acervo";
 import { CLUBES } from "@/src/data/clubes";
 import { GRUPOS, PARTIDAS, TABELA_ATUALIZADA_EM } from "@/src/data/tabela";
-import type { Envelope, Partida } from "@/src/types";
+import type { Partida, RespostaDePartidas } from "@/src/types";
 
 declare const __BUILD_SHA__: string | undefined;
 declare const __BUILD_TIME__: string | undefined;
@@ -75,13 +75,14 @@ app.get("/api/partidas", (_req, res) => {
     ...(lancado ? ["mudanças lançadas à mão"] : []),
   ];
   const datas = [TABELA_ATUALIZADA_EM, doEspn && mudouEm, lancado && manual.atualizadoEm];
-  const resposta: Envelope<Partida[]> = {
+  const resposta: RespostaDePartidas = {
     source: lancado ? "lancamento-manual" : doEspn ? "espn" : "tabela-fpf",
     note: acrescimos.length
       ? `Tabela da 1ª fase publicada pela FPF, com ${acrescimos.join(" e ")}.`
       : "Tabela da 1ª fase publicada pela FPF. Ainda sem placares.",
     updatedAt: datas.filter((data) => typeof data === "string").sort().at(-1)!,
     data: marcarDesatualizadas(partidasAtuais(), memoria, manual, new Date()),
+    sorteios: manual.sorteios,
   };
   // Guardar é permitido, mas sempre perguntando antes: o ETag responde 304.
   res.set("Cache-Control", "no-cache").json(resposta);
