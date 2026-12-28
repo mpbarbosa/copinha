@@ -79,6 +79,8 @@ export interface Lancamento {
   /** Novo horário, em UTC. */
   inicio?: string;
   sede?: string;
+  /** Substitui os canais da tabela. Vazio: a FPF ainda vai informar. */
+  canais?: Canal[];
 }
 
 /** Conteúdo de `manual.json`, gravado pelo comando `lancar` e só lido pelo site. */

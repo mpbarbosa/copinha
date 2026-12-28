@@ -139,6 +139,8 @@ test("no arquivo, o lançamento inválido cai sozinho e é relatado", () => {
     "g09-1": { inicio: "amanhã" },
     "g09-2": { situacao: "suspenso" },
     "g09-3": null,
+    "g09-4": { canais: "cazetv" },
+    "g09-5": { canais: ["cazetv", "cazetv"] },
   };
   const { manual, problemas } = lerManual(
     { partidas: { "g08-1": bom, ...ruins }, sorteios: { 8: ["x", "y"] } },
@@ -235,4 +237,31 @@ test("recusa pênaltis impossíveis e placar de vaga em aberto", () => {
     );
   // Data e sede podem ser lançadas antes de se saber quem joga.
   assert.ok(naChave("horario mm-33 2027-01-14 15:00").manual);
+});
+
+test("o canal lançado substitui o da tabela e sobrevive a placar, adiamento e W.O.", () => {
+  assert.deepEqual(JOGO.canais, ["paulistao"]);
+  assert.deepEqual(doJogo(digitar(["canal g08-1 cazetv record"])).canais, ["cazetv", "record"]);
+  assert.deepEqual(doJogo(digitar(["canal g08-1 a-definir"])).canais, []);
+  for (const comando of ["encerrado g08-1 2x1", "adiado g08-1", "wo g08-1 3x0", "horario g08-1 2027-01-04 15:00"])
+    assert.deepEqual(doJogo(digitar(["canal g08-1 cazetv", comando])).canais, ["cazetv"], comando);
+  // O canal sozinho não mexe no placar que veio do ESPN.
+  const comPlacar = ACERVO.partidas.map((partida) =>
+    partida.id === JOGO.id ? { ...partida, situacao: "encerrado" as const, gols: [2, 1] as [number, number] } : partida,
+  );
+  const jogo = aplicarManual(comPlacar, digitar(["canal g08-1 cazetv"])).find(({ id }) => id === JOGO.id)!;
+  assert.deepEqual([jogo.situacao, jogo.gols, jogo.canais], ["encerrado", [2, 1], ["cazetv"]]);
+  assert.deepEqual(doJogo(digitar(["canal g08-1 cazetv", "apagar g08-1"])).canais, ["paulistao"]);
+});
+
+test("no mata-mata o canal vale antes dos clubes, e a resposta mostra a troca", () => {
+  const { texto, manual } = naChave("canal mm-33 record-tv-aberta");
+  assert.match(texto, /^antes: .*canal: a definir$/m);
+  assert.match(texto, /^agora: .*canal: record-tv-aberta$/m);
+  assert.deepEqual(manual!.partidas["mm-33"], { canais: ["record-tv-aberta"] });
+  recusa("canal g08-1 globo", /canal desconhecido/);
+  recusa("canal g08-1 cazetv a-definir", /canal desconhecido/);
+  recusa("canal g08-1 cazetv cazetv", /canal repetido/);
+  recusa("canal g08-1", /Informe o canal: paulistao, cazetv/);
+  recusa("canal g99-1 cazetv", /Jogo inexistente/);
 });
