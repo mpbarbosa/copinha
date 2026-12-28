@@ -61,3 +61,17 @@ test("no celular, as outras colunas abrem ao toque sem alargar a página", async
   );
   expect(sobra).toBe(0);
 });
+
+test("grupo decidido aparece nos Grupos e nos Clubes", async ({ page }) => {
+  const cartoes = { vermelhos: [0, 0], amarelos: [0, 0] };
+  await abrir(page, seis(cartoes), { 8: ["cerrado", "tirol", "corinthians", "real-soccer"] });
+  await abrirComApi(page, "/grupos");
+  await page.getByLabel("Buscar por clube, cidade ou grupo").fill("sorocaba");
+  await expect(linhas(page).nth(0)).toContainText(/Classificado.*Cerrado/);
+  await expect(linhas(page).nth(2)).toContainText(/Eliminado.*Corinthians/);
+  await expect(page.getByRole("link", { name: "Grupo 8" })).toContainText("Encerrado");
+
+  await abrirComApi(page, "/clubes");
+  await page.getByLabel("Buscar por nome ou estado (UF)").fill("corinthians");
+  await expect(page.locator('main a[href="/clube/corinthians"]')).toContainText("Eliminado na fase de grupos");
+});

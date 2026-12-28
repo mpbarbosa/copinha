@@ -2,6 +2,7 @@ import { useId, useState, type ReactNode } from "react";
 
 import { classificarGrupo, type Linha } from "@/classificacao-core";
 import { Escudo } from "@/src/components/Escudo";
+import { CORES_DA_LINHA } from "@/src/components/MarcaDePosicao";
 import { CLASSE_DE_LINK } from "@/src/components/Secao";
 import { ACERVO } from "@/src/data/acervo";
 import { Link } from "@/src/navegacao";
@@ -17,7 +18,7 @@ interface Coluna {
   extra?: boolean;
 }
 
-const comSinal = (saldo: number): string =>
+export const comSinal = (saldo: number): string =>
   saldo > 0 ? `+${saldo}` : saldo < 0 ? `−${-saldo}` : "0";
 
 const COLUNAS: Coluna[] = [
@@ -87,7 +88,7 @@ export const TabelaDoGrupo = ({ grupo }: { grupo: Grupo }) => {
   ];
 
   return (
-    <div className="overflow-hidden rounded-xl border border-borda bg-superficie shadow-sm">
+    <div className="overflow-hidden rounded-2xl border border-borda bg-superficie shadow-sm">
       <div
         role="region"
         aria-label={`Classificação do grupo ${grupo.numero}`}
@@ -124,12 +125,14 @@ export const TabelaDoGrupo = ({ grupo }: { grupo: Grupo }) => {
               return (
                 <tr
                   key={clube.id}
-                  className={`border-t border-borda ${clube.id === meuTime?.id ? "bg-trilho" : ""}`}
+                  className={`border-t border-t-borda ${CORES_DA_LINHA[linha.situacao]} ${
+                    clube.id === meuTime?.id ? "font-bold" : ""
+                  }`}
                 >
                   <td className="w-8 pl-3 pr-1 font-titulo text-lg">
                     {comecou ? `${linha.posicao}º` : "–"}
                   </td>
-                  <th scope="row" className="min-w-36 px-1 text-left font-normal">
+                  <th scope="row" className="min-w-36 px-1 text-left font-[inherit]">
                     <Link
                       para={{ secao: "clube", id: clube.id }}
                       className="flex min-h-14 items-center gap-2 py-1.5 hover:text-destaque"
