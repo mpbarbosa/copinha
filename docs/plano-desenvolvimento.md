@@ -294,7 +294,8 @@ inaceitável**, lançar à mão no mesmo dia e decidir sobre a API Futebol.
   definitivas
 - [x] Levar a chave ao servidor: ESPN, lançamento manual com pênaltis e `/api/partidas`
 - [x] Tela por setor, página de cada jogo e o mata-mata nas outras telas
-- [ ] "Caminho até a final" na página do clube
+- [x] "Caminho até a final" na página do clube (`caminho-core.ts`): adversários possíveis em cada
+  fase, conferidos com os 128 clubes de 2026
 - [x] Ensaio com os 63 jogos de mata-mata de 2026, até o campeão (Cruzeiro, 2 × 1 no São Paulo).
   Em três jogos decididos nos pênaltis o ESPN divergiu da Wikipédia: um veio como 0 × 0 sem os
   pênaltis e dois como vitória por um gol. O classificado foi sempre o mesmo. Empate sem pênaltis

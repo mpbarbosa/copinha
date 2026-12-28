@@ -10,6 +10,8 @@
   do regulamento, que numera o mata-mata.
 - **Vaga**: quem ocupa um lado da partida, ainda que indefinido ("1º do grupo 8").
 - **Vaga provisória**: a que seria ocupada se o grupo acabasse agora. **Definitiva**: já garantida.
+- **Caminho até a final**: os jogos que um clube ainda pode fazer no mata-mata. Mostra possibilidades,
+  não previsões.
 - **Mandante**: o clube da esquerda na tabela. Não indica que joga em casa.
 - **Desempate pendente**: empate que depende de cartões ou sorteio ainda não informados.
 - **Record** e **Record, TV aberta**: a tabela da FPF distingue os dois e não explica o primeiro.
