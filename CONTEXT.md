@@ -17,3 +17,4 @@
   Prevalece sobre qualquer fonte até ser apagado.
 - **Apelido**: o número de um clube no ESPN, ligado ao nosso `id`.
 - **Aviso**: jogo do ESPN que não casou com a tabela, ou que pede conferência. Aparece em `/api/health`.
+- **Desatualizada**: partida ao vivo cujo placar ninguém confirma há mais de 3 minutos, ou que já deveria ter acabado.

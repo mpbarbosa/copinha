@@ -1,6 +1,7 @@
 import { tituloDaRota } from "@/pagina-core";
 import type { Rota } from "@/route-core";
 import { NaoEncontrada } from "@/src/components/NaoEncontrada";
+import { TelaAoVivo } from "@/src/components/TelaAoVivo";
 import { TelaClube } from "@/src/components/TelaClube";
 import { TelaClubes } from "@/src/components/TelaClubes";
 import { TelaGrupo } from "@/src/components/TelaGrupo";
@@ -18,6 +19,8 @@ export const Tela = ({ rota }: { rota: Rota }) => {
   switch (rota.secao) {
     case "inicio":
       return <TelaInicio />;
+    case "ao-vivo":
+      return <TelaAoVivo />;
     case "jogos":
       return <TelaJogos dia={rota.dia} titulo={tituloDaRota(rota, ACERVO)} />;
     case "grupos":

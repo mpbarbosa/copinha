@@ -85,6 +85,33 @@ export const proximosJogos = (partidas: Partida[], agora: Date): Proximos | null
   return { dia, jogos: jogosDoDia(restantes, dia) };
 };
 
+export interface Momento {
+  emAndamento: Partida[];
+  /** A hora passou há pouco e nenhuma fonte informou nada. */
+  semPlacar: Partida[];
+  aSeguir: Proximos | null;
+  /** Os de hoje, do começo mais recente ao mais antigo. */
+  encerrados: Partida[];
+}
+
+/** O que a tela Ao vivo mostra. Cada jogo aparece em um lugar só. */
+export const momento = (partidas: Partida[], agora: Date): Momento => {
+  const futuros = partidas.filter(
+    ({ situacao, inicio }) =>
+      situacao === "agendado" && inicio !== null && Date.parse(inicio) > agora.getTime(),
+  );
+  return {
+    emAndamento: partidas.filter(({ situacao }) => situacao === "ao-vivo").sort(porInicio),
+    semPlacar: partidas
+      .filter((partida) => semInformacao(partida, agora) && !jaAcabou(partida, agora))
+      .sort(porInicio),
+    aSeguir: proximosJogos(futuros, agora),
+    encerrados: jogosDoDia(partidas, diaDe(agora))
+      .filter(({ situacao }) => situacao === "encerrado" || situacao === "wo")
+      .reverse(),
+  };
+};
+
 /** O dia que `/jogos` abre: hoje, se houver jogo; senão o próximo; senão o último. */
 export const diaPadrao = (partidas: Partida[], agora: Date): string | null => {
   const dias = diasComJogos(partidas);

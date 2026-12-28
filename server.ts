@@ -8,6 +8,7 @@ import { createServer } from "node:http";
 import path from "node:path";
 import express, { type Request, type Response } from "express";
 
+import { marcarDesatualizadas } from "@/atualidade-core";
 import { aplicarEspn, divergencias } from "@/espn-core";
 import { ARQUIVO_ESPN, criarConsultor, ENDERECO_ESPN } from "@/espn-store";
 import { aplicarManual } from "@/manual-core";
@@ -65,7 +66,8 @@ app.get("/api/health", (_req, res) => {
 
 app.get("/api/partidas", (_req, res) => {
   const { manual } = lerLancamentos();
-  const { mudouEm, placares } = espn.memoria();
+  const memoria = espn.memoria();
+  const { mudouEm, placares } = memoria;
   const lancado = Object.keys(manual.partidas).length > 0;
   const doEspn = Object.keys(placares).length > 0;
   const acrescimos = [
@@ -79,7 +81,7 @@ app.get("/api/partidas", (_req, res) => {
       ? `Tabela da 1ª fase publicada pela FPF, com ${acrescimos.join(" e ")}.`
       : "Tabela da 1ª fase publicada pela FPF. Ainda sem placares.",
     updatedAt: datas.filter((data) => typeof data === "string").sort().at(-1)!,
-    data: partidasAtuais(),
+    data: marcarDesatualizadas(partidasAtuais(), memoria, manual, new Date()),
   };
   // Guardar é permitido, mas sempre perguntando antes: o ETag responde 304.
   res.set("Cache-Control", "no-cache").json(resposta);

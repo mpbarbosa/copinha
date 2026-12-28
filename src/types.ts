@@ -56,6 +56,8 @@ export interface Partida {
   penaltis?: [number, number];
   cartoes?: { vermelhos: [number, number]; amarelos: [number, number] };
   canais: Canal[];
+  /** Presente só num jogo ao vivo cujo placar pode estar velho. `desde`: a última confirmação. */
+  desatualizada?: { desde: string | null };
 }
 
 /** O que o ESPN informou sobre um jogo, já na nossa ordem de mandante e visitante. */
