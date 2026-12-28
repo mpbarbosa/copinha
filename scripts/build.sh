@@ -3,8 +3,8 @@
 # build.sh
 # --------
 # Purpose:      Build the frontend and the server bundle, stamping the commit
-#               and build time into the server so a running instance can say
-#               exactly what it is.
+#               and build time into both, so a running instance (and the
+#               footer of any open page) can say exactly what it is.
 #
 #               Before this the app reported a hard-coded "0.1.0" for every
 #               deploy ever made, which answered nothing. Verifying what was
@@ -47,7 +47,7 @@ built_at="$(date -u +%Y-%m-%dT%H:%M:%SZ)"
 
 echo "==> Building ${sha} at ${built_at}"
 
-npx vite build
+BUILD_SHA="$sha" BUILD_TIME="$built_at" npx vite build
 
 # O Express vai dentro do pacote: o servidor de produção não instala dependências.
 # O Vite fica de fora porque só o modo de desenvolvimento o importa.

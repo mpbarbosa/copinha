@@ -17,6 +17,12 @@ const formatoDaHora = new Intl.DateTimeFormat("pt-BR", {
   hour: "2-digit",
   minute: "2-digit",
 });
+const formatoDaData = new Intl.DateTimeFormat("pt-BR", {
+  timeZone: FUSO,
+  day: "2-digit",
+  month: "2-digit",
+  year: "numeric",
+});
 const formatoPorExtenso = new Intl.DateTimeFormat("pt-BR", {
   timeZone: "UTC",
   weekday: "long",
@@ -30,6 +36,10 @@ export const diaDe = (instante: Date | string): string => formatoDoDia.format(ne
 
 export const horaDe = (inicio: string | null): string =>
   inicio ? formatoDaHora.format(new Date(inicio)) : "A definir";
+
+/** "05/01/2027, 21:30", em Brasília. */
+export const dataEHora = (instante: string): string =>
+  `${formatoDaData.format(new Date(instante))}, ${horaDe(instante)}`;
 
 /** O placar, se houver; senão a hora do jogo. */
 export const placarOuHora = ({ gols, inicio }: Pick<Partida, "gols" | "inicio">): string =>
