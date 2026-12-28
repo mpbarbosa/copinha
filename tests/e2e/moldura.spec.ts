@@ -2,6 +2,7 @@ import { expect, test } from "@playwright/test";
 
 const PAGINAS = [
   "/", "/ao-vivo", "/jogos", "/jogos/2027-01-03", "/grupos", "/grupo/8", "/mata-mata",
+  "/mata-mata/final", "/partida/mm-01", "/partida/mm-63", "/jogos/2027-01-12",
   "/clubes", "/clube/comercial-de-ribeirao-preto", "/partida/g13-1", "/sede/sorocaba", "/nada",
 ];
 

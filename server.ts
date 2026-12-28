@@ -16,7 +16,7 @@ import { aplicarManual } from "@/manual-core";
 import { ARQUIVO_MANUAL, criarLeitor } from "@/manual-store";
 import { comTitulo, tituloDoDocumento } from "@/pagina-core";
 import { resolverRota } from "@/route-core";
-import { ACERVO, ACERVO_COMPLETO } from "@/src/data/acervo";
+import { ACERVO } from "@/src/data/acervo";
 import { CLUBES } from "@/src/data/clubes";
 import { GRUPOS, TABELA_ATUALIZADA_EM } from "@/src/data/tabela";
 import type { Manual, RespostaDePartidas } from "@/src/types";
@@ -46,7 +46,7 @@ const resolvidas = (): ChaveResolvida => {
   const memoria = espn.memoria();
   const { manual } = lerLancamentos();
   if (guardada?.memoria !== memoria || guardada.manual !== manual) {
-    const partidas = aplicarManual(aplicarEspn(ACERVO_COMPLETO.partidas, memoria), manual);
+    const partidas = aplicarManual(aplicarEspn(ACERVO.partidas, memoria), manual);
     guardada = { memoria, manual, chave: resolverChave(partidas, GRUPOS, manual.sorteios) };
   }
   return guardada.chave;
@@ -65,7 +65,7 @@ app.get("/api/health", (_req, res) => {
     uptime: process.uptime(),
     clubes: CLUBES.length,
     grupos: GRUPOS.length,
-    partidas: ACERVO_COMPLETO.partidas.length,
+    partidas: ACERVO.partidas.length,
     /** Mata-mata encerrado sem dizer quem passou: alguém precisa lançar os pênaltis. */
     semVencedor: semVencedor(resolvidas().partidas),
     manual: {
@@ -112,10 +112,12 @@ app.use("/api", (_req, res) => {
 /** A página de uma rota, com o título dela e 404 quando o endereço não existe. */
 const enviarPagina = (req: Request, res: Response, html: string) => {
   const rota = resolverRota(req.path, ACERVO);
+  // Com os clubes já classificados no título dos jogos do mata-mata.
+  const titulo = tituloDoDocumento(rota, { ...ACERVO, partidas: resolvidas().partidas });
   res
     .status(rota.secao === "nao-encontrada" ? 404 : 200)
     .type("html")
-    .send(comTitulo(html, tituloDoDocumento(rota, ACERVO)));
+    .send(comTitulo(html, titulo));
 };
 
 const iniciar = async () => {

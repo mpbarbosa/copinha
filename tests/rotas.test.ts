@@ -1,7 +1,13 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
-import { comTitulo, nomeDaVaga, tituloDoDocumento } from "@/pagina-core";
+import {
+  comTitulo,
+  diasReservados,
+  lugarNoTorneio,
+  nomeDaVaga,
+  tituloDoDocumento,
+} from "@/pagina-core";
 import { abaDaRota, formatarRota, lerRota, resolverRota } from "@/route-core";
 import { ACERVO } from "@/src/data/acervo";
 
@@ -13,6 +19,10 @@ const VALIDOS = [
   "/grupos",
   "/grupo/8",
   "/mata-mata",
+  "/mata-mata/3",
+  "/mata-mata/final",
+  "/partida/mm-01",
+  "/partida/mm-63",
   "/clubes",
   "/clube/corinthians",
   "/partida/g08-1",
@@ -31,6 +41,9 @@ const INVALIDOS = [
   "/clube/nenhum",
   "/clube/%",
   "/partida/g08-7",
+  "/partida/mm-64",
+  "/mata-mata/0",
+  "/mata-mata/9",
   "/sede/nenhuma",
   "/grupos/extra",
   "/jogos/2027-01-03/extra",
@@ -65,6 +78,12 @@ test("cada endereço válido tem um título próprio", () => {
 
 test("vaga em aberto tem nome legível", () => {
   assert.equal(nomeDaVaga({ tipo: "grupo", grupo: 8, posicao: 1 }, ACERVO), "1º do grupo 8");
+  const jogo = (id: string) => ACERVO.partidas.find((partida) => partida.id === id)!;
+  assert.equal(lugarNoTorneio(jogo("g08-1")), "Grupo 8");
+  assert.equal(lugarNoTorneio(jogo("mm-49")), "Oitavas de final, partida 49");
+  assert.equal(lugarNoTorneio(jogo("mm-63")), "Final");
+  assert.equal(diasReservados("fase2"), "12 ou 13/01");
+  assert.equal(diasReservados("final"), "25/01");
   assert.equal(nomeDaVaga({ tipo: "vencedor", partida: "mm-01" }, ACERVO), "Vencedor da partida 1");
 });
 

@@ -39,6 +39,36 @@ const montarPartida = (numero: number, mandante: Vaga, visitante: Vaga): Partida
   canais: [],
 });
 
+/** O inverso de `idDoMataMata`; nulo num jogo de grupo. */
+export const numeroNaChave = ({ id, fase }: Pick<Partida, "id" | "fase">): number | null =>
+  fase === "grupos" ? null : Number(id.replace("mm-", ""));
+
+/** Um dos oito setores, de quatro grupos cada, ou das quartas em diante. */
+export type Vista = number | "final";
+export const VISTAS: readonly Vista[] = [1, 2, 3, 4, 5, 6, 7, 8, "final"];
+
+/** Toda vista tem a mesma forma: quatro jogos levam a dois, e dois levam a um. */
+export const idsDaVista = (vista: Vista): string[][] => {
+  const [quatro, dois, um] =
+    vista === "final" ? [57, 61, 63] : [4 * vista - 3, 2 * vista + 31, vista + 48];
+  return [
+    [quatro!, quatro! + 1, quatro! + 2, quatro! + 3],
+    [dois!, dois! + 1],
+    [um!],
+  ].map((numeros) => numeros.map(idDoMataMata));
+};
+
+export const vistaDaPartida = (id: string): Vista =>
+  VISTAS.find((vista) => idsDaVista(vista).flat().includes(id)) ?? "final";
+
+export const setorDoGrupo = (grupo: number): Vista => Math.ceil(grupo / 4);
+
+/** O jogo que a vencedora disputa em seguida; nulo depois da final. */
+export const proximaNaChave = (id: string): string | null =>
+  CHAVE.find(({ mandante, visitante }) =>
+    [mandante, visitante].some((vaga) => vaga.tipo === "vencedor" && vaga.partida === id),
+  )?.id ?? null;
+
 /** Artigo 5º: o 1º de cada grupo enfrenta o 2º do grupo vizinho (1 com 2, 3 com 4...). */
 const segundaFase = Array.from({ length: GRUPOS }, (_, indice) => {
   const grupo = indice + 1;

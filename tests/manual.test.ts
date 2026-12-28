@@ -8,7 +8,7 @@ import { placarOuHora } from "@/agenda-core";
 import { ErroDeLancamento, executar } from "@/lancamento-core";
 import { aplicarManual, lerManual, MANUAL_VAZIO } from "@/manual-core";
 import { criarLeitor, gravarArquivo, lerArquivo } from "@/manual-store";
-import { ACERVO, ACERVO_COMPLETO } from "@/src/data/acervo";
+import { ACERVO } from "@/src/data/acervo";
 import type { Manual } from "@/src/types";
 import { instanteDeBrasilia } from "@/tabela-core";
 
@@ -184,8 +184,8 @@ test("o site relê o arquivo quando ele muda e resiste a um arquivo quebrado", (
 
 /** O acervo com os clubes já escritos na partida 01 da chave. */
 const COM_CHAVE = {
-  ...ACERVO_COMPLETO,
-  partidas: ACERVO_COMPLETO.partidas.map((partida) =>
+  ...ACERVO,
+  partidas: ACERVO.partidas.map((partida) =>
     partida.id === "mm-01" || partida.id === "mm-02"
       ? {
           ...partida,

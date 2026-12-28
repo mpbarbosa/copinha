@@ -13,7 +13,7 @@ import path from "node:path";
 
 import { ErroDeLancamento } from "@/lancamento-core";
 import { lerManual, MANUAL_VAZIO, type Leitura } from "@/manual-core";
-import { ACERVO_COMPLETO } from "@/src/data/acervo";
+import { ACERVO } from "@/src/data/acervo";
 import type { Manual } from "@/src/types";
 
 /** Fora de `dist/`, que muda a cada versão. */
@@ -24,7 +24,7 @@ export const lerArquivo = (arquivo: string): Leitura => {
   if (!existsSync(arquivo)) return { manual: MANUAL_VAZIO, problemas: [] };
   const texto = readFileSync(arquivo, "utf8");
   try {
-    return lerManual(JSON.parse(texto), ACERVO_COMPLETO);
+    return lerManual(JSON.parse(texto), ACERVO);
   } catch {
     throw new ErroDeLancamento(`${arquivo} está ilegível. Veja docs/operacao.md.`);
   }

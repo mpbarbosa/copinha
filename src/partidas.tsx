@@ -2,7 +2,7 @@ import { createContext, useContext, useEffect, useMemo, useState, type ReactNode
 
 import { marcarSemContato, type Contato } from "@/atualidade-core";
 import { ACERVO } from "@/src/data/acervo";
-import type { Manual, Partida, RespostaDePartidas } from "@/src/types";
+import type { Manual, Partida, Provisorios, RespostaDePartidas } from "@/src/types";
 
 const INTERVALO = 30_000;
 const LIMITE_DO_PEDIDO = 10_000;
@@ -10,6 +10,7 @@ const LIMITE_DO_PEDIDO = 10_000;
 interface Estado {
   partidas: Partida[];
   sorteios: Manual["sorteios"];
+  provisorios: RespostaDePartidas["provisorios"];
   contato: Contato;
 }
 
@@ -17,6 +18,7 @@ interface Estado {
 const INICIAL: Estado = {
   partidas: ACERVO.partidas,
   sorteios: {},
+  provisorios: {},
   contato: { respondeu: null, falhou: null },
 };
 
@@ -39,12 +41,12 @@ export const ProvedorDePartidas = ({ children }: { children: ReactNode }) => {
       try {
         const resposta = await fetch("/api/partidas", { signal: este.signal });
         if (!resposta.ok) throw new Error(`resposta ${resposta.status}`);
-        const { data, sorteios } = (await resposta.json()) as RespostaDePartidas;
+        const { data, sorteios, provisorios } = (await resposta.json()) as RespostaDePartidas;
         if (desmontado || pedido !== este) return;
         setEstado({
-          // Sem página própria, um jogo do mata-mata viraria link quebrado nas telas de hoje.
-          partidas: data.filter(({ fase }) => fase === "grupos"),
+          partidas: data,
           sorteios,
+          provisorios,
           contato: { respondeu: Date.now(), falhou: null },
         });
       } catch {
@@ -82,6 +84,9 @@ export const usePartidas = (): Partida[] => useContext(Contexto).partidas;
 
 /** Por grupo, a ordem que a FPF sorteou entre clubes empatados em tudo. */
 export const useSorteios = (): Manual["sorteios"] => useContext(Contexto).sorteios;
+
+/** Quem ocuparia cada vaga da 2ª fase se os grupos acabassem agora, pelo `id` da partida. */
+export const useProvisorios = (): Record<string, Provisorios> => useContext(Contexto).provisorios;
 
 /** Se o navegador está conseguindo falar com o site. */
 export const useContato = (): Contato => useContext(Contexto).contato;

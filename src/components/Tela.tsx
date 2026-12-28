@@ -8,6 +8,7 @@ import { TelaGrupo } from "@/src/components/TelaGrupo";
 import { TelaGrupos } from "@/src/components/TelaGrupos";
 import { TelaInicio } from "@/src/components/TelaInicio";
 import { TelaJogos } from "@/src/components/TelaJogos";
+import { TelaMataMata } from "@/src/components/TelaMataMata";
 import { TelaPartida } from "@/src/components/TelaPartida";
 import { TelaProvisoria } from "@/src/components/TelaProvisoria";
 import { ACERVO } from "@/src/data/acervo";
@@ -27,6 +28,8 @@ export const Tela = ({ rota }: { rota: Rota }) => {
       return <TelaGrupos />;
     case "grupo":
       return <TelaGrupo grupo={ACERVO.grupos.find((item) => item.numero === rota.numero)!} />;
+    case "mata-mata":
+      return <TelaMataMata vista={rota.vista} />;
     case "clubes":
       return <TelaClubes />;
     case "clube":

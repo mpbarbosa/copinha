@@ -7,14 +7,16 @@ import { Rodape } from "@/src/components/Rodape";
 import { Tela } from "@/src/components/Tela";
 import { ACERVO } from "@/src/data/acervo";
 import { ProvedorDeNavegacao, useNavegacao } from "@/src/navegacao";
-import { ProvedorDePartidas } from "@/src/partidas";
+import { ProvedorDePartidas, usePartidas } from "@/src/partidas";
 
 const Moldura = () => {
   const { rota } = useNavegacao();
+  const partidas = usePartidas();
+  const titulo = tituloDoDocumento(rota, { ...ACERVO, partidas });
 
   useEffect(() => {
-    document.title = tituloDoDocumento(rota, ACERVO);
-  }, [rota]);
+    document.title = titulo;
+  }, [titulo]);
 
   return (
     <>

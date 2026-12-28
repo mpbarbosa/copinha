@@ -46,6 +46,9 @@ test("Jogos: abre hoje, troca de dia e mantém o filtro", async ({ page }) => {
 test("Jogos: dia do torneio sem jogos publicados avisa", async ({ page }) => {
   await abrir(page, "/jogos/2027-01-25");
   await expect(page.getByText("Não há jogos publicados para este dia.")).toBeVisible();
+  await expect(page.getByText("A FPF reserva a data para: final.")).toBeVisible();
+  await page.getByRole("link", { name: "Ver a chave do mata-mata" }).click();
+  await expect(titulo(page, "Mata-mata")).toBeVisible();
 });
 
 test("Grupos: busca, abre o grupo e chega à partida e ao clube", async ({ page }) => {

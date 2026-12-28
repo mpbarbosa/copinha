@@ -11,7 +11,7 @@ const ABAS: { rota: Rota; nome: string }[] = [
   { rota: { secao: "ao-vivo" }, nome: "Ao vivo" },
   { rota: { secao: "jogos", dia: null }, nome: "Jogos" },
   { rota: { secao: "grupos" }, nome: "Grupos" },
-  { rota: { secao: "mata-mata" }, nome: "Mata-mata" },
+  { rota: { secao: "mata-mata", vista: null }, nome: "Mata-mata" },
   { rota: { secao: "clubes" }, nome: "Clubes" },
 ];
 

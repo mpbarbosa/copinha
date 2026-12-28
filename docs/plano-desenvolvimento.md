@@ -232,7 +232,7 @@ Classificação, clubes, sedes e chave saem dessas respostas e dos dados embutid
 | `/ao-vivo` | Ao vivo | Em andamento, a seguir, recém-encerrados |
 | `/jogos/2027-01-03` | Jogos | Agenda do dia, com filtros de clube, cidade e canal |
 | `/grupos` e `/grupo/8` | Grupos | Os 32 cartões; tabela, jogos e sede de um grupo |
-| `/mata-mata` | Mata-mata | Chave por setor, com vagas provisórias |
+| `/mata-mata`, `/mata-mata/3` e `/mata-mata/final` | Mata-mata | Chave por setor, com vagas provisórias; das quartas em diante, vista única |
 | `/clubes` e `/clube/corinthians` | Clubes | Busca; campanha e caminho possível até a final |
 | `/partida/g08-1` | Partida | Placar, canais, estádio e situação do grupo |
 | `/sede/sorocaba` | Sede | Estádio, grupo e jogos, sem aba própria |
@@ -242,7 +242,8 @@ O menu traz Início, Ao vivo, Jogos, Grupos, Mata-mata e Clubes.
 - **Celular primeiro**, a partir de 360 px, com toques de no mínimo 44 px.
 - **Grupos:** o grupo do meu time vem primeiro. A tabela compacta mostra P, J, V e SG, e abre o
   restante ao toque.
-- **Mata-mata:** no celular, um setor por vez; da semifinal em diante, visão única.
+- **Mata-mata:** um setor por vez, e das quartas em diante uma vista única. Toda vista tem
+  4, 2 e 1 jogos: colunas ligadas por linhas no desktop, fases empilhadas no celular.
 - **Acessibilidade:** a situação nunca depende só da cor, e as tabelas usam marcação real.
 
 ## 7. Etapas
@@ -292,7 +293,7 @@ inaceitável**, lançar à mão no mesmo dia e decidir sobre a API Futebol.
 - [x] `chave-core.ts`: os 63 cruzamentos, conferidos com o texto da FPF, e as vagas provisórias e
   definitivas
 - [x] Levar a chave ao servidor: ESPN, lançamento manual com pênaltis e `/api/partidas`
-- [ ] Tela por setor, e os jogos do mata-mata nas telas atuais, que por ora os escondem
+- [x] Tela por setor, página de cada jogo e o mata-mata nas outras telas
 - [ ] "Caminho até a final" na página do clube
 - [x] Ensaio com os 63 jogos de mata-mata de 2026, até o campeão (Cruzeiro, 2 × 1 no São Paulo).
   Em três jogos decididos nos pênaltis o ESPN divergiu da Wikipédia: um veio como 0 × 0 sem os
