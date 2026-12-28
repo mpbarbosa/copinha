@@ -1,4 +1,6 @@
-import { expect, test, type Page } from "@playwright/test";
+import { expect, type Page } from "@playwright/test";
+
+import { abrirComApi, simularApi, test, type Mudancas } from "./api";
 
 const clube = (id: string) => ({ tipo: "clube", clube: id });
 
@@ -6,17 +8,12 @@ const clube = (id: string) => ({ tipo: "clube", clube: id });
 const abrir = async (
   page: Page,
   caminho: string,
-  mudancas: Record<string, object> = {},
+  mudancas: Mudancas = {},
   provisorios: object = {},
 ) => {
-  await page.route("**/api/partidas", async (rota) => {
-    const resposta = await rota.fetch();
-    const corpo = await resposta.json();
-    corpo.data = corpo.data.map((partida: { id: string }) => ({ ...partida, ...mudancas[partida.id] }));
-    await rota.fulfill({ response: resposta, json: { ...corpo, provisorios } });
-  });
+  await simularApi(page, () => mudancas, { provisorios });
   await page.clock.setFixedTime(new Date("2027-01-12T15:30:00-03:00"));
-  await page.goto(caminho);
+  await abrirComApi(page, caminho);
 };
 const confronto = (page: Page, numero: string) => page.locator(`main a[href="/partida/mm-${numero}"]`);
 const atual = (page: Page) =>
@@ -124,7 +121,7 @@ test("os jogos do mata-mata aparecem nas outras telas", async ({ page }) => {
   await abrir(page, "/ao-vivo", PENALTIS);
   await expect(confronto(page, "02")).toContainText("2ª fase, partida 2");
   for (const [caminho, numero] of [["/", "02"], ["/jogos", "02"], ["/clube/avai", "33"], ["/clube/avai", "01"]] as const) {
-    await page.goto(caminho);
+    await abrirComApi(page, caminho);
     await expect(confronto(page, numero), caminho).toBeVisible();
   }
 });

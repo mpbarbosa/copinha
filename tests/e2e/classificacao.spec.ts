@@ -1,17 +1,13 @@
-import { expect, test, type Page } from "@playwright/test";
+import { expect, type Page } from "@playwright/test";
 
-type Mudancas = Record<string, object>;
+import { abrirComApi, simularApi, test, type Mudancas } from "./api";
+
 const fim = (a: number, b: number, cartoes?: object) => ({ situacao: "encerrado", gols: [a, b], ...(cartoes && { cartoes }) });
 
 const abrir = async (page: Page, mudancas: Mudancas, sorteios: Record<string, string[]> = {}) => {
-  await page.route("**/api/partidas", async (rota) => {
-    const resposta = await rota.fetch();
-    const corpo = await resposta.json();
-    corpo.data = corpo.data.map((partida: { id: string }) => ({ ...partida, ...mudancas[partida.id] }));
-    await rota.fulfill({ response: resposta, json: { ...corpo, sorteios } });
-  });
+  await simularApi(page, () => mudancas, { sorteios });
   await page.clock.setFixedTime(new Date("2027-01-09T23:00:00-03:00"));
-  await page.goto("/grupo/8");
+  await abrirComApi(page, "/grupo/8");
 };
 const linhas = (page: Page) => page.locator("tbody tr");
 const seis = (cartoes?: object): Mudancas =>
@@ -38,12 +34,10 @@ test("empate em tudo espera os cartões, depois o sorteio", async ({ page }) => 
   await expect(page.getByText("Desempate pendente")).toHaveCount(4);
   await expect(page.getByText(/Real Soccer, Tirol, Corinthians e Cerrado depende dos cartões/)).toBeVisible();
 
-  await page.unrouteAll();
   const cartoes = { vermelhos: [0, 0], amarelos: [0, 0] };
   await abrir(page, seis(cartoes));
   await expect(page.getByText(/depende de sorteio da FPF/)).toBeVisible();
 
-  await page.unrouteAll();
   await abrir(page, seis(cartoes), { 8: ["cerrado", "tirol", "corinthians", "real-soccer"] });
   await expect(linhas(page).locator("td:first-child")).toHaveText(["1º", "2º", "3º", "4º"]);
   await expect(linhas(page).nth(0)).toContainText(/Cerrado.*Classificado/);
