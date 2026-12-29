@@ -236,9 +236,9 @@ Classificação, clubes, sedes e chave saem dessas respostas e dos dados embutid
 | `/mata-mata`, `/mata-mata/3` e `/mata-mata/final` | Mata-mata | Chave por setor, com vagas provisórias; das quartas em diante, vista única |
 | `/clubes` e `/clube/corinthians` | Clubes | Busca; campanha e caminho possível até a final |
 | `/partida/g08-1` | Partida | Placar, canais, estádio e situação do grupo |
-| `/sede/sorocaba` | Sede | Estádio, grupo e jogos, sem aba própria |
+| `/sedes` e `/sede/sorocaba` | Sedes | Mapa e lista; estádio, grupo e jogos de uma sede |
 
-O menu traz Início, Ao vivo, Jogos, Grupos, Mata-mata e Clubes.
+O menu traz Início, Ao vivo, Jogos, Grupos, Mata-mata, Clubes e Sedes.
 
 - **Celular primeiro**, a partir de 360 px, com toques de no mínimo 44 px.
 - **Grupos:** o grupo do meu time vem primeiro. A tabela compacta mostra P, J, V e SG, e abre o
@@ -312,7 +312,8 @@ inaceitável**, lançar à mão no mesmo dia e decidir sobre a API Futebol.
 - [x] Imagem de compartilhamento por partida (`imagem-core.ts` e `imagem-store.ts`). Só traz placar de
   jogo terminado, porque os aplicativos guardam a imagem. Com as 255 desenhadas, o processo chegou a
   175 MB dos 256 permitidos
-- [ ] Mapa das sedes
+- [x] Mapa das sedes (`mapa-core.ts`): estado e Grande São Paulo, desenhados em SVG, sem serviço externo.
+  Contornos do IBGE e posições do OpenStreetMap; as de Cosmópolis e do Terceiro Milênio são aproximadas
 - [ ] Artilharia, somente se houver fonte confiável
 - [ ] Tela de campeão para 25/1
 

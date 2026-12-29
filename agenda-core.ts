@@ -64,6 +64,10 @@ export const jogosDoDia = (partidas: Partida[], dia: string): Partida[] =>
 export const jogosDoGrupo = (partidas: Partida[], grupo: number): Partida[] =>
   partidas.filter((partida) => partida.grupo === grupo).sort(porInicio);
 
+/** Pela sede atual: um jogo transferido muda de página. */
+export const jogosDaSede = (partidas: Partida[], sede: string): Partida[] =>
+  partidas.filter((partida) => partida.sede === sede).sort(porInicio);
+
 const ocupa = (vaga: Vaga, clube: string): boolean => vaga.tipo === "clube" && vaga.clube === clube;
 
 export const jogosDoClube = (partidas: Partida[], clube: string): Partida[] =>

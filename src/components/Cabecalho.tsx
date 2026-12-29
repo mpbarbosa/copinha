@@ -14,6 +14,7 @@ const ABAS: { rota: Rota; nome: string }[] = [
   { rota: { secao: "grupos" }, nome: "Grupos" },
   { rota: { secao: "mata-mata", vista: null }, nome: "Mata-mata" },
   { rota: { secao: "clubes" }, nome: "Clubes" },
+  { rota: { secao: "sedes" }, nome: "Sedes" },
 ];
 
 export const Cabecalho = () => {
