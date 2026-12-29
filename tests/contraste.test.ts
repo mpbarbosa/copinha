@@ -32,13 +32,13 @@ const tingir = (cor: string, fundo: string, opacidade: number): string =>
     .join("")}`;
 
 const FUNDOS_POR_TEXTO: Record<string, string[]> = {
-  tinta: ["fundo", "superficie", "trilho", "selecionado"],
-  "tinta-suave": ["fundo", "superficie", "trilho"],
+  tinta: ["fundo", "superficie", "trilho", "selecionado", "festa"],
+  "tinta-suave": ["fundo", "superficie", "trilho", "festa"],
   "tinta-selecionada": ["selecionado"],
-  destaque: ["fundo", "superficie", "trilho"],
+  destaque: ["fundo", "superficie", "trilho", "festa"],
   "sobre-destaque": ["destaque"],
   agendado: ["superficie"],
-  alerta: ["fundo", "superficie", "trilho"],
+  alerta: ["fundo", "superficie", "trilho", "festa"],
   // Botão escolhido, com as cores invertidas.
   superficie: ["tinta-selecionada"],
   perigo: ["fundo", "superficie"],

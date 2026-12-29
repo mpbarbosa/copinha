@@ -26,6 +26,7 @@ const VALIDOS = [
   "/clubes",
   "/clube/corinthians",
   "/partida/g08-1",
+  "/campeao",
   "/sedes",
   "/sede/sorocaba",
 ];
@@ -68,6 +69,7 @@ test("grupo, clube e sede acendem a aba da lista a que pertencem", () => {
   assert.equal(abaDaRota(lerRota("/grupo/8")), "grupos");
   assert.equal(abaDaRota(lerRota("/clube/santos")), "clubes");
   assert.equal(abaDaRota(lerRota("/sede/sorocaba")), "sedes");
+  assert.equal(abaDaRota(lerRota("/campeao")), "mata-mata");
   assert.equal(abaDaRota(lerRota("/partida/g08-1")), null);
 });
 

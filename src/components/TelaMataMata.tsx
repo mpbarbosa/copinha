@@ -12,6 +12,7 @@ import {
 import { AvisoDePlacar } from "@/src/components/Avisos";
 import { Escudo } from "@/src/components/Escudo";
 import { EtiquetaDeSituacao } from "@/src/components/Etiquetas";
+import { FaixaDoCampeao } from "@/src/components/FaixaDoCampeao";
 import { Pagina } from "@/src/components/Pagina";
 import { ACERVO } from "@/src/data/acervo";
 import { Link } from "@/src/navegacao";
@@ -184,6 +185,7 @@ export const TelaMataMata = ({ vista: pedida }: { vista: Vista | null }) => {
 
   return (
     <Pagina largura="larga" titulo="Mata-mata" descricao="Jogo único; empate vai direto aos pênaltis">
+      <FaixaDoCampeao />
       <FaixaDeVistas escolhida={vista} />
       <div className="mt-4 rounded-3xl border border-borda bg-superficie p-4 shadow-sm md:p-5">
         <div className="flex flex-col gap-3 md:flex-row md:items-start md:justify-between">

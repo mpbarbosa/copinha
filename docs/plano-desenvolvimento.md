@@ -234,6 +234,7 @@ Classificação, clubes, sedes e chave saem dessas respostas e dos dados embutid
 | `/jogos/2027-01-03` | Jogos | Agenda do dia, com filtros de clube, cidade e canal |
 | `/grupos` e `/grupo/8` | Grupos | Os 32 cartões; tabela, jogos e sede de um grupo |
 | `/mata-mata`, `/mata-mata/3` e `/mata-mata/final` | Mata-mata | Chave por setor, com vagas provisórias; das quartas em diante, vista única |
+| `/campeao` | Campeão | Campeão, vice, final e campanha; antes da final, o jogo a disputar |
 | `/clubes` e `/clube/corinthians` | Clubes | Busca; campanha e caminho possível até a final |
 | `/partida/g08-1` | Partida | Placar, canais, estádio e situação do grupo |
 | `/sedes` e `/sede/sorocaba` | Sedes | Mapa e lista; estádio, grupo e jogos de uma sede |
@@ -315,7 +316,9 @@ inaceitável**, lançar à mão no mesmo dia e decidir sobre a API Futebol.
 - [x] Mapa das sedes (`mapa-core.ts`): estado e Grande São Paulo, desenhados em SVG, sem serviço externo.
   Contornos do IBGE e posições do OpenStreetMap; as de Cosmópolis e do Terceiro Milênio são aproximadas
 - [ ] Artilharia, somente se houver fonte confiável
-- [ ] Tela de campeão para 25/1
+- [x] Tela de campeão (`campeao-core.ts`), em `/campeao`: campeão, vice, final e campanha. Uma faixa no
+  Início, no Ao vivo, no Mata-mata e na página do clube leva a ela. Tudo aparece sozinho quando a final
+  tem vencedor; se ela for aos pênaltis e o ESPN os omitir, é preciso lançá-los à mão
 
 ### Etapa 5: encerramento (após 25/1)
 
