@@ -26,17 +26,14 @@ não trouxer, trouxer errado ou não informar: cartões, sorteio, W.O. e mudanç
 
 ## Antes de cada dia de jogos
 
-1. Entre no console da AWS no navegador e renove a sessão. Ela expira, então faça isso com folga.
+1. Na pasta do projeto, confira o acesso ao servidor. O comando só lê, e usa o perfil padrão da AWS:
+   não é preciso fazer login nem definir `AWS_PROFILE`.
 
    ```bash
-   aws login --profile mpb
+   scripts/publicar.sh medir
    ```
 
-2. Na pasta do projeto, deixe a sessão escolhida e crie um atalho. Valem só para aquela janela.
-
-   ```bash
-   export AWS_PROFILE=mpb
-   ```
+2. Crie um atalho. Ele vale só para aquela janela.
 
    ```bash
    lancar() { scripts/publicar.sh lancar "$@"; }
@@ -124,7 +121,8 @@ dessa lista e estádio fora das 32 sedes ainda pedem mudança no código.
 
 | Sintoma | O que fazer |
 |---|---|
-| "Your session has expired" | `aws login --profile mpb` |
+| "Your session has expired" | A janela está com outro perfil da AWS. Rode `unset AWS_PROFILE` e repita |
+| "AccessDeniedException" | Faça o mesmo. Se continuar, confira no IAM se a política `copinha-publicar` está no usuário do perfil padrão e cita o servidor atual |
 | O comando não respondeu | `lancar mostrar <jogo>` diz se ele foi gravado; repetir não faz mal |
 | Lancei, mas o site não mudou | Espere 30 segundos e veja `problemas` em `/api/health` |
 | "está ilegível" ou "Corrija" | O site segue no ar com o último estado bom. Não edite às pressas: veja abaixo |
@@ -136,3 +134,6 @@ Os dados ficam no servidor, em `/var/lib/copinha`, fora das versões do site:
   outro nome e repita os comandos do histórico.
 
 Cada comando é uma chamada do AWS SSM, cobrada em cerca de US$ 0,002.
+
+O acesso vem da política `copinha-publicar`, que só permite rodar comandos no servidor da Copinha e ler o
+resultado. Não use o usuário root da AWS para isso. Se o servidor mudar, atualize a política.
