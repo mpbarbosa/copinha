@@ -100,3 +100,18 @@ test("Partida: passada a hora, não se diz agendada", async ({ page }) => {
   await expect(page.getByText("Sem placar ainda").first()).toBeVisible();
   await expect(page.getByText("Agendado")).toHaveCount(0);
 });
+
+test("Partida: o link leva título, texto e imagem para a prévia", async ({ page, request }) => {
+  await abrir(page, "/partida/g08-1");
+  const etiqueta = (nome: string) => page.locator(`meta[property="og:${nome}"]`).getAttribute("content");
+  expect(await etiqueta("title")).toBe("Real Soccer x Tirol");
+  expect(await etiqueta("description")).toContain("domingo, 3 de janeiro, 08:45 · Estádio Walter Ribeiro");
+  const { origin, pathname, search } = new URL((await etiqueta("image"))!);
+  expect(origin).toBe("https://copinha.mpbarbosa.com");
+  const imagem = await request.get(pathname + search);
+  expect([imagem.status(), imagem.headers()["content-type"]]).toEqual([200, "image/png"]);
+  expect((await imagem.body()).length).toBeLessThan(300_000);
+
+  expect((await request.get("/imagem/partida/mm-64.png")).status()).toBe(404);
+  expect(await (await request.get("/grupo/8")).text()).not.toContain("og:image");
+});

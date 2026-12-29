@@ -12,9 +12,11 @@ import { marcarDesatualizadas } from "@/atualidade-core";
 import { resolverChave, semVencedor, type ChaveResolvida } from "@/chave-core";
 import { aplicarEspn, divergencias, type MemoriaEspn } from "@/espn-core";
 import { ARQUIVO_ESPN, criarConsultor, ENDERECO_ESPN } from "@/espn-store";
+import { ALTURA, descricaoDaPartida, imagemDaPartida, LARGURA } from "@/imagem-core";
+import { criarDesenhista, versaoDaImagem } from "@/imagem-store";
 import { aplicarManual } from "@/manual-core";
 import { ARQUIVO_MANUAL, criarLeitor } from "@/manual-store";
-import { comTitulo, tituloDoDocumento } from "@/pagina-core";
+import { comPrevia, comTitulo, nomeDaPartida, tituloDoDocumento } from "@/pagina-core";
 import { resolverRota } from "@/route-core";
 import { ACERVO } from "@/src/data/acervo";
 import { CLUBES } from "@/src/data/clubes";
@@ -109,15 +111,47 @@ app.use("/api", (_req, res) => {
   res.status(404).json({ erro: "Rota inexistente." });
 });
 
+const desenhar = criarDesenhista(
+  path.join(process.cwd(), emProducao ? "dist/imagem" : "node_modules"),
+);
+
+app.get("/imagem/partida/:arquivo", async (req, res) => {
+  const { partidas } = resolvidas();
+  const partida = partidas.find(({ id }) => `${id}.png` === req.params.arquivo);
+  if (!partida) return void res.sendStatus(404);
+  try {
+    const png = await desenhar(partida.id, imagemDaPartida(partida, { ...ACERVO, partidas }));
+    res.set("Cache-Control", "public, max-age=3600").type("png").send(png);
+  } catch (erro) {
+    // Sem imagem, a prévia fica só com o texto; o site segue.
+    console.error("A imagem da partida falhou:", erro);
+    res.sendStatus(503);
+  }
+});
+
 /** A página de uma rota, com o título dela e 404 quando o endereço não existe. */
 const enviarPagina = (req: Request, res: Response, html: string) => {
   const rota = resolverRota(req.path, ACERVO);
   // Com os clubes já classificados no título dos jogos do mata-mata.
-  const titulo = tituloDoDocumento(rota, { ...ACERVO, partidas: resolvidas().partidas });
+  const acervo = { ...ACERVO, partidas: resolvidas().partidas };
+  const partida = rota.secao === "partida" && acervo.partidas.find(({ id }) => id === rota.id);
+  const pagina = comTitulo(html, tituloDoDocumento(rota, acervo));
   res
     .status(rota.secao === "nao-encontrada" ? 404 : 200)
     .type("html")
-    .send(comTitulo(html, titulo));
+    .send(
+      partida
+        ? comPrevia(pagina, {
+            titulo: nomeDaPartida(partida, acervo),
+            descricao: descricaoDaPartida(partida, acervo),
+            pagina: `/partida/${partida.id}`,
+            // O endereço muda com o conteúdo: os aplicativos guardam a imagem por endereço.
+            imagem: `/imagem/partida/${partida.id}.png?v=${versaoDaImagem(imagemDaPartida(partida, acervo))}`,
+            largura: LARGURA,
+            altura: ALTURA,
+          })
+        : pagina,
+    );
 };
 
 const iniciar = async () => {

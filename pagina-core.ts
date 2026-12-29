@@ -6,6 +6,8 @@ import type { Fase, Partida, Vaga } from "@/src/types";
 
 /** Nome ainda em aberto no plano (seção 11); trocar aqui muda o site inteiro. */
 export const NOME_DO_SITE = "Copinha 2027";
+/** A prévia de link só aceita endereço completo. */
+export const ENDERECO_DO_SITE = "https://copinha.mpbarbosa.com";
 
 export const diaCurto = (dia: string): string => {
   const [, mes, numero] = dia.split("-");
@@ -100,7 +102,7 @@ export const tituloDaRota = (rota: Rota, acervo: Acervo): string => {
 export const tituloDoDocumento = (rota: Rota, acervo: Acervo): string =>
   rota.secao === "inicio" ? NOME_DO_SITE : `${tituloDaRota(rota, acervo)} · ${NOME_DO_SITE}`;
 
-const escaparHtml = (texto: string): string =>
+export const escaparHtml = (texto: string): string =>
   texto
     .replaceAll("&", "&amp;")
     .replaceAll("<", "&lt;")
@@ -110,3 +112,32 @@ const escaparHtml = (texto: string): string =>
 /** Troca o `<title>` da página servida. Função no replace: `$` no nome é literal. */
 export const comTitulo = (html: string, titulo: string): string =>
   html.replace(/<title>.*?<\/title>/s, () => `<title>${escaparHtml(titulo)}</title>`);
+
+export interface Previa {
+  titulo: string;
+  descricao: string;
+  /** Caminhos a partir da raiz do site. */
+  pagina: string;
+  imagem: string;
+  largura: number;
+  altura: number;
+}
+
+/** Põe na página o que os aplicativos leem para montar a prévia do link. */
+export const comPrevia = (html: string, previa: Previa): string => {
+  const etiquetas = [
+    ["property", "og:type", "website"],
+    ["property", "og:site_name", NOME_DO_SITE],
+    ["property", "og:locale", "pt_BR"],
+    ["property", "og:title", previa.titulo],
+    ["property", "og:description", previa.descricao],
+    ["property", "og:url", ENDERECO_DO_SITE + previa.pagina],
+    ["property", "og:image", ENDERECO_DO_SITE + previa.imagem],
+    ["property", "og:image:type", "image/png"],
+    ["property", "og:image:width", String(previa.largura)],
+    ["property", "og:image:height", String(previa.altura)],
+    ["property", "og:image:alt", `${previa.titulo}. ${previa.descricao}`],
+    ["name", "twitter:card", "summary_large_image"],
+  ].map(([tipo, nome, valor]) => `<meta ${tipo}="${nome}" content="${escaparHtml(valor!)}" />`);
+  return html.replace("</head>", () => `${etiquetas.join("\n    ")}\n  </head>`);
+};
