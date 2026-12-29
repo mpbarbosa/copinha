@@ -100,3 +100,14 @@ test("Partida: passada a hora, não se diz agendada", async ({ page }) => {
   await expect(page.getByText("Sem placar ainda").first()).toBeVisible();
   await expect(page.getByText("Agendado")).toHaveCount(0);
 });
+
+test("Jogos: a situação filtra a lista e desliga com outro toque", async ({ page }) => {
+  await abrir(page, "/jogos/2027-01-02");
+  await expect(jogos(page)).toHaveCount(4);
+  const encerrados = page.getByRole("button", { name: "Encerrados 0 jogos" });
+  await encerrados.click();
+  await expect(encerrados).toHaveAttribute("aria-pressed", "true");
+  await expect(jogos(page)).toHaveCount(0);
+  await encerrados.click();
+  await expect(jogos(page)).toHaveCount(4);
+});

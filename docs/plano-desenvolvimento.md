@@ -70,10 +70,11 @@ citada em notícias, não aparece na tabela.
 | Tela | Padrão a reproduzir | Adaptação |
 |---|---|---|
 | Moldura | Cabeçalho fixo com marca e ações; menu horizontal rolável em pílula | De 12 abas para 6 |
-| Início | Indicadores em cartões e blocos em duas colunas | Jogos de hoje em primeiro lugar |
+| Início | Indicadores em cartões e blocos em duas colunas | Jogos do dia ao lado de Meu time |
 | Ao vivo | Placar grande, "Onde assistir", faixa de seleção de jogos | Muitos jogos simultâneos: lista com filtros antes do detalhe |
 | Partidas | Lista compacta: agendadas, ao vivo, encerradas | Navegação por dia |
 | Grupos | Cartões em grade de 1 a 4 colunas, com linhas verdes e vermelhas | 32 cartões, com filtro e busca |
+| Clubes | Cartões por grupo, com escudo, pontos e até onde o clube chegou | Busca por nome ou estado |
 | Mata-mata | Colunas por fase, vagas provisórias, destaque dos jogos de origem | Seletor de setor; colunas completas só no desktop |
 
 Identidade: Anton em títulos e placares, Archivo Narrow em textos densos, JetBrains Mono em
@@ -243,7 +244,8 @@ O menu traz Início, Ao vivo, Jogos, Grupos, Mata-mata e Clubes.
 - **Grupos:** o grupo do meu time vem primeiro. A tabela compacta mostra P, J, V e SG, e abre o
   restante ao toque.
 - **Mata-mata:** um setor por vez, e das quartas em diante uma vista única. Toda vista tem
-  4, 2 e 1 jogos: colunas ligadas por linhas no desktop, fases empilhadas no celular.
+  4, 2 e 1 jogos: um painel por fase, lado a lado no desktop e empilhados no celular. Apontar
+  um jogo destaca os dois de onde vêm os clubes.
 - **Acessibilidade:** a situação nunca depende só da cor, e as tabelas usam marcação real.
 
 ## 7. Etapas

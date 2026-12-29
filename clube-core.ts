@@ -35,6 +35,3 @@ export const textoCorresponde = (texto: string, busca: string): boolean => {
 /** Busca pelo nome no site, pelo nome da FPF ou pela UF. */
 export const clubeCorresponde = (clube: Clube, busca: string): boolean =>
   textoCorresponde(`${clube.nome} ${clube.nomeFpf}`, busca);
-
-export const porNome = (a: Clube, b: Clube): number =>
-  a.nome.localeCompare(b.nome, "pt-BR") || a.uf.localeCompare(b.uf);

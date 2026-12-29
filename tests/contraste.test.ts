@@ -22,13 +22,25 @@ const contraste = (a: string, b: string): number => {
   return (claro + 0.05) / (escuro + 0.05);
 };
 
+/** `bg-<cor>/<opacidade>` sobre um fundo: as faixas de situação e as linhas da tabela. */
+const tingir = (cor: string, fundo: string, opacidade: number): string =>
+  `#${[1, 3, 5]
+    .map((i) => {
+      const [a, b] = [cor, fundo].map((hex) => parseInt(hex.slice(i, i + 2), 16));
+      return Math.round(a * opacidade + b * (1 - opacidade)).toString(16).padStart(2, "0");
+    })
+    .join("")}`;
+
 const FUNDOS_POR_TEXTO: Record<string, string[]> = {
   tinta: ["fundo", "superficie", "trilho", "selecionado"],
   "tinta-suave": ["fundo", "superficie", "trilho"],
   "tinta-selecionada": ["selecionado"],
   destaque: ["fundo", "superficie", "trilho"],
   "sobre-destaque": ["destaque"],
+  agendado: ["superficie"],
   alerta: ["fundo", "superficie", "trilho"],
+  // Botão escolhido, com as cores invertidas.
+  superficie: ["tinta-selecionada"],
   perigo: ["fundo", "superficie"],
 };
 
@@ -39,6 +51,19 @@ for (const tema of ["claro", "escuro"]) {
       for (const fundo of fundos) {
         const valor = contraste(cores.get(texto)!, cores.get(fundo)!);
         assert.ok(valor >= 4.5, `${texto} sobre ${fundo}: ${valor.toFixed(2)}`);
+      }
+    }
+  });
+}
+
+for (const tema of ["claro", "escuro"]) {
+  test(`tema ${tema}: texto sobre fundo tingido tem contraste de ao menos 4,5`, () => {
+    const cores = paleta(tema);
+    for (const tinta of ["agendado", "destaque", "alerta", "perigo", "tinta-suave"]) {
+      const fundo = tingir(cores.get(tinta)!, cores.get("superficie")!, 0.1);
+      for (const texto of new Set([tinta, "tinta", "tinta-suave"])) {
+        const valor = contraste(cores.get(texto)!, fundo);
+        assert.ok(valor >= 4.5, `${texto} sobre ${tinta}/10: ${valor.toFixed(2)}`);
       }
     }
   });

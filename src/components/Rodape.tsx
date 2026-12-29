@@ -1,7 +1,7 @@
 import { dataEHora } from "@/agenda-core";
 
 export const Rodape = () => (
-  <footer className="mx-auto mt-16 max-w-5xl px-4 pb-10 text-center font-dados text-xs leading-6 text-tinta-suave">
+  <footer className="mx-auto mt-16 max-w-5xl px-4 pb-10 text-center font-dados text-sm leading-6 text-tinta-suave">
     <p>
       Site independente para acompanhar a Copa São Paulo de Futebol Júnior, sem vínculo com a FPF ou
       com os clubes. Nomes e marcas pertencem aos seus donos.

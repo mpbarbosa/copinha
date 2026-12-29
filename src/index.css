@@ -24,6 +24,7 @@
   --tinta-selecionada: #020617;
   --destaque: #007a2e;
   --sobre-destaque: #ffffff;
+  --agendado: #0369a1;
   --alerta: #92400e;
   --perigo: #be123c;
 }
@@ -40,6 +41,7 @@
   --tinta-selecionada: #ffd84d;
   --destaque: #00e476;
   --sobre-destaque: #06281a;
+  --agendado: #bae6fd;
   --alerta: #fcd34d;
   --perigo: #fda4af;
 }
@@ -55,6 +57,7 @@
   --color-tinta-selecionada: var(--tinta-selecionada);
   --color-destaque: var(--destaque);
   --color-sobre-destaque: var(--sobre-destaque);
+  --color-agendado: var(--agendado);
   --color-alerta: var(--alerta);
   --color-perigo: var(--perigo);
 

@@ -4,6 +4,7 @@ import { NOME_DO_SITE } from "@/pagina-core";
 import { abaDaRota, type Rota } from "@/route-core";
 import { BotaoDeTema } from "@/src/components/BotaoDeTema";
 import { Link, useNavegacao } from "@/src/navegacao";
+import { usePartidas } from "@/src/partidas";
 import { useAtivoAVista } from "@/src/useAtivoAVista";
 
 const ABAS: { rota: Rota; nome: string }[] = [
@@ -18,6 +19,9 @@ const ABAS: { rota: Rota; nome: string }[] = [
 export const Cabecalho = () => {
   const { rota } = useNavegacao();
   const abaAtiva = abaDaRota(rota);
+  const temJogoAoVivo = usePartidas().some(
+    ({ situacao, desatualizada }) => situacao === "ao-vivo" && !desatualizada,
+  );
   const trilho = useRef<HTMLDivElement>(null);
 
   useAtivoAVista(trilho, abaAtiva);
@@ -27,7 +31,7 @@ export const Cabecalho = () => {
   return (
     <header className="sticky top-0 z-50 border-b border-borda bg-superficie">
       <div className="mx-auto max-w-7xl px-4">
-        <div className="flex items-center justify-between gap-4 py-2">
+        <div className="flex items-center justify-between gap-4 py-3">
           <Link
             para={{ secao: "inicio" }}
             className="flex min-h-11 items-center font-titulo text-lg uppercase tracking-wider"
@@ -53,8 +57,14 @@ export const Cabecalho = () => {
                       ? "page"
                       : "true"
                 }
-                className="flex min-h-11 items-center rounded-md px-3.5 font-titulo text-sm uppercase tracking-wide text-tinta transition-colors hover:bg-selecionado aria-[current]:bg-selecionado aria-[current]:text-tinta-selecionada aria-[current]:shadow-sm"
+                className="flex min-h-11 items-center gap-2 rounded-md px-3.5 font-titulo text-sm uppercase tracking-wide text-tinta transition-colors hover:bg-selecionado aria-[current]:bg-selecionado aria-[current]:text-tinta-selecionada aria-[current]:shadow-sm"
               >
+                {destino.secao === "ao-vivo" && temJogoAoVivo && (
+                  <span aria-hidden="true" className="relative flex size-2.5">
+                    <span className="absolute size-full animate-ping rounded-full bg-destaque opacity-75" />
+                    <span className="size-full rounded-full bg-destaque" />
+                  </span>
+                )}
                 {rotulo}
               </Link>
             ))}
