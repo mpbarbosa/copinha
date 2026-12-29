@@ -3,7 +3,7 @@
 #
 #   scripts/publicar.sh medir               estado do servidor; só lê
 #   scripts/publicar.sh servico [porta]     usuário, pasta e serviço; uma vez
-#   scripts/publicar.sh versao [commit]     instala o pacote do CI; padrão: origin/main
+#   scripts/publicar.sh versao [commit] [--voltar]   instala o pacote do CI; padrão: origin/main
 #   scripts/publicar.sh dominio [domínio]   nginx e certificado; uma vez, com o DNS pronto
 #   scripts/publicar.sh lancar [...]        placar à mão; sem argumentos, mostra a ajuda
 #
@@ -53,10 +53,41 @@ no_servidor() {
     return "$(jq -r '.ResponseCode // 1 | if . > 0 and . < 256 then . else 1 end' <<< "$resposta")"
 }
 
+# Instalar por cima de uma versão mais nova tira do ar o que ela trouxe. Quem quer mesmo
+# voltar confirma no terminal ou com --voltar.
+confirmar_volta() {
+    local commit="$1" voltar="$2" saude sha no_ar resposta
+    if ! saude="$(curl -fsS --max-time 10 "$SITE/api/health" 2> /dev/null)"; then
+        # Com o site fora do ar, voltar pode ser justamente o conserto.
+        echo "Aviso: $SITE não responde, e não sei qual versão está no ar." >&2
+        return 0
+    fi
+    sha="$(jq -r '.sha // empty' <<< "$saude" 2> /dev/null || true)"
+    if no_ar="$(git -C "$PASTA" rev-parse --quiet --verify "$sha^{commit}")"; then
+        if git -C "$PASTA" merge-base --is-ancestor "$no_ar" "$commit"; then return 0; fi
+        echo "A versão ${commit:0:7} é mais antiga que a do ar (${no_ar:0:7}). Sairiam do ar:" >&2
+        git -C "$PASTA" log --first-parent --format='  %h %s: %b' "$commit..$no_ar" \
+            | grep '^  [0-9a-f]' >&2 || true
+    else
+        echo "Não reconheço a versão que está no ar ('$sha'); pode ser mais nova que esta." >&2
+    fi
+    [[ "$voltar" != sim ]] || return 0
+    [[ -t 0 ]] || erro "nada foi instalado. Para voltar mesmo assim, acrescente --voltar."
+    read -r -p "Voltar mesmo assim? Digite sim: " resposta
+    [[ "$resposta" == sim ]] || erro "nada foi instalado."
+}
+
 versao() {
-    local commit pacote sha256 saude
+    local commit pacote sha256 saude argumento alvo="" voltar=nao
+    for argumento in "$@"; do
+        case "$argumento" in
+            --voltar) voltar=sim ;;
+            -*) erro "opção desconhecida: $argumento" ;;
+            *) [[ -z "$alvo" ]] || erro "informe um commit só."; alvo="$argumento" ;;
+        esac
+    done
     git -C "$PASTA" fetch --quiet origin main
-    commit="$(git -C "$PASTA" rev-parse --verify "${1:-origin/main}^{commit}")"
+    commit="$(git -C "$PASTA" rev-parse --verify "${alvo:-origin/main}^{commit}")"
     git -C "$PASTA" merge-base --is-ancestor "$commit" origin/main \
         || erro "$commit não está em origin/main."
     pacote="$(gh api "repos/$REPOSITORIO/releases/tags/deploy-$commit" \
@@ -65,6 +96,7 @@ versao() {
     sha256="$(jq -r '.digest // "" | ltrimstr("sha256:")' <<< "$pacote")"
     [[ "$sha256" =~ ^[0-9a-f]{64}$ ]] || erro "o GitHub não informou o sha256 do pacote."
 
+    confirmar_volta "$commit" "$voltar"
     no_servidor instalar.sh "$commit" "$sha256" "$(jq -r .browser_download_url <<< "$pacote")"
 
     # A palavra final é do site visto de fora. Antes do domínio, ele ainda não existe.
