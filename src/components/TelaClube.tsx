@@ -27,7 +27,7 @@ export const TelaClube = ({ clube }: { clube: Clube }) => {
     <Pagina
       titulo={
         <span className="flex items-center gap-3">
-          <Escudo clube={clube} grande />
+          <Escudo clube={clube} tamanho="grande" />
           {clube.nome}
         </span>
       }

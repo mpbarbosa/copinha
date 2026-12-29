@@ -122,6 +122,34 @@ export const momento = (partidas: Partida[], agora: Date): Momento => {
   };
 };
 
+/** As três listas em que um jogo pode estar. Adiado volta a ser um jogo por disputar. */
+export type Etapa = "agendados" | "ao-vivo" | "encerrados";
+
+export const etapaDe = ({ situacao }: Pick<Partida, "situacao">): Etapa =>
+  situacao === "ao-vivo"
+    ? "ao-vivo"
+    : situacao === "encerrado" || situacao === "wo"
+      ? "encerrados"
+      : "agendados";
+
+export interface Numeros {
+  porEtapa: Record<Etapa, number>;
+  /** Só dos jogos encerrados com placar; pênaltis não contam. */
+  gols: number;
+  /** Nula antes do primeiro resultado. */
+  golsPorJogo: number | null;
+}
+
+export const numerosDoTorneio = (partidas: Partida[]): Numeros => {
+  const porEtapa = { agendados: 0, "ao-vivo": 0, encerrados: 0 };
+  for (const partida of partidas) porEtapa[etapaDe(partida)] += 1;
+  const placares = partidas.flatMap(({ situacao, gols }) =>
+    situacao === "encerrado" && gols ? [gols[0] + gols[1]] : [],
+  );
+  const gols = placares.reduce((soma, valor) => soma + valor, 0);
+  return { porEtapa, gols, golsPorJogo: placares.length > 0 ? gols / placares.length : null };
+};
+
 /** O dia que `/jogos` abre: hoje, se houver jogo; senão o próximo; senão o último. */
 export const diaPadrao = (partidas: Partida[], agora: Date): string | null => {
   const dias = diasComJogos(partidas);

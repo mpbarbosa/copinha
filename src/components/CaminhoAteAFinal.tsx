@@ -83,7 +83,7 @@ export const CaminhoAteAFinal = ({ clube, grupo, agora }: Props) => {
       <p className="mb-3 max-w-3xl text-tinta-suave">
         Os adversários possíveis em cada fase, se o clube seguir avançando.
       </p>
-      <ol className="divide-y divide-borda overflow-hidden rounded-xl border border-borda bg-superficie shadow-sm">
+      <ol className="divide-y divide-borda overflow-hidden rounded-2xl border border-borda bg-superficie shadow-sm">
         {caminho.passos.map(({ fase, opcoes }) => {
           const { inicio } = opcoes[0]!.partida;
           return (

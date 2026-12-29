@@ -115,3 +115,14 @@ test("Partida: o link leva título, texto e imagem para a prévia", async ({ pag
   expect((await request.get("/imagem/partida/mm-64.png")).status()).toBe(404);
   expect(await (await request.get("/grupo/8")).text()).not.toContain("og:image");
 });
+
+test("Jogos: a situação filtra a lista e desliga com outro toque", async ({ page }) => {
+  await abrir(page, "/jogos/2027-01-02");
+  await expect(jogos(page)).toHaveCount(4);
+  const encerrados = page.getByRole("button", { name: "Encerrados 0 jogos" });
+  await encerrados.click();
+  await expect(encerrados).toHaveAttribute("aria-pressed", "true");
+  await expect(jogos(page)).toHaveCount(0);
+  await encerrados.click();
+  await expect(jogos(page)).toHaveCount(4);
+});

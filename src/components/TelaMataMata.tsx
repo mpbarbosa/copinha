@@ -1,4 +1,4 @@
-import { useRef } from "react";
+import { useRef, useState } from "react";
 
 import { clubeDaVaga, diaDe, horaDe } from "@/agenda-core";
 import { idsDaVista, setorDoGrupo, vencedorDe, VISTAS, type Vista } from "@/chave-core";
@@ -36,7 +36,7 @@ const FaixaDeVistas = ({ escolhida }: { escolhida: Vista }) => {
             <Link
               para={{ secao: "mata-mata", vista }}
               aria-current={vista === escolhida ? "page" : undefined}
-              className="flex min-h-11 items-center rounded-lg border border-borda bg-superficie px-4 font-semibold transition-colors hover:border-tinta-suave aria-[current]:border-destaque aria-[current]:bg-destaque aria-[current]:text-sobre-destaque"
+              className="flex min-h-11 items-center rounded-full border border-borda bg-superficie px-4 font-dados text-xs uppercase tracking-wider transition-colors hover:border-tinta-suave aria-[current]:border-destaque aria-[current]:bg-destaque aria-[current]:text-sobre-destaque"
             >
               {nomeDaVista(vista)}
             </Link>
@@ -71,8 +71,12 @@ const LinhaDaVaga = ({ partida, lado }: { partida: Partida; lado: "mandante" | "
 
   return (
     <span
-      className={`flex min-h-12 items-center gap-2 px-3 py-1.5 ${
-        passou ? "font-bold" : vencedor || !certo ? "text-tinta-suave" : ""
+      className={`flex min-h-12 items-center gap-2 rounded-xl border px-3 py-1.5 ${
+        provisorio
+          ? "border-dashed border-alerta bg-alerta/5"
+          : certo && (passou || !vencedor)
+            ? `border-destaque/30 bg-destaque/10 ${passou ? "font-bold" : ""}`
+            : "border-borda bg-trilho/50 text-tinta-suave"
       }`}
     >
       {clube && <Escudo clube={clube} />}
@@ -83,6 +87,12 @@ const LinhaDaVaga = ({ partida, lado }: { partida: Partida; lado: "mandante" | "
         </span>
         {detalhe && <span className="block text-xs">{detalhe}</span>}
       </span>
+      {certo && vencedor && !passou && (
+        <span className="text-perigo">
+          <span aria-hidden="true">✕</span>
+          <span className="sr-only">Eliminado</span>
+        </span>
+      )}
       {passou && (
         <span className="text-destaque">
           <span aria-hidden="true">✓</span>
@@ -104,42 +114,58 @@ const LinhaDaVaga = ({ partida, lado }: { partida: Partida; lado: "mandante" | "
   );
 };
 
-const Confronto = ({ partida, agora }: { partida: Partida; agora: Date }) => (
-  <Link
-    para={{ secao: "partida", id: partida.id }}
-    className="block w-full overflow-hidden rounded-xl border border-borda bg-superficie shadow-sm transition-colors hover:border-tinta-suave"
-  >
-    <span className="flex min-h-9 flex-wrap items-center justify-between gap-x-2 gap-y-1 border-b border-borda bg-trilho px-3 py-1 font-dados text-xs text-tinta-suave">
-      <span>
-        {partida.fase !== "final" && `Partida ${Number(partida.id.slice(3))} · `}
-        {partida.inicio
-          ? `${diaCurto(diaDe(partida.inicio))}, ${horaDe(partida.inicio)}`
-          : diasReservados(partida.fase)}
-      </span>
-      {(partida.situacao !== "agendado" || partida.inicio) && (
-        <EtiquetaDeSituacao partida={partida} agora={agora} />
-      )}
-    </span>
-    <span className="block divide-y divide-borda">
-      <LinhaDaVaga partida={partida} lado="mandante" />
-      <LinhaDaVaga partida={partida} lado="visitante" />
-    </span>
-  </Link>
-);
+interface PropsDoConfronto {
+  partida: Partida;
+  agora: Date;
+  /** Decide um dos lados do jogo que está sob o mouse ou em foco. */
+  origem: boolean;
+}
 
-/** No desktop, as linhas ligam cada par de jogos ao seguinte. No celular, as fases empilham. */
-const SAIDA =
-  "lg:after:absolute lg:after:-right-5 lg:after:w-5 lg:after:border-tinta-suave lg:after:border-r " +
-  "lg:odd:after:top-1/2 lg:odd:after:bottom-0 lg:odd:after:border-t " +
-  "lg:even:after:top-0 lg:even:after:bottom-1/2 lg:even:after:border-b";
-const ENTRADA =
-  "lg:before:absolute lg:before:-left-5 lg:before:top-1/2 lg:before:w-5 lg:before:border-t lg:before:border-tinta-suave";
+const Confronto = ({ partida, agora, origem }: PropsDoConfronto) => {
+  const sede = ACERVO.sedes.find(({ id }) => id === partida.sede);
+  return (
+    <Link
+      para={{ secao: "partida", id: partida.id }}
+      className={`block rounded-2xl border bg-superficie p-3 transition-colors hover:border-tinta-suave ${
+        origem ? "border-destaque ring-2 ring-destaque" : "border-borda"
+      }`}
+    >
+      <span className="flex min-h-6 flex-wrap items-center justify-between gap-x-2 gap-y-1 font-dados text-[11px] uppercase tracking-wider text-tinta-suave">
+        <span>
+          {partida.fase !== "final" && (
+            <strong>{`Partida ${Number(partida.id.slice(3))} · `}</strong>
+          )}
+          {partida.inicio
+            ? `${diaCurto(diaDe(partida.inicio))}, ${horaDe(partida.inicio)}`
+            : diasReservados(partida.fase)}
+        </span>
+        {(partida.situacao !== "agendado" || partida.inicio) && (
+          <EtiquetaDeSituacao partida={partida} agora={agora} />
+        )}
+      </span>
+      <span className="mt-2 grid gap-2">
+        <LinhaDaVaga partida={partida} lado="mandante" />
+        <LinhaDaVaga partida={partida} lado="visitante" />
+      </span>
+      <span className="mt-2 block font-dados text-[10px] uppercase tracking-wider text-tinta-suave">
+        {sede ? `${sede.estadio}, ${sede.cidade}` : "Local a definir"}
+      </span>
+    </Link>
+  );
+};
+
+const LEGENDA = [
+  { nome: "✓ Classificado", cor: "border-destaque/30 bg-destaque/10 text-destaque" },
+  { nome: "Provisório", cor: "border-dashed border-alerta text-alerta" },
+  { nome: "Vaga em aberto", cor: "border-borda bg-trilho/50 text-tinta-suave" },
+];
 
 export const TelaMataMata = ({ vista: pedida }: { vista: Vista | null }) => {
   const agora = useAgora();
   const partidas = usePartidas();
   const provisorios = useProvisorios();
   const { meuTime } = useMeuTime();
+  const [apontado, setApontado] = useState<string | null>(null);
 
   const colunas = (vista: Vista) =>
     idsDaVista(vista).map((ids) => ids.map((id) => partidas.find((item) => item.id === id)!));
@@ -151,41 +177,71 @@ export const TelaMataMata = ({ vista: pedida }: { vista: Vista | null }) => {
 
   const fases = colunas(vista);
   const jogos = fases.flat();
+  const doApontado = ACERVO.partidas.find(({ id }) => id === apontado);
+  const origens = [doApontado?.mandante, doApontado?.visitante].flatMap((vaga) =>
+    vaga?.tipo === "vencedor" ? [vaga.partida] : [],
+  );
 
   return (
-    <Pagina titulo="Mata-mata" descricao="Jogo único; empate vai direto aos pênaltis">
+    <Pagina largura="larga" titulo="Mata-mata" descricao="Jogo único; empate vai direto aos pênaltis">
       <FaixaDeVistas escolhida={vista} />
-      <p className="my-4 max-w-3xl text-tinta-suave">
-        {vista === "final"
-          ? "Os vencedores das oitavas, um de cada parte da chave, disputam o título."
-          : `Os dois primeiros dos grupos ${4 * vista - 3} a ${4 * vista} disputam uma vaga nas quartas de final.`}
-        {jogos.some(({ id }) => provisorios[id]) &&
-          " Clube provisório é quem ocuparia a vaga se o grupo acabasse agora."}
-      </p>
-      <AvisoDePlacar partidas={jogos} agora={agora} />
-      <div className="mt-4 grid gap-8 lg:grid-cols-3 lg:gap-10">
-        {fases.map((daFase, coluna) => {
-          const { fase } = daFase[0]!;
-          return (
-            <section key={fase} aria-labelledby={`fase-${fase}`} className="flex flex-col">
-              <h2 id={`fase-${fase}`} className="font-titulo text-xl uppercase tracking-wide">
-                {NOMES_DAS_FASES[fase]}
-              </h2>
-              <ol className="mt-2 flex flex-1 flex-col">
-                {daFase.map((partida) => (
-                  <li
-                    key={partida.id}
-                    className={`relative flex flex-1 items-center py-1.5 ${
-                      coluna < fases.length - 1 ? SAIDA : ""
-                    } ${coluna > 0 ? ENTRADA : ""}`}
-                  >
-                    <Confronto partida={partida} agora={agora} />
-                  </li>
-                ))}
-              </ol>
-            </section>
-          );
-        })}
+      <div className="mt-4 rounded-3xl border border-borda bg-superficie p-4 shadow-sm md:p-5">
+        <div className="flex flex-col gap-3 md:flex-row md:items-start md:justify-between">
+          <p className="max-w-3xl text-tinta-suave">
+            {vista === "final"
+              ? "Os vencedores das oitavas, um de cada parte da chave, disputam o título."
+              : `Os dois primeiros dos grupos ${4 * vista - 3} a ${4 * vista} disputam uma vaga nas quartas de final.`}
+            {jogos.some(({ id }) => provisorios[id]) &&
+              " Clube provisório é quem ocuparia a vaga se o grupo acabasse agora."}
+          </p>
+          <ul aria-label="Legenda" className="flex shrink-0 flex-wrap gap-2">
+            {LEGENDA.map(({ nome, cor }) => (
+              <li
+                key={nome}
+                className={`rounded-full border px-3 py-1 font-dados text-[10px] uppercase tracking-wider ${cor}`}
+              >
+                {nome}
+              </li>
+            ))}
+          </ul>
+        </div>
+        <AvisoDePlacar partidas={jogos} agora={agora} />
+        <div className="mt-6 grid gap-4 lg:grid-cols-3">
+          {fases.map((daFase) => {
+            const { fase } = daFase[0]!;
+            return (
+              <section
+                key={fase}
+                aria-labelledby={`fase-${fase}`}
+                className="rounded-3xl border border-borda bg-trilho/50 p-3 md:p-4"
+              >
+                <h2 id={`fase-${fase}`} className="font-titulo text-lg uppercase tracking-wide">
+                  {NOMES_DAS_FASES[fase]}
+                </h2>
+                <p className="mt-1 font-dados text-[11px] uppercase tracking-wider text-tinta-suave">
+                  {daFase.length === 1 ? "1 confronto" : `${daFase.length} confrontos`}
+                </p>
+                <ol className="mt-4 grid gap-3">
+                  {daFase.map((partida) => (
+                    <li
+                      key={partida.id}
+                      onMouseEnter={() => setApontado(partida.id)}
+                      onMouseLeave={() => setApontado(null)}
+                      onFocus={() => setApontado(partida.id)}
+                      onBlur={() => setApontado(null)}
+                    >
+                      <Confronto
+                        partida={partida}
+                        agora={agora}
+                        origem={origens.includes(partida.id)}
+                      />
+                    </li>
+                  ))}
+                </ol>
+              </section>
+            );
+          })}
+        </div>
       </div>
     </Pagina>
   );

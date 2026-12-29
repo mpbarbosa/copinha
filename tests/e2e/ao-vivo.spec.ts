@@ -65,3 +65,18 @@ test("sem contato com o site, avisa; quando volta, o aviso some", async ({ page 
   await expect(page.getByRole("status")).toHaveCount(0);
   await expect(cartao).toContainText("Ao vivo");
 });
+
+test("o jogo tocado no seletor vai para o placar grande", async ({ page }) => {
+  await simularApi(page, () => ({
+    "g08-1": { situacao: "encerrado", gols: [2, 1] },
+    "g08-2": { situacao: "ao-vivo", gols: [1, 0] },
+  }));
+  await page.clock.setFixedTime(AGORA);
+  await abrirComApi(page, "/ao-vivo");
+  const seletor = page.getByRole("group", { name: "Jogo em destaque" });
+  await expect(seletor.locator('[aria-pressed="true"]')).toHaveAccessibleName("Corinthians x Cerrado");
+  await expect(page.locator('main a[href="/clube/corinthians"]')).toBeVisible();
+  await seletor.getByRole("button", { name: "Real Soccer x Tirol" }).click();
+  await expect(page.locator('main a[href="/clube/real-soccer"]')).toBeVisible();
+  await expect(page.locator('main a[href="/clube/corinthians"]')).toHaveCount(0);
+});
