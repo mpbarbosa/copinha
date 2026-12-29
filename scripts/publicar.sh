@@ -8,8 +8,8 @@
 #   scripts/publicar.sh lancar [...]        placar à mão; sem argumentos, mostra a ajuda
 #
 # Para voltar no tempo, use `versao` com um commit antigo.
-# Pede `aws login` válido (AWS_PROFILE) e `gh` autenticado. O servidor é o único nó
-# do SSM na região; se houver mais de um, informe COPINHA_SERVIDOR.
+# Usa o perfil padrão da AWS, com a política IAM copinha-publicar, e pede `gh` autenticado.
+# O servidor é o único nó do SSM na região; se houver mais de um, informe COPINHA_SERVIDOR.
 set -euo pipefail
 
 export AWS_REGION="${AWS_REGION:-sa-east-1}"
@@ -84,5 +84,5 @@ case "$acao" in
     versao) versao "$@" ;;
     dominio) no_servidor dominio.sh "$@" ;;
     lancar) no_servidor lancar.sh "$@" ;;
-    *) sed -n '2,13p' "$0" | sed 's/^# \{0,1\}//'; exit 1 ;;
+    *) sed -n '2,12p' "$0" | sed 's/^# \{0,1\}//'; exit 1 ;;
 esac
