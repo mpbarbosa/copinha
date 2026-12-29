@@ -43,6 +43,7 @@ jobs:
           done
           curl -fsS http://127.0.0.1:3210/api/health | grep -q '"partidas":255'
           curl -fsS http://127.0.0.1:3210/ | grep -q 'Copinha'
+          curl -fsS http://127.0.0.1:3210/imagem/partida/g08-1.png | file - | grep -q 'PNG image data, 1200 x 630'
       - name: Scripts de publicação
         run: shellcheck scripts/*.sh scripts/servidor/*.sh
       - name: Navegador

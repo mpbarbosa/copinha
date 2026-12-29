@@ -309,7 +309,10 @@ inaceitável**, lançar à mão no mesmo dia e decidir sobre a API Futebol.
 
 ### Etapa 4: refinamento (12 a 25/1)
 
-- [ ] Imagem de compartilhamento por partida e mapa das sedes
+- [x] Imagem de compartilhamento por partida (`imagem-core.ts` e `imagem-store.ts`). Só traz placar de
+  jogo terminado, porque os aplicativos guardam a imagem. Com as 255 desenhadas, o processo chegou a
+  175 MB dos 256 permitidos
+- [ ] Mapa das sedes
 - [ ] Artilharia, somente se houver fonte confiável
 - [ ] Tela de campeão para 25/1
 

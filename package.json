@@ -26,6 +26,7 @@
     "@fontsource/archivo-narrow": "^6.0.1",
     "@fontsource/jetbrains-mono": "^6.0.1",
     "@playwright/test": "^1.66.1",
+    "@resvg/resvg-wasm": "^2.6.2",
     "@tailwindcss/vite": "^4.1.14",
     "@types/express": "^5.0.6",
     "@types/node": "^22.20.4",

@@ -61,6 +61,13 @@ npx esbuild server.ts \
     --define:__BUILD_TIME__="\"${built_at}\"" \
     --outfile=dist/server.cjs
 
+# O que desenha as imagens de compartilhamento: o programa e as fontes de imagem-store.ts.
+mkdir -p dist/imagem
+cp node_modules/@resvg/resvg-wasm/index_bg.wasm \
+    node_modules/@fontsource/anton/files/anton-latin-400-normal.woff2 \
+    node_modules/@fontsource/archivo-narrow/files/archivo-narrow-latin-{400,700}-normal.woff2 \
+    dist/imagem/
+
 npx esbuild lancar.ts --bundle --platform=node --format=cjs --outfile=dist/lancar.cjs
 
 echo "Built dist/server.cjs (${sha})"
