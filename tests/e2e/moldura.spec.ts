@@ -5,7 +5,7 @@ import pacote from "../../package.json" with { type: "json" };
 const PAGINAS = [
   "/", "/ao-vivo", "/jogos", "/jogos/2027-01-03", "/grupos", "/grupo/8", "/mata-mata",
   "/mata-mata/final", "/partida/mm-01", "/partida/mm-63", "/jogos/2027-01-12",
-  "/clubes", "/clube/comercial-de-ribeirao-preto", "/partida/g13-1", "/sedes", "/sede/sorocaba", "/nada",
+  "/clubes", "/clube/comercial-de-ribeirao-preto", "/partida/g13-1", "/sedes", "/campeao", "/sede/sorocaba", "/nada",
 ];
 
 test("o menu leva às sete seções e o botão voltar desfaz", async ({ page }) => {

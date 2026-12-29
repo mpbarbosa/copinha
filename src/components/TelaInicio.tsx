@@ -1,5 +1,6 @@
 import { diaDe, diaPorExtenso, jogosDoClube, numerosDoTorneio, proximosJogos } from "@/agenda-core";
 import { Cartao } from "@/src/components/Cartao";
+import { FaixaDoCampeao } from "@/src/components/FaixaDoCampeao";
 import { ListaDeJogos } from "@/src/components/ListaDeJogos";
 import { Pagina } from "@/src/components/Pagina";
 import { CLASSE_DE_LINK, Secao } from "@/src/components/Secao";
@@ -96,6 +97,7 @@ export const TelaInicio = () => {
       titulo="Copa São Paulo de Futebol Júnior"
       descricao="De 2 a 25 de janeiro de 2027"
     >
+      <FaixaDoCampeao />
       <Indicadores />
 
       <div className="mt-4 grid items-start gap-4 lg:grid-cols-[3fr_2fr]">

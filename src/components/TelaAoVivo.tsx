@@ -5,6 +5,7 @@ import { iniciais } from "@/clube-core";
 import { nomeDaPartida, nomeDaVaga } from "@/pagina-core";
 import { AvisoDePlacar } from "@/src/components/Avisos";
 import { Cartao } from "@/src/components/Cartao";
+import { FaixaDoCampeao } from "@/src/components/FaixaDoCampeao";
 import { ListaDeJogos } from "@/src/components/ListaDeJogos";
 import { Pagina } from "@/src/components/Pagina";
 import { OndeAssistir, PlacarGrande } from "@/src/components/PlacarGrande";
@@ -90,6 +91,7 @@ export const TelaAoVivo = () => {
       titulo="Ao vivo"
       descricao="Atualiza sozinha a cada 30 segundos"
     >
+      <FaixaDoCampeao />
       {destaque && (
         <div className="mb-8">
           <SeletorDeJogos listas={listas} escolhido={destaque.id} aoEscolher={setEscolhido} />

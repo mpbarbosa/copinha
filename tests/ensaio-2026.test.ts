@@ -6,6 +6,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
+import { desfechoDoTorneio, retrospectoDoClube } from "@/campeao-core";
 import { diaDe } from "@/agenda-core";
 import { caminhoDoClube } from "@/caminho-core";
 import { CHAVE, resolverChave, semVencedor as semVencedorDe, vencedorDe } from "@/chave-core";
@@ -206,6 +207,11 @@ test("os 63 jogos de mata-mata de 2026 seguem a nossa chave até o campeão", ()
   assert.equal(final.filter(({ situacao }) => situacao === "encerrado").length, 192 + 63);
   assert.equal(vencedorDe(final.at(-1)!), "Cruzeiro");
   assert.deepEqual([...final.at(-1)!.gols!].sort(), [1, 2]);
+  const desfecho = desfechoDoTorneio(final)!;
+  assert.deepEqual([desfecho.campeao, desfecho.vice], ["Cruzeiro", "São Paulo"]);
+  const { jogos: disputados, vitorias, empates, derrotas } = retrospectoDoClube(final, "Cruzeiro");
+  assert.equal(disputados, 9);
+  assert.equal(vitorias + empates + derrotas, 9);
 
   const clubeEm = (partida: Partida, lado: "mandante" | "visitante") => {
     const vaga = partida[lado];

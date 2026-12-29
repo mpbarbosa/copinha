@@ -2,6 +2,7 @@ import { tituloDaRota } from "@/pagina-core";
 import type { Rota } from "@/route-core";
 import { NaoEncontrada } from "@/src/components/NaoEncontrada";
 import { TelaAoVivo } from "@/src/components/TelaAoVivo";
+import { TelaCampeao } from "@/src/components/TelaCampeao";
 import { TelaClube } from "@/src/components/TelaClube";
 import { TelaClubes } from "@/src/components/TelaClubes";
 import { TelaGrupo } from "@/src/components/TelaGrupo";
@@ -31,6 +32,8 @@ export const Tela = ({ rota }: { rota: Rota }) => {
       return <TelaGrupo grupo={ACERVO.grupos.find((item) => item.numero === rota.numero)!} />;
     case "mata-mata":
       return <TelaMataMata vista={rota.vista} />;
+    case "campeao":
+      return <TelaCampeao />;
     case "clubes":
       return <TelaClubes />;
     case "clube":

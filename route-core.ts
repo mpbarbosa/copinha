@@ -15,6 +15,7 @@ export type Rota =
   | { secao: "grupo"; numero: number }
   /** Sem vista, a tela escolhe: o setor do meu time ou, no fim, a fase final. */
   | { secao: "mata-mata"; vista: Vista | null }
+  | { secao: "campeao" }
   | { secao: "clubes" }
   | { secao: "clube"; id: string }
   | { secao: "partida"; id: string }
@@ -54,6 +55,7 @@ export const lerRota = (caminho: string): Rota => {
       case "grupos":
       case "clubes":
       case "sedes":
+      case "campeao":
         return { secao };
       case "mata-mata":
         return { secao, vista: null };
@@ -136,6 +138,8 @@ export const abaDaRota = (rota: Rota): Rota["secao"] | null => {
       return "clubes";
     case "sede":
       return "sedes";
+    case "campeao":
+      return "mata-mata";
     case "partida":
     case "nao-encontrada":
       return null;

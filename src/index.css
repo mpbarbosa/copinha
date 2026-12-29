@@ -26,6 +26,7 @@
   --sobre-destaque: #ffffff;
   --agendado: #0369a1;
   --alerta: #92400e;
+  --festa: #fef3c7;
   --perigo: #be123c;
 }
 
@@ -43,6 +44,7 @@
   --sobre-destaque: #06281a;
   --agendado: #bae6fd;
   --alerta: #fcd34d;
+  --festa: #2b2410;
   --perigo: #fda4af;
 }
 
@@ -59,6 +61,7 @@
   --color-sobre-destaque: var(--sobre-destaque);
   --color-agendado: var(--agendado);
   --color-alerta: var(--alerta);
+  --color-festa: var(--festa);
   --color-perigo: var(--perigo);
 
   --font-titulo: "Anton", sans-serif;

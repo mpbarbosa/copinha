@@ -10,6 +10,7 @@ import {
 } from "@/pagina-core";
 import { Escudo } from "@/src/components/Escudo";
 import { EtiquetaDeSituacao } from "@/src/components/Etiquetas";
+import { FaixaDoCampeao } from "@/src/components/FaixaDoCampeao";
 import { ACERVO } from "@/src/data/acervo";
 import { Link } from "@/src/navegacao";
 import { usePartidas, useProvisorios, useSorteios } from "@/src/partidas";
@@ -75,7 +76,7 @@ export const CaminhoAteAFinal = ({ clube, grupo, agora }: Props) => {
   const partidas = usePartidas();
   const caminho = caminhoDoClube(clube.id, grupo, partidas, useSorteios()[grupo.numero]);
 
-  if (caminho.situacao === "campeao") return <p>Campeão da Copinha 2027!</p>;
+  if (caminho.situacao === "campeao") return <FaixaDoCampeao />;
   if (caminho.situacao === "eliminado") return <p>{fraseDeEliminacao(caminho.fase)}</p>;
 
   return (
