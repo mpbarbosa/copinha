@@ -10,7 +10,8 @@ import { TelaInicio } from "@/src/components/TelaInicio";
 import { TelaJogos } from "@/src/components/TelaJogos";
 import { TelaMataMata } from "@/src/components/TelaMataMata";
 import { TelaPartida } from "@/src/components/TelaPartida";
-import { TelaProvisoria } from "@/src/components/TelaProvisoria";
+import { TelaSede } from "@/src/components/TelaSede";
+import { TelaSedes } from "@/src/components/TelaSedes";
 import { ACERVO } from "@/src/data/acervo";
 import { usePartidas } from "@/src/partidas";
 
@@ -34,11 +35,13 @@ export const Tela = ({ rota }: { rota: Rota }) => {
       return <TelaClubes />;
     case "clube":
       return <TelaClube clube={ACERVO.clubes.find((item) => item.id === rota.id)!} />;
+    case "sedes":
+      return <TelaSedes />;
+    case "sede":
+      return <TelaSede sede={ACERVO.sedes.find((item) => item.id === rota.id)!} />;
     case "partida":
       return <TelaPartida partida={partidas.find((item) => item.id === rota.id)!} />;
     case "nao-encontrada":
       return <NaoEncontrada />;
-    default:
-      return <TelaProvisoria titulo={tituloDaRota(rota, ACERVO)} />;
   }
 };

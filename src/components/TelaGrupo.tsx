@@ -17,7 +17,16 @@ export const TelaGrupo = ({ grupo }: { grupo: Grupo }) => {
   return (
     <Pagina
       titulo={`Grupo ${grupo.numero}`}
-      descricao={sede && `${sede.estadio}, ${sede.cidade}`}
+      descricao={
+        sede && (
+          <Link
+            para={{ secao: "sede", id: sede.id }}
+            className="inline-flex min-h-11 items-center underline underline-offset-4 hover:text-destaque"
+          >
+            {sede.estadio}, {sede.cidade}
+          </Link>
+        )
+      }
     >
       <Secao
         titulo="Classificação"

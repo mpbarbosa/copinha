@@ -18,6 +18,7 @@ export type Rota =
   | { secao: "clubes" }
   | { secao: "clube"; id: string }
   | { secao: "partida"; id: string }
+  | { secao: "sedes" }
   | { secao: "sede"; id: string }
   | { secao: "nao-encontrada" };
 
@@ -52,6 +53,7 @@ export const lerRota = (caminho: string): Rota => {
       case "ao-vivo":
       case "grupos":
       case "clubes":
+      case "sedes":
         return { secao };
       case "mata-mata":
         return { secao, vista: null };
@@ -125,15 +127,16 @@ export const resolverRota = (caminho: string, acervo: Acervo): Rota => {
   return existe ? rota : NAO_ENCONTRADA;
 };
 
-/** A aba do menu a que a rota pertence; partida e sede não pertencem a nenhuma. */
+/** A aba do menu a que a rota pertence; partida não pertence a nenhuma. */
 export const abaDaRota = (rota: Rota): Rota["secao"] | null => {
   switch (rota.secao) {
     case "grupo":
       return "grupos";
     case "clube":
       return "clubes";
-    case "partida":
     case "sede":
+      return "sedes";
+    case "partida":
     case "nao-encontrada":
       return null;
     default:

@@ -84,6 +84,8 @@ export const tituloDaRota = (rota: Rota, acervo: Acervo): string => {
       return rota.vista ? `Mata-mata: ${nomeDaVista(rota.vista).toLowerCase()}` : "Mata-mata";
     case "clubes":
       return "Clubes";
+    case "sedes":
+      return "Sedes";
     case "clube":
       return acervo.clubes.find((clube) => clube.id === rota.id)?.nome ?? "Clube";
     case "partida": {

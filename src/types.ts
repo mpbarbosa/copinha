@@ -25,6 +25,8 @@ export interface Sede {
   nome: string;
   cidade: string;
   estadio: string;
+  /** Aproximada quando não achamos o estádio, só a rua ou a cidade. */
+  posicao: { latitude: number; longitude: number; aproximada?: true };
 }
 
 export interface Grupo {

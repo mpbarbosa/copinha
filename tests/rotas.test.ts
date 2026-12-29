@@ -26,6 +26,7 @@ const VALIDOS = [
   "/clubes",
   "/clube/corinthians",
   "/partida/g08-1",
+  "/sedes",
   "/sede/sorocaba",
 ];
 
@@ -63,9 +64,10 @@ test("endereço inexistente ou malformado não vira outra página", () => {
   }
 });
 
-test("grupo e clube acendem a aba da lista a que pertencem", () => {
+test("grupo, clube e sede acendem a aba da lista a que pertencem", () => {
   assert.equal(abaDaRota(lerRota("/grupo/8")), "grupos");
   assert.equal(abaDaRota(lerRota("/clube/santos")), "clubes");
+  assert.equal(abaDaRota(lerRota("/sede/sorocaba")), "sedes");
   assert.equal(abaDaRota(lerRota("/partida/g08-1")), null);
 });
 

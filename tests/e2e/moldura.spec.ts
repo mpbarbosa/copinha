@@ -5,13 +5,13 @@ import pacote from "../../package.json" with { type: "json" };
 const PAGINAS = [
   "/", "/ao-vivo", "/jogos", "/jogos/2027-01-03", "/grupos", "/grupo/8", "/mata-mata",
   "/mata-mata/final", "/partida/mm-01", "/partida/mm-63", "/jogos/2027-01-12",
-  "/clubes", "/clube/comercial-de-ribeirao-preto", "/partida/g13-1", "/sede/sorocaba", "/nada",
+  "/clubes", "/clube/comercial-de-ribeirao-preto", "/partida/g13-1", "/sedes", "/sede/sorocaba", "/nada",
 ];
 
-test("o menu leva às seis seções e o botão voltar desfaz", async ({ page }) => {
+test("o menu leva às sete seções e o botão voltar desfaz", async ({ page }) => {
   await page.goto("/");
   const menu = page.getByRole("navigation", { name: "Principal" });
-  for (const nome of ["Ao vivo", "Jogos", "Grupos", "Mata-mata", "Clubes"]) {
+  for (const nome of ["Ao vivo", "Jogos", "Grupos", "Mata-mata", "Clubes", "Sedes"]) {
     const aba = menu.getByRole("link", { name: nome });
     await aba.click();
     await expect(page.getByRole("heading", { level: 1, name: nome })).toBeVisible();
@@ -21,7 +21,7 @@ test("o menu leva às seis seções e o botão voltar desfaz", async ({ page }) 
     await expect(page.locator("#conteudo")).toBeFocused();
   }
   await page.goBack();
-  await expect(page.getByRole("heading", { level: 1, name: "Mata-mata" })).toBeVisible();
+  await expect(page.getByRole("heading", { level: 1, name: "Clubes" })).toBeVisible();
 });
 
 test("o tema escolhido sobrevive ao recarregar", async ({ page }) => {
