@@ -46,6 +46,16 @@ test("adiado não mostra a data antiga; W.O. sem placar não inventa um", () => 
   assert.ok(textos(jogo("g08-1", { situacao: "wo" })).includes("W.O."));
 });
 
+test("todo clube tem o escudo do site, e as iniciais cabem nele", () => {
+  for (const clube of ACERVO.clubes) {
+    const svg = imagemDaPartida(jogo("g08-1", { mandante: { tipo: "clube", clube: clube.id } }), ACERVO);
+    const [, x, largura] = svg.match(/<rect x="(\d+)" y="154" width="(\d+)" height="150" rx="25"/)!;
+    const [esquerda, direita] = medir(svg.match(/<text x="235" y="251"[^>]*>[^<]*<\/text>/)![0]);
+    assert.ok(esquerda >= Number(x) + 15 && direita <= Number(x) + Number(largura) - 15, clube.nome);
+  }
+  assert.doesNotMatch(imagemDaPartida(jogo("mm-33"), ACERVO), /rx="25"/);
+});
+
 test("as cores são as do tema claro do site", () => {
   const claro = readFileSync("src/index.css", "utf8").match(/\[data-tema="claro"\] \{([^}]*)\}/)![1]!;
   for (const [nome, cor] of Object.entries(CORES)) assert.ok(claro.includes(`--${nome}: ${cor};`), nome);

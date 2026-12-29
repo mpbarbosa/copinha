@@ -24,6 +24,7 @@ export const ALTURA = 630;
 export const CORES = {
   fundo: "#f4f7f6",
   superficie: "#ffffff",
+  trilho: "#f1f5f9",
   borda: "#e2e8f0",
   tinta: "#0f172a",
   "tinta-suave": "#475569",
@@ -35,6 +36,8 @@ export const CORES = {
 const LARGURA_DA_LETRA = 0.5;
 const LARGURA_DO_NOME = 390;
 const LARGURA_DO_RODAPE = 1080;
+/** O tamanho "placar" de `Escudo.tsx`, aumentado na mesma proporção. */
+const ESCUDO = { largura: 200, altura: 150, canto: 25 };
 
 const terminou = ({ situacao }: Partida): boolean => situacao === "encerrado" || situacao === "wo";
 
@@ -110,8 +113,9 @@ const lado = (vaga: Vaga, x: number, acervo: Acervo): string => {
   const fim = inicio + (linhas.length - 1) * tamanho * 1.05;
   return [
     clube &&
-      `<circle cx="${x}" cy="230" r="76" fill="${CORES.superficie}" stroke="${CORES.borda}" stroke-width="4"/>` +
-        texto(iniciais(clube.nome), x, 252, { tamanho: 58, cor: "tinta", fonte: "Anton" }),
+      `<rect x="${x - ESCUDO.largura / 2}" y="154" width="${ESCUDO.largura}" height="${ESCUDO.altura}" ` +
+        `rx="${ESCUDO.canto}" fill="${CORES.trilho}" stroke="${CORES.borda}" stroke-width="3"/>` +
+        texto(iniciais(clube.nome), x, 251, { tamanho: 58, cor: "tinta", fonte: "Anton" }),
     ...linhas.map((linha, indice) =>
       texto(linha, x, inicio + indice * tamanho * 1.05, { tamanho, cor: "tinta", peso: 700 }),
     ),
@@ -133,7 +137,7 @@ export const imagemDaPartida = (partida: Partida, acervo: Acervo): string => {
   return [
     `<svg xmlns="http://www.w3.org/2000/svg" width="${LARGURA}" height="${ALTURA}" viewBox="0 0 ${LARGURA} ${ALTURA}">`,
     `<title>${escaparHtml(nomeDaPartida(partida, acervo))}</title>`,
-    `<rect width="${LARGURA}" height="${ALTURA}" fill="${CORES.fundo}"/>`,
+    `<rect width="${LARGURA}" height="${ALTURA}" fill="${CORES.superficie}"/>`,
     `<rect width="${LARGURA}" height="96" fill="${CORES.destaque}"/>`,
     texto(NOME_DO_SITE.toUpperCase(), 60, 66, { tamanho: 46, cor: "sobre-destaque", fonte: "Anton", ancora: "start" }),
     texto(lugarNoTorneio(partida), LARGURA - 60, 63, { tamanho: 38, cor: "sobre-destaque", peso: 700, ancora: "end" }),
@@ -142,7 +146,7 @@ export const imagemDaPartida = (partida: Partida, acervo: Acervo): string => {
     texto(centro, LARGURA / 2, 340, { tamanho: placar && placar.length > 5 ? 96 : 120, cor: "tinta", fonte: "Anton" }),
     situacao && texto(situacao, LARGURA / 2, 180, { tamanho: 32, cor: "tinta-suave", peso: 700 }),
     penaltis && texto(penaltis, LARGURA / 2, 400, { tamanho: 34, cor: "tinta-suave", peso: 700 }),
-    `<rect y="492" width="${LARGURA}" height="138" fill="${CORES.superficie}"/>`,
+    `<rect y="492" width="${LARGURA}" height="138" fill="${CORES.fundo}"/>`,
     `<rect y="492" width="${LARGURA}" height="3" fill="${CORES.borda}"/>`,
     texto(data.charAt(0).toUpperCase() + data.slice(1), LARGURA / 2, 548, { tamanho: 40, cor: "tinta", peso: 700 }),
     texto(local, LARGURA / 2, 600, {
