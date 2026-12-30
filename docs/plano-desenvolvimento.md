@@ -112,6 +112,7 @@ traria um `server.ts` de 1.732 linhas e regras de pontos corridos que não serve
 | [Tabela da FPF (PDF)][tab] | Oficial. Lida em 27/12: 192 jogos com data, hora, estádio e canal | **Fonte da agenda** |
 | ESPN (`bra.saopaulo_youth_cup`) | Em 2026: 255 de 255 jogos, 128 clubes, estádio em todos, pênaltis em 15 dos 18 jogos assim decididos. Sem gols por autor nem cartões. Os dias 2 e 3/1/2027 ainda vêm vazios | **Placar principal, com ressalvas** |
 | [API Futebol][apif] | Tem página da [Copinha 2026 ao vivo][apif-copinha]. O plano Flexível custava R$ 99 por campeonato/mês quando avaliado no brasileirao. A documentação prevê gols e cartões; o detalhe para a Copinha não foi confirmado | **Alternativa paga** |
+| Súmulas da FPF (PDF) | Oficiais, uma por jogo. Em 2026: 255 de 255, com autor, tipo e minuto dos 706 gols, cartões e os 18 placares de pênaltis | **Fonte escolhida para a artilharia**; ver 4.3 |
 | Lançamento manual | Não depende de terceiros | **Garantia obrigatória** |
 | [Minutelab][mini] | Tem a agenda, mas os termos proíbem coleta automatizada e redistribuição | Não usar |
 | football-data.org | A Copinha não consta na página de cobertura | Não usar |
@@ -145,6 +146,26 @@ manual.json (no servidor)      -----------+   o lançamento manual prevalece
   também relê ontem e hoje, os dias com jogo sem resultado e os dois próximos dias de jogos.
 - **Memória em disco:** os últimos placares ficam em `/var/cache/copinha/espn.json` e sobrevivem a
   reinício e publicação. Se o arquivo se perder, a consulta seguinte o refaz.
+
+### 4.3 Súmulas da FPF
+
+Medidas em 29/12/2026, com a edição de 2026 inteira, em
+`https://conteudo.fpf.org.br/sumulas/2026/4575/<jogo>.pdf`, com `<jogo>` de 1 a 255.
+
+- **Gols:** a soma por autor, com o gol contra valendo para o outro lado, deu o placar oficial nos 255
+  jogos. Foram 706 gols, 17 deles contra, e o topo confere com a lista publicada pela imprensa.
+- **Pênaltis:** os 18 jogos decididos assim trazem o placar, inclusive os três em que o ESPN o omitiu ou
+  registrou vitória por um gol. Também há cartões, que o desempate do grupo exige e o ESPN não dá.
+- **Prazo:** metade saiu até 74 minutos depois do jogo e 90% até cerca de 3 horas; a mais lenta levou
+  16 horas. Serve para artilharia, não para o ao vivo.
+- **Atletas:** cada um tem número de registro, que separa homônimos. O apelido entre parênteses nem
+  sempre ajuda: muitas vezes é só o primeiro nome.
+
+**Em aberto:** o número que substitui o `4575` em 2027 só aparece com as primeiras súmulas; não
+encontramos regra de uso, porque o site principal da FPF recusa leitura automática. A súmula traz
+nome completo e registro de atletas, muitos menores. O servidor guarda nome, apelido, clube e gols, num
+arquivo que só o serviço lê, e a API mostra apenas um nome curto. Nenhum PDF nem nome real entra no
+repositório.
 
 ## 5. Arquitetura
 
@@ -235,6 +256,7 @@ Classificação, clubes, sedes e chave saem dessas respostas e dos dados embutid
 | `/grupos` e `/grupo/8` | Grupos | Os 32 cartões; tabela, jogos e sede de um grupo |
 | `/mata-mata`, `/mata-mata/3` e `/mata-mata/final` | Mata-mata | Chave por setor, com vagas provisórias; das quartas em diante, vista única |
 | `/campeao` | Campeão | Campeão, vice, final e campanha; antes da final, o jogo a disputar |
+| `/artilharia` | Artilharia | Gols por atleta, com busca; os cinco primeiros também no Início |
 | `/clubes` e `/clube/corinthians` | Clubes | Busca; campanha e caminho possível até a final |
 | `/partida/g08-1` | Partida | Placar, canais, estádio e situação do grupo |
 | `/sedes` e `/sede/sorocaba` | Sedes | Mapa e lista; estádio, grupo e jogos de uma sede |
@@ -315,7 +337,10 @@ inaceitável**, lançar à mão no mesmo dia e decidir sobre a API Futebol.
   175 MB dos 256 permitidos
 - [x] Mapa das sedes (`mapa-core.ts`): estado e Grande São Paulo, desenhados em SVG, sem serviço externo.
   Contornos do IBGE e posições do OpenStreetMap; as de Cosmópolis e do Terceiro Milênio são aproximadas
-- [ ] Artilharia, somente se houver fonte confiável
+- [x] Artilharia, pelas súmulas da FPF (seção 4.3): `sumula-core.ts` lê o PDF, `artilharia-core.ts` soma e
+  `sumula-store.ts` busca. Ensaiada com as 255 súmulas de 2026
+- [ ] Ligar a artilharia com o número de 2027, em 2 ou 3/1 ([operação](operacao.md))
+- [ ] Cartões e pênaltis pelas mesmas súmulas
 - [x] Tela de campeão (`campeao-core.ts`), em `/campeao`: campeão, vice, final e campanha. Uma faixa no
   Início, no Ao vivo, no Mata-mata e na página do clube leva a ela. Tudo aparece sozinho quando a final
   tem vencedor; se ela for aos pênaltis e o ESPN os omitir, é preciso lançá-los à mão

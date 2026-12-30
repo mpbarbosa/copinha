@@ -88,6 +88,8 @@ export const tituloDaRota = (rota: Rota, acervo: Acervo): string => {
       return "Sedes";
     case "campeao":
       return "Campeão";
+    case "artilharia":
+      return "Artilharia";
     case "clube":
       return acervo.clubes.find((clube) => clube.id === rota.id)?.nome ?? "Clube";
     case "partida": {

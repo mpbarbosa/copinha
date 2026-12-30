@@ -96,7 +96,7 @@ export interface Manual {
 /** Toda resposta de dados diz de onde veio e de quando é. */
 export interface Envelope<T> {
   /** A fonte de maior peso entre as que mudaram algo nesta resposta. */
-  source: "tabela-fpf" | "espn" | "lancamento-manual";
+  source: "tabela-fpf" | "espn" | "lancamento-manual" | "sumulas-fpf";
   note: string;
   updatedAt: string;
   data: T;
@@ -113,4 +113,20 @@ export interface RespostaDePartidas extends Envelope<Partida[]> {
   sorteios: Manual["sorteios"];
   /** Pelo `id` da partida da 2ª fase; só as que têm alguma vaga provisória. */
   provisorios: Record<string, Provisorios>;
+}
+
+export interface Artilheiro {
+  /** Nome curto: a súmula traz o completo, que não sai do servidor. */
+  nome: string;
+  clube: string;
+  gols: number;
+  /** Quantos dos gols foram de pênalti. */
+  penaltis: number;
+}
+
+/** `GET /api/artilharia`, do maior ao menor número de gols. Vazia até a primeira súmula. */
+export interface RespostaDaArtilharia extends Omit<Envelope<Artilheiro[]>, "updatedAt"> {
+  updatedAt: string | null;
+  /** Jogos terminados e, entre eles, os que já tiveram a súmula lida. */
+  jogos: { encerrados: number; comSumula: number };
 }

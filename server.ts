@@ -8,6 +8,8 @@ import { createServer } from "node:http";
 import path from "node:path";
 import express, { type Request, type Response } from "express";
 
+import { etapaDe } from "@/agenda-core";
+import { clubesConhecidos, montarArtilharia } from "@/artilharia-core";
 import { marcarDesatualizadas } from "@/atualidade-core";
 import { resolverChave, semVencedor, type ChaveResolvida } from "@/chave-core";
 import { aplicarEspn, divergencias, type MemoriaEspn } from "@/espn-core";
@@ -21,7 +23,8 @@ import { resolverRota } from "@/route-core";
 import { ACERVO } from "@/src/data/acervo";
 import { CLUBES } from "@/src/data/clubes";
 import { GRUPOS, TABELA_ATUALIZADA_EM } from "@/src/data/tabela";
-import type { Manual, RespostaDePartidas } from "@/src/types";
+import type { Manual, RespostaDaArtilharia, RespostaDePartidas } from "@/src/types";
+import { ARQUIVO_DAS_SUMULAS, criarLeitorDeSumulas, ENDERECO_DAS_SUMULAS } from "@/sumula-store";
 
 declare const __BUILD_SHA__: string | undefined;
 declare const __BUILD_TIME__: string | undefined;
@@ -36,6 +39,11 @@ const endereco = process.env.HOST ?? "0.0.0.0";
 const lerLancamentos = criarLeitor(ARQUIVO_MANUAL);
 const espn = criarConsultor({ arquivo: ARQUIVO_ESPN, endereco: ENDERECO_ESPN }, () =>
   resolvidas().partidas,
+);
+
+const sumulas = criarLeitorDeSumulas(
+  { arquivo: ARQUIVO_DAS_SUMULAS, endereco: ENDERECO_DAS_SUMULAS },
+  () => resolvidas().partidas,
 );
 
 let guardada: { memoria: MemoriaEspn; manual: Manual; chave: ChaveResolvida } | undefined;
@@ -78,6 +86,7 @@ app.get("/api/health", (_req, res) => {
       divergemDoEspn: divergencias(espn.memoria(), manual),
     },
     espn: espn.saude(),
+    sumulas: sumulas.saude(),
   });
 });
 
@@ -104,6 +113,22 @@ app.get("/api/partidas", (_req, res) => {
     provisorios,
   };
   // Guardar é permitido, mas sempre perguntando antes: o ETag responde 304.
+  res.set("Cache-Control", "no-cache").json(resposta);
+});
+
+app.get("/api/artilharia", (_req, res) => {
+  const memoria = sumulas.memoria();
+  const encerrados = resolvidas().partidas.filter((partida) => etapaDe(partida) === "encerrados");
+  const resposta: RespostaDaArtilharia = {
+    source: "sumulas-fpf",
+    note: "Gols registrados nas súmulas da FPF. Gols contra não contam.",
+    updatedAt: memoria.mudouEm,
+    data: clubesConhecidos(montarArtilharia(memoria), CLUBES),
+    jogos: {
+      encerrados: encerrados.length,
+      comSumula: encerrados.filter(({ id }) => memoria.sumulas[id]).length,
+    },
+  };
   res.set("Cache-Control", "no-cache").json(resposta);
 });
 
@@ -188,6 +213,7 @@ const iniciar = async () => {
   http.listen(porta, endereco, () => {
     console.log(`Copinha 2027 em http://localhost:${porta} (${sha})`);
     espn.iniciar();
+    sumulas.iniciar();
   });
 };
 
