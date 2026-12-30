@@ -24,6 +24,7 @@ Leia `docs/plano-desenvolvimento.md` (escopo, etapas, decisões) e `CONTEXT.md` 
 - `src/data/mapa-sp.json`: gerado por `scripts/extrair-mapa.py`; não edite à mão.
 - `src/data/clubes.ts`, `sedes.ts` e `apelidos-espn.ts`: mantidos à mão.
 - Ordem das fontes: tabela da FPF, ESPN por cima, lançamento manual por último. `COPINHA_ESPN_URL=""` desliga o ESPN.
+- Artilharia: súmulas da FPF, desligada enquanto `COPINHA_SUMULAS_URL` estiver vazia; ver `docs/operacao.md`.
 
 ## Regras
 
@@ -32,5 +33,6 @@ Leia `docs/plano-desenvolvimento.md` (escopo, etapas, decisões) e `CONTEXT.md` 
   Se divergirem, o visual segue o primeiro e o código segue o segundo.
 - Horários guardados em UTC; dias calculados em `America/Sao_Paulo`.
 - Não invente dado ausente: desempate sem cartões fica pendente, e não mostramos minuto de jogo.
+- Súmula de verdade e nome de atleta não entram no repositório: os testes usam `tests/sumula-ficticia.ts`.
 - Sem perfil, foto ou data de nascimento de atletas; muitos são menores de idade.
 - O `id` de clube faz parte da URL e não muda depois de publicado.

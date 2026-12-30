@@ -27,6 +27,7 @@ const VALIDOS = [
   "/clube/corinthians",
   "/partida/g08-1",
   "/campeao",
+  "/artilharia",
   "/sedes",
   "/sede/sorocaba",
 ];

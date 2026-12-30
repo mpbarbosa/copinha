@@ -1,13 +1,16 @@
 import { diaDe, diaPorExtenso, jogosDoClube, numerosDoTorneio, proximosJogos } from "@/agenda-core";
+import { comPosicao } from "@/artilharia-core";
 import { Cartao } from "@/src/components/Cartao";
 import { FaixaDoCampeao } from "@/src/components/FaixaDoCampeao";
 import { ListaDeJogos } from "@/src/components/ListaDeJogos";
 import { Pagina } from "@/src/components/Pagina";
 import { CLASSE_DE_LINK, Secao } from "@/src/components/Secao";
+import { TabelaDeArtilheiros } from "@/src/components/TabelaDeArtilheiros";
 import { ACERVO } from "@/src/data/acervo";
 import { Link } from "@/src/navegacao";
 import { usePartidas } from "@/src/partidas";
 import { useAgora } from "@/src/useAgora";
+import { useArtilharia } from "@/src/useArtilharia";
 import { useMeuTime } from "@/src/useMeuTime";
 
 const LIMITE = 6;
@@ -50,6 +53,28 @@ const Indicadores = () => {
         </div>
       ))}
     </dl>
+  );
+};
+
+/** Não ocupa espaço enquanto não há nenhuma súmula lida. */
+const Artilheiros = () => {
+  const artilharia = useArtilharia();
+  if (typeof artilharia === "string" || artilharia.data.length === 0) return null;
+  return (
+    <div className="mt-4">
+      <Cartao>
+        <Secao
+          titulo="Artilharia"
+          acao={
+            <Link para={{ secao: "artilharia" }} className={CLASSE_DE_LINK}>
+              Ver a lista completa
+            </Link>
+          }
+        >
+          <TabelaDeArtilheiros artilheiros={comPosicao(artilharia.data).slice(0, 5)} />
+        </Secao>
+      </Cartao>
+    </div>
   );
 };
 
@@ -130,6 +155,7 @@ export const TelaInicio = () => {
           <MeuTime agora={agora} />
         </Cartao>
       </div>
+      <Artilheiros />
     </Pagina>
   );
 };

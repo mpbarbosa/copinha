@@ -102,6 +102,31 @@ Os 63 jogos vão de `mm-01` a `mm-63`, na numeração do regulamento. `lancar mo
   como vitória por um gol.
 - **W.O. sem placar não leva ninguém adiante.** Se a FPF não informar o placar, consulte-a.
 
+## Artilharia
+
+Os gols por atleta vêm das súmulas da FPF, um PDF por jogo. **Começa desligada:** o endereço das
+súmulas inclui o número da competição, que muda a cada ano e só aparece com as primeiras de 2027.
+
+Para ligar, depois dos primeiros jogos:
+
+1. No site da FPF, abra a súmula de um jogo da Copa São Paulo e copie o endereço do PDF. Em 2026 ele
+   era `https://conteudo.fpf.org.br/sumulas/2026/4575/88.pdf`. A pasta é tudo antes de `/88.pdf`.
+2. Confira a pasta: `npx tsx scripts/conferir-sumulas.ts <pasta> 1 10`. Os jogos listados têm de ser os
+   da nossa tabela.
+3. Escreva a pasta em `ENDERECO_DAS_SUMULAS`, no `sumula-store.ts`, e publique. A artilharia aparece no
+   Início assim que a primeira súmula for lida, e as dos jogos anteriores entram em seguida.
+
+Em `/api/health`:
+
+| Sinal | O que fazer |
+|---|---|
+| `sumulas.erro` | A FPF não respondeu. O site tenta de novo sozinho e mantém a última lista |
+| `sumulas.avisos` com "a súmula diz" | O resultado da súmula não é o do site. A súmula é o documento oficial: confira e lance o placar |
+| `sumulas.avisos` com outro texto | A súmula daquele jogo foi recusada, e os gols dele não contam. Se forem muitas, o formato mudou |
+
+A súmula pode sair horas depois do jogo: não aparecer ainda não é defeito. Ela não diz como o atleta é
+conhecido, então mostramos o apelido, quando há um, ou os dois primeiros nomes.
+
 ## Mudanças da FPF
 
 | Mudou | Comando |
